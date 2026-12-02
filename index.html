@@ -106,7 +106,7 @@
             text-decoration: none;
             font-weight: 700;
             font-size: 13px;
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 999px;
             color: #ffffff;
             background-color: #0f766e;
@@ -143,7 +143,7 @@
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 999px;
-            padding: 8px 14px;
+            padding: 7px 14px;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -159,7 +159,7 @@
             color: #ffffff;
             border: none;
             border-radius: 999px;
-            padding: 8px 16px;
+            padding: 7px 16px;
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
@@ -180,7 +180,7 @@
                 linear-gradient(135deg, rgba(7, 25, 21, 0.86) 0%, rgba(15, 58, 50, 0.76) 55%, rgba(12, 34, 30, 0.88) 100%),
                 url('https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
             color: #ffffff;
-            padding: 58px 20px 68px 20px;
+            padding: 56px 20px 68px 20px;
             text-align: center;
         }
 
@@ -197,7 +197,7 @@
             text-transform: uppercase;
             padding: 6px 14px;
             border-radius: 999px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .hero h1 {
@@ -212,13 +212,13 @@
         .hero p {
             margin: 0 auto;
             max-width: 620px;
-            font-size: 17px;
+            font-size: 16px;
             color: #d1fae5;
         }
 
         .hero .sub-reassurance {
             margin-top: 10px;
-            font-size: 14px;
+            font-size: 13px;
             color: #99f6e4;
         }
 
@@ -333,7 +333,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 18px;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .sanctuary-card {
@@ -350,13 +350,13 @@
 
         .sanctuary-card img {
             width: 100%;
-            height: 155px;
+            height: 150px;
             object-fit: cover;
             display: block;
         }
 
         .sanctuary-body {
-            padding: 18px 20px;
+            padding: 18px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -384,7 +384,7 @@
         .pacer-ring {
             width: 84px;
             height: 84px;
-            margin: 14px auto 10px auto;
+            margin: 12px auto 10px auto;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #5eead4, #0f766e);
             display: flex;
@@ -451,6 +451,8 @@
             border-radius: 18px;
             padding: 24px;
             box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, outline 0.3s ease;
         }
 
@@ -475,8 +477,8 @@
             justify-content: space-between;
             gap: 10px;
             border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 12px;
-            margin-bottom: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .section-top h2 {
@@ -500,13 +502,17 @@
 
         /* Individual Helpline Items */
         .resource-item {
-            padding: 14px 0;
+            padding: 16px 0;
             border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .resource-item:first-of-type {
+            padding-top: 6px;
         }
 
         .resource-item:last-child {
             border-bottom: none;
-            padding-bottom: 0;
+            padding-bottom: 4px;
         }
 
         .resource-item.hidden {
@@ -518,7 +524,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .resource-item strong {
@@ -532,17 +538,32 @@
             color: var(--text-muted);
         }
 
+        .card-helper-note {
+            margin-top: auto;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .card-helper-note strong {
+            color: var(--text-strong);
+            font-size: 13px;
+        }
+
         .btn-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 7px;
+            gap: 8px;
             align-items: center;
         }
 
         .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             background-color: var(--accent);
             color: #ffffff;
             text-decoration: none;
@@ -562,7 +583,7 @@
         .btn-secondary {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             background-color: var(--bg-subtle);
             color: var(--text-main);
             border: 1px solid var(--border-subtle);
@@ -584,8 +605,8 @@
             color: var(--text-muted);
             border: 1px dashed var(--border-strong);
             border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 12px;
+            padding: 4px 9px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -623,8 +644,12 @@
             background: var(--bg-subtle);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 12px 16px;
             margin-bottom: 10px;
+        }
+
+        details:last-child {
+            margin-bottom: 0;
         }
 
         summary {
@@ -635,7 +660,7 @@
         }
 
         details p {
-            margin: 10px 0 0 0;
+            margin: 8px 0 0 0;
             font-size: 14px;
             color: var(--text-muted);
         }
@@ -649,7 +674,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 12px;
+            gap: 10px;
         }
 
         .friendly-robot-btn {
@@ -868,7 +893,7 @@
 
         footer {
             text-align: center;
-            padding: 32px 16px 48px 16px;
+            padding: 24px 16px 36px 16px;
             font-size: 13px;
             color: var(--text-muted);
         }
@@ -983,6 +1008,8 @@
                         <a href="tel:988" class="btn-primary">Call 988</a>
                         <a href="sms:988" class="btn-primary">Text 988</a>
                         <a href="https://988lifeline.org" target="_blank" rel="noopener" class="btn-secondary">Chat Online</a>
+                        <a href="https://988lifeline.org/help-yourself/" target="_blank" rel="noopener" class="btn-secondary">988 Safety &amp; Resources</a>
+                        <a href="https://988lifeline.org/help-someone-else/" target="_blank" rel="noopener" class="btn-secondary">Help Someone Else</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -993,6 +1020,8 @@
                     <p>24/7 free, confidential text support with a trained crisis counselor.</p>
                     <div class="btn-row">
                         <a href="sms:741741" class="btn-primary">Text HOME to 741741</a>
+                        <a href="https://www.crisistextline.org/" target="_blank" rel="noopener" class="btn-secondary">Crisis Text Info</a>
+                        <a href="https://www.crisistextline.org/topics/get-help-now/" target="_blank" rel="noopener" class="btn-secondary">Get Help Now</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1005,6 +1034,7 @@
                         <a href="tel:1-800-950-6264" class="btn-primary">Call 800-950-6264</a>
                         <a href="sms:62640" class="btn-primary">Text HelpLine to 62640</a>
                         <a href="https://www.nami.org/help" target="_blank" rel="noopener" class="btn-secondary">Visit NAMI</a>
+                        <a href="https://www.nami.org/Support-Education" target="_blank" rel="noopener" class="btn-secondary">Support &amp; Education</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1016,6 +1046,7 @@
                     <div class="btn-row">
                         <a href="tel:1-800-985-5990" class="btn-primary">Call 800-985-5990</a>
                         <a href="sms:1-800-985-5990" class="btn-primary">Text TalkWithUs</a>
+                        <a href="https://www.samhsa.gov/find-help/disaster-distress-helpline" target="_blank" rel="noopener" class="btn-secondary">Disaster Help Info</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1026,6 +1057,7 @@
                     <p>Free, confidential 24/7 support for pregnant and new moms and their families.</p>
                     <div class="btn-row">
                         <a href="tel:1-833-852-6262" class="btn-primary">Call or Text 833-852-6262</a>
+                        <a href="https://mchb.hrsa.gov/national-maternal-mental-health-hotline" target="_blank" rel="noopener" class="btn-secondary">Maternal Hotline Info</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1037,6 +1069,7 @@
                     <div class="btn-row">
                         <a href="tel:211" class="btn-primary">Call 211</a>
                         <a href="https://www.211.org/" target="_blank" rel="noopener" class="btn-secondary">Find Local Support</a>
+                        <a href="https://findtreatment.gov/" target="_blank" rel="noopener" class="btn-secondary">Find Local Mental Health</a>
                     </div>
                 </div>
             </section>
@@ -1057,6 +1090,8 @@
                         <a href="tel:1-866-331-9474" class="btn-primary">Call 866-331-9474</a>
                         <a href="sms:22522" class="btn-primary">Text LOVEIS to 22522</a>
                         <a href="https://www.loveisrespect.org" target="_blank" rel="noopener" class="btn-secondary">Live Chat &amp; Quizzes</a>
+                        <a href="https://www.loveisrespect.org/personal-safety/" target="_blank" rel="noopener" class="btn-secondary">Love is Respect Safety Planning</a>
+                        <a href="https://www.loveisrespect.org/resources/" target="_blank" rel="noopener" class="btn-secondary">Relationship Resources</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1066,6 +1101,7 @@
                     <p>Practical guides and warning signs to help you navigate communication issues, boundaries, and breakups.</p>
                     <div class="btn-row">
                         <a href="https://www.joinonelove.org/learn/" target="_blank" rel="noopener" class="btn-secondary">Explore Guides</a>
+                        <a href="https://www.joinonelove.org/" target="_blank" rel="noopener" class="btn-secondary">One Love Home</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1076,6 +1112,8 @@
                     <p>24/7 confidential text support if a breakup, conflict, or loneliness feels overwhelming.</p>
                     <div class="btn-row">
                         <a href="sms:741741" class="btn-primary">Text HOME to 741741</a>
+                        <a href="https://www.crisistextline.org/topics/heartbreak/" target="_blank" rel="noopener" class="btn-secondary">Heartbreak Support</a>
+                        <a href="https://www.crisistextline.org/topics/loneliness/" target="_blank" rel="noopener" class="btn-secondary">Loneliness Support</a>
                     </div>
                 </div>
             </section>
@@ -1096,6 +1134,8 @@
                         <a href="tel:1-800-799-7233" class="btn-primary">Call 800-799-7233</a>
                         <a href="sms:88788" class="btn-primary">Text START to 88788</a>
                         <a href="https://www.thehotline.org" target="_blank" rel="noopener" class="btn-secondary">Live Chat</a>
+                        <a href="https://www.thehotline.org/plan-for-safety/" target="_blank" rel="noopener" class="btn-secondary">Safety Planning Guide</a>
+                        <a href="https://www.thehotline.org/get-help/help-for-friends-and-family/" target="_blank" rel="noopener" class="btn-secondary">Help Friends &amp; Family</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1107,6 +1147,7 @@
                     <div class="btn-row">
                         <a href="tel:1-844-762-8483" class="btn-primary">Call or Text 844-762-8483</a>
                         <a href="https://strongheartshelpline.org" target="_blank" rel="noopener" class="btn-secondary">Chat Online</a>
+                        <a href="https://strongheartshelpline.org/get-help/" target="_blank" rel="noopener" class="btn-secondary">StrongHearts Help</a>
                     </div>
                 </div>
             </section>
@@ -1127,6 +1168,7 @@
                         <a href="tel:1-866-488-7386" class="btn-primary">Call 866-488-7386</a>
                         <a href="sms:678678" class="btn-primary">Text START to 678-678</a>
                         <a href="https://www.thetrevorproject.org/get-help/" target="_blank" rel="noopener" class="btn-secondary">TrevorChat</a>
+                        <a href="https://www.thetrevorproject.org/resources/" target="_blank" rel="noopener" class="btn-secondary">Trevor Resource Center</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1138,6 +1180,7 @@
                     <div class="btn-row">
                         <a href="tel:1-877-565-8860" class="btn-primary">Call 877-565-8860</a>
                         <a href="https://translifeline.org" target="_blank" rel="noopener" class="btn-secondary">Visit Trans Lifeline</a>
+                        <a href="https://translifeline.org/hotline/" target="_blank" rel="noopener" class="btn-secondary">Hotline Details</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1149,6 +1192,7 @@
                     <div class="btn-row">
                         <a href="tel:1-888-843-4564" class="btn-primary">Call 888-843-4564</a>
                         <a href="https://lgbthotline.org" target="_blank" rel="noopener" class="btn-secondary">Online Peer Chat</a>
+                        <a href="https://lgbthotline.org/national-hotline/" target="_blank" rel="noopener" class="btn-secondary">Hotline Schedule</a>
                     </div>
                 </div>
             </section>
@@ -1168,6 +1212,7 @@
                     <div class="btn-row">
                         <a href="tel:1-800-422-4453" class="btn-primary">Call or Text 800-422-4453</a>
                         <a href="https://www.childhelphotline.org" target="_blank" rel="noopener" class="btn-secondary">Live Chat</a>
+                        <a href="https://www.childhelphotline.org/resources/" target="_blank" rel="noopener" class="btn-secondary">Childhelp Resources</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1180,6 +1225,7 @@
                         <a href="tel:1-800-786-2929" class="btn-primary">Call 800-786-2929</a>
                         <a href="sms:1-800-786-2929" class="btn-primary">Text 800-786-2929</a>
                         <a href="https://www.1800runaway.org" target="_blank" rel="noopener" class="btn-secondary">Chat Online</a>
+                        <a href="https://www.1800runaway.org/youth-teens" target="_blank" rel="noopener" class="btn-secondary">Youth &amp; Teen Help</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1191,9 +1237,11 @@
                     <div class="btn-row">
                         <a href="tel:1-800-448-3000" class="btn-primary">Call 800-448-3000</a>
                         <a href="sms:20121" class="btn-primary">Text VOICE to 20121</a>
+                        <a href="https://www.boystown.org/hotline/Pages/default.aspx" target="_blank" rel="noopener" class="btn-secondary">Youth &amp; Family Resources</a>
                     </div>
                 </div>
             </section>
+
             <!-- 6. Substance Use & Recovery -->
             <section class="section-card" data-category="substance">
                 <div class="section-top">
@@ -1210,6 +1258,7 @@
                         <a href="tel:1-800-662-4357" class="btn-primary">Call 800-662-4357</a>
                         <a href="sms:435748" class="btn-primary">Text ZIP to 435748</a>
                         <a href="https://findtreatment.gov" target="_blank" rel="noopener" class="btn-secondary">FindTreatment.gov</a>
+                        <a href="https://findtreatment.gov/" target="_blank" rel="noopener" class="btn-secondary">Recovery &amp; Treatment Locator</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1221,6 +1270,7 @@
                     <div class="btn-row">
                         <a href="tel:1-800-222-1222" class="btn-primary">Call 800-222-1222</a>
                         <a href="https://www.poison.org" target="_blank" rel="noopener" class="btn-secondary">WebPOISONCONTROL</a>
+                        <a href="https://www.poison.org/help" target="_blank" rel="noopener" class="btn-secondary">Poison Help Guide</a>
                     </div>
                 </div>
             </section>
@@ -1240,7 +1290,12 @@
                     <div class="btn-row">
                         <a href="tel:1-800-656-4673" class="btn-primary">Call 800-656-4673</a>
                         <a href="https://online.rainn.org" target="_blank" rel="noopener" class="btn-secondary">Online Hotline Chat</a>
+                        <a href="https://www.rainn.org/resources" target="_blank" rel="noopener" class="btn-secondary">RAINN Support &amp; Resources</a>
+                        <a href="https://www.rainn.org/after-sexual-assault" target="_blank" rel="noopener" class="btn-secondary">After Sexual Assault Guide</a>
                     </div>
+                </div>
+                <div class="card-helper-note">
+                    <strong>What to expect:</strong> Advocates listen without judgment, help you explore options at your own pace, and never pressure you to report or share details you aren't ready to share.
                 </div>
             </section>
 
@@ -1259,6 +1314,7 @@
                     <div class="btn-row">
                         <a href="tel:1-888-375-7767" class="btn-primary">Call 888-375-7767</a>
                         <a href="https://anad.org/get-help/" target="_blank" rel="noopener" class="btn-secondary">Support Groups</a>
+                        <a href="https://anad.org/" target="_blank" rel="noopener" class="btn-secondary">ANAD Home</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1270,6 +1326,7 @@
                     <div class="btn-row">
                         <a href="tel:1-866-662-1235" class="btn-primary">Call 866-662-1235</a>
                         <a href="https://www.allianceforeatingdisorders.com" target="_blank" rel="noopener" class="btn-secondary">Visit Alliance</a>
+                        <a href="https://www.nationaleatingdisorders.org/help-support/contact-helpline" target="_blank" rel="noopener" class="btn-secondary">Eating Disorder Helplines &amp; Info</a>
                     </div>
                 </div>
             </section>
@@ -1289,7 +1346,12 @@
                     <div class="btn-row">
                         <a href="sms:741741" class="btn-primary">Text HOME to 741741</a>
                         <a href="https://www.stopbullying.gov/resources/get-help-now" target="_blank" rel="noopener" class="btn-secondary">Action Steps</a>
+                        <a href="https://www.stopbullying.gov/" target="_blank" rel="noopener" class="btn-secondary">StopBullying.gov Hub</a>
+                        <a href="https://www.stopbullying.gov/cyberbullying/what-is-it" target="_blank" rel="noopener" class="btn-secondary">Cyberbullying Guide</a>
                     </div>
+                </div>
+                <div class="card-helper-note">
+                    <strong>Quick safety tip:</strong> If messages or posts are threatening or harassing you online, save screenshots with dates and usernames, block accounts as needed, and reach out to a trusted adult or counselor.
                 </div>
             </section>
 
@@ -1309,7 +1371,12 @@
                         <a href="tel:988" class="btn-primary">Dial 988, Press 1</a>
                         <a href="sms:838255" class="btn-primary">Text 838255</a>
                         <a href="https://www.veteranscrisisline.net/get-help-now/chat/" target="_blank" rel="noopener" class="btn-secondary">Confidential Chat</a>
+                        <a href="https://www.mentalhealth.va.gov/" target="_blank" rel="noopener" class="btn-secondary">VA Mental Health Services</a>
+                        <a href="https://www.veteranscrisisline.net/get-help-now/support-for-loved-ones/" target="_blank" rel="noopener" class="btn-secondary">Support for Loved Ones</a>
                     </div>
+                </div>
+                <div class="card-helper-note">
+                    <strong>Open to loved ones too:</strong> Family members, caregivers, and friends worried about a Veteran or service member can call, text, or chat anytime for guidance and support.
                 </div>
             </section>
 
@@ -1326,6 +1393,7 @@
                     <p>Nonprofit network offering in-person and online therapy sessions between $40 and $70 for individuals lacking adequate insurance.</p>
                     <div class="btn-row">
                         <a href="https://openpathcollective.org" target="_blank" rel="noopener" class="btn-secondary">Browse Therapists</a>
+                        <a href="https://openpathcollective.org/find-a-clinician/" target="_blank" rel="noopener" class="btn-secondary">Find a Clinician</a>
                     </div>
                 </div>
                 <div class="resource-item">
@@ -1335,6 +1403,7 @@
                     <p>Filter licensed therapists, psychiatrists, and support groups by insurance, sliding scale, and specialty.</p>
                     <div class="btn-row">
                         <a href="https://www.psychologytoday.com" target="_blank" rel="noopener" class="btn-secondary">Search Directory</a>
+                        <a href="https://findtreatment.gov/" target="_blank" rel="noopener" class="btn-secondary">SAMHSA Treatment Locator</a>
                     </div>
                 </div>
             </section>
@@ -1365,7 +1434,7 @@
             </details>
         </section>
 
-        <!-- Floating Bottom-Right Friendly Robot + Interactive "Chatbot" Launcher -->
+        <!-- Floating Bottom-Right Friendly Robot + "Chatbot" Launcher -->
         <div class="robot-dock" aria-label="Aurora Chatbot Assistant">
             <section class="robot-drawer" id="robotDrawer" aria-label="Aurora Resource Chatbot" hidden>
                 <div class="robot-drawer-header">
