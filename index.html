@@ -884,6 +884,59 @@
             line-height: 1.45;
         }
 
+        .typing-msg {
+            min-width: 48px;
+        }
+
+        .typing-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 16px;
+        }
+
+        .typing-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: typing-bounce 1s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes typing-bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .typing-dots span {
+                animation: none;
+            }
+        }
+
+        .chat-feedback {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .chat-feedback button {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 2px 4px;
+        }
+
         .user-msg {
             align-self: flex-end;
             background: var(--accent);
@@ -2099,6 +2152,9 @@
         const assistantInput = document.getElementById('assistantInput');
         const assistantSendBtn = document.getElementById('assistantSendBtn');
         const assistantChips = document.querySelectorAll('.assistant-chip');
+        const chatContext = [];
+        let crisisTriageActive = false;
+        let lastChatIntent = null;
 
         function setDrawerOpen(isOpen) {
             robotDrawer.hidden = !isOpen;
@@ -2117,6 +2173,9 @@
         });
 
         function resetChatLog() {
+            chatContext.length = 0;
+            crisisTriageActive = false;
+            lastChatIntent = null;
             assistantLog.innerHTML = `
                 <div class="chat-msg bot-msg">
                     <strong>Chatbot:</strong> I'm here with you. You don't have to carry heavy feelings alone. What feels hardest right now, or how can I help connect you with support?
@@ -2164,6 +2223,12 @@
             }
         });
 
+        function escapeHtml(value) {
+            const span = document.createElement('span');
+            span.textContent = String(value);
+            return span.innerHTML;
+        }
+
         function buildActionsHtml(actions) {
             if (!actions || !actions.length) return '';
             const buttons = actions.map((act) => {
@@ -2185,12 +2250,64 @@
             const msgDiv = document.createElement('div');
             msgDiv.className = `chat-msg ${senderClass}`;
             msgDiv.innerHTML = htmlText + buildActionsHtml(actions);
+            if (senderClass === 'bot-msg') {
+                const feedback = document.createElement('div');
+                feedback.className = 'chat-feedback';
+                feedback.setAttribute('aria-label', 'Was this response helpful?');
+                feedback.innerHTML = '<button type="button" data-feedback="helpful">This helped</button><button type="button" data-feedback="not-helpful">Not helpful</button>';
+                msgDiv.appendChild(feedback);
+            }
             assistantLog.appendChild(msgDiv);
             assistantLog.scrollTop = assistantLog.scrollHeight;
         }
 
         function getInteractiveReply(rawText) {
-            const q = rawText.toLowerCase();
+            const safeRaw = escapeHtml(rawText.trim());
+            const q = rawText
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, ' ')
+                .replace(/\b(alcoholic|alochol|alchohol|alocholic)\b/g, 'alcohol')
+                .replace(/\b(overdos(e|ed)|over dose)\b/g, 'overdose')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (crisisTriageActive) {
+                crisisTriageActive = false;
+                if (/^(yes|yeah|yep|i am|im|true|danger|hurt)\b/.test(q)) {
+                    lastChatIntent = 'immediate-danger';
+                    return {
+                        text: "If there is immediate danger, injury, an overdose, or a weapon nearby, please call <strong>911</strong> or go to the nearest emergency room now. If you can, move away from anything you could use to hurt yourself and contact a trusted person.",
+                        actions: [
+                            { label: 'Call 911 Now', href: 'tel:911', urgent: true, primary: true },
+                            { label: 'Call/Text 988', href: 'tel:988' },
+                            { label: 'Text HOME to 741741', href: 'sms:741741' }
+                        ]
+                    };
+                }
+                if (/^(no|not|nope|safe|i am okay|im okay)\b/.test(q)) {
+                    lastChatIntent = 'crisis-support';
+                    return {
+                        text: "Thank you for telling me. If the thoughts get stronger or you may act on them, stay with someone you trust and contact 988 or 911. You can also open the <strong>Mental Health &amp; Crisis Support</strong> section.",
+                        onShow: () => jumpToCategory('mental-health'),
+                        actions: [
+                            { label: 'Go to Crisis Resources', type: 'jump', category: 'mental-health' },
+                            { label: 'Call/Text 988', href: 'tel:988', primary: true },
+                            { label: 'Text HOME to 741741', href: 'sms:741741' }
+                        ]
+                    };
+                }
+                crisisTriageActive = true;
+                return {
+                    text: "Are you in immediate danger, have you been injured, or do you think you might act on these thoughts right now? Please answer <strong>yes</strong> or <strong>no</strong>. If this is an emergency, call 911.",
+                    actions: [
+                        { label: 'Yes — immediate danger', type: 'prompt', prompt: 'yes' },
+                        { label: 'No — I am safe right now', type: 'prompt', prompt: 'no' },
+                        { label: 'Call 911', href: 'tel:911', urgent: true }
+                    ]
+                };
+            }
 
             if (q.includes('safety plan') || q.includes('coping plan') || q.includes('plan builder')) {
                 return {
@@ -2240,13 +2357,13 @@
                 q.includes('danger') ||
                 q.includes('emergency')
             ) {
+                crisisTriageActive = true;
                 return {
-                    text: "I hear how much pain you're carrying right now, and I'm really glad you said something. You matter, and you don't have to face this by yourself. I've scrolled you to the <strong>Mental Health &amp; Crisis Support</strong> section so you can reach free, confidential help right away.",
-                    onShow: () => jumpToCategory('mental-health'),
+                    text: "I hear how much pain you're carrying right now, and I'm really glad you said something. You matter. Before I point you onward: <strong>are you in immediate danger, injured, or could you act on these thoughts right now?</strong>",
                     actions: [
-                        { label: 'Go to Mental Health Card', type: 'jump', category: 'mental-health' },
-                        { label: 'Call 988 Now', href: 'tel:988', primary: true },
-                        { label: 'Text HOME to 741741', href: 'sms:741741' },
+                        { label: 'Yes — immediate danger', type: 'prompt', prompt: 'yes' },
+                        { label: 'No — I am safe right now', type: 'prompt', prompt: 'no' },
+                        { label: 'Call/Text 988', href: 'tel:988', primary: true },
                         { label: 'Call 911', href: 'tel:911', urgent: true }
                     ]
                 };
@@ -2425,7 +2542,7 @@
             // General / open-ended "i need help" or unmatched topic
             const encodedSearch = encodeURIComponent(`${rawText.trim()} helpline support resources`);
             return {
-                text: `I hear that you're looking for support right now, and you don't have to figure it all out alone. Here are immediate ways to get help on HelpHub Aurora or search for <em>"${rawText.trim()}"</em>:`,
+                text: `I hear that you're looking for support right now, and you don't have to figure it all out alone. Here are immediate ways to get help on HelpHub Aurora or search for <em>"${safeRaw}"</em>:`,
                 actions: [
                     { label: 'Call 988 Now', href: 'tel:988', primary: true },
                     { label: 'Silent Text (741741)', href: 'sms:741741' },
@@ -2439,15 +2556,30 @@
             const text = (typeof customText === 'string' ? customText : assistantInput.value).trim();
             if (!text) return;
 
-            appendChatMessage(`<strong>You:</strong> ${text}`, 'user-msg');
+            appendChatMessage(`<strong>You:</strong> ${escapeHtml(text)}`, 'user-msg');
             if (typeof customText !== 'string') {
                 assistantInput.value = '';
             }
+            chatContext.push({ role: 'user', text });
+            if (chatContext.length > 10) chatContext.shift();
+
+            const typing = document.createElement('div');
+            typing.className = 'chat-msg bot-msg typing-msg';
+            typing.setAttribute('role', 'status');
+            typing.innerHTML = '<span class="typing-dots" aria-label="Aurora is responding"><span></span><span></span><span></span></span>';
+            assistantLog.appendChild(typing);
+            assistantLog.scrollTop = assistantLog.scrollHeight;
+
             const reply = getInteractiveReply(text);
-            appendChatMessage(`<strong>Chatbot:</strong> ${reply.text}`, 'bot-msg', reply.actions);
-            if (typeof reply.onShow === 'function') {
-                reply.onShow();
-            }
+            setTimeout(() => {
+                typing.remove();
+                appendChatMessage(`<strong>Chatbot:</strong> ${reply.text}`, 'bot-msg', reply.actions);
+                chatContext.push({ role: 'assistant', text: reply.text.replace(/<[^>]*>/g, '') });
+                if (chatContext.length > 10) chatContext.shift();
+                if (typeof reply.onShow === 'function') {
+                    reply.onShow();
+                }
+            }, 350);
         }
 
         assistantLog.addEventListener('click', (e) => {
@@ -2459,12 +2591,19 @@
             const quickBtn = e.target.closest('[data-quick-reply]');
             if (quickBtn) {
                 handleAssistantSubmit(quickBtn.dataset.quickReply);
+                return;
+            }
+            const feedbackBtn = e.target.closest('[data-feedback]');
+            if (feedbackBtn) {
+                feedbackBtn.parentElement.textContent =
+                    feedbackBtn.dataset.feedback === 'helpful' ? 'Thanks — glad it helped.' : 'Thanks — try a different option or a crisis specialist.';
             }
         });
 
         assistantSendBtn.addEventListener('click', () => handleAssistantSubmit());
         assistantInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
+                e.preventDefault();
                 handleAssistantSubmit();
             }
         });
