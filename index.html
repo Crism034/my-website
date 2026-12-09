@@ -159,6 +159,24 @@
             background: rgba(255, 255, 255, 0.22);
         }
 
+        .language-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .language-select {
+            padding: 6px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: #102a25;
+            color: #ffffff;
+            font: inherit;
+        }
+
         .exit-btn {
             background-color: var(--danger);
             color: #ffffff;
@@ -1062,6 +1080,20 @@
             <a href="sms:741741" class="safety-pill">Text 741741 (U.S.)</a>
         </div>
         <div class="safety-group">
+            <label class="language-control" for="languageSelect">
+                <span id="languageLabel">Language</span>
+                <select class="language-select" id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="pt">Português</option>
+                    <option value="zh">中文（简体）</option>
+                    <option value="ar">العربية</option>
+                    <option value="tl">Filipino (Tagalog)</option>
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="ko">한국어</option>
+                </select>
+            </label>
             <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">🌙 Dark Mode</button>
             <button type="button" class="exit-btn" id="quickExitBtn" title="Replaces this tab with Google; does not erase browser or device history">Quick Exit ✕</button>
         </div>
@@ -1075,7 +1107,7 @@
         <p class="sub-reassurance">This page does not ask for your name. Each external service has its own privacy and eligibility rules. Press <strong>Esc</strong> twice anytime for Quick Exit.</p>
         <aside class="service-disclaimer" role="note">
             <strong>This is an automated resource directory, not a staffed or monitored crisis service.</strong>
-            Most listed contacts are for the United States; availability, cost, privacy, and eligibility vary. Check the provider's official site for current details. If you are in immediate danger, contact local emergency services. In the U.S., call 911 for immediate physical danger or call/text 988 for crisis support.
+            Most listed contacts are for the United States; availability, cost, privacy, and eligibility vary. Some resource descriptions, FAQ answers, and linked sites may remain in English. Translations are for general guidance and have not been professionally reviewed; they are not a substitute for emergency or professional support. Check the provider's official site for current details. If you are in immediate danger, contact local emergency services. In the U.S., call 911 for immediate physical danger or call/text 988 for crisis support.
         </aside>
         <p class="resource-review-note">Contact routes for 988, Crisis Text Line, Poison Control, Love is Respect, the National Domestic Violence Hotline, The Trevor Project, the National Human Trafficking Hotline, Eldercare Locator, 211, and DIAL were checked against official sites on December 9, 2026. Other listings were not comprehensively reviewed; confirm current details with each provider.</p>
     </header>
@@ -1169,6 +1201,7 @@
                         <a href="tel:988" class="btn-primary">Call 988</a>
                         <a href="sms:988" class="btn-primary">Text 988</a>
                         <a href="https://988lifeline.org" target="_blank" rel="noopener" class="btn-secondary">Chat Online</a>
+                        <a href="https://988lifeline.org/es/" target="_blank" rel="noopener" class="btn-secondary">988 en español</a>
                         <a href="https://988lifeline.org/help-yourself/" target="_blank" rel="noopener" class="btn-secondary">988 Safety &amp; Resources</a>
                         <a href="https://988lifeline.org/help-someone-else/" target="_blank" rel="noopener" class="btn-secondary">Help Someone Else</a>
                     </div>
@@ -1181,6 +1214,7 @@
                     <p>24/7 free, confidential text support with a trained crisis counselor.</p>
                     <div class="btn-row">
                         <a href="sms:741741" class="btn-primary">Text HOME to 741741</a>
+                        <a href="https://www.crisistextline.org/es/" target="_blank" rel="noopener" class="btn-secondary">Crisis Text Line en español</a>
                         <a href="https://www.crisistextline.org/" target="_blank" rel="noopener" class="btn-secondary">Crisis Text Info</a>
                         <a href="https://www.crisistextline.org/topics/get-help-now/" target="_blank" rel="noopener" class="btn-secondary">Get Help Now</a>
                     </div>
@@ -1806,11 +1840,582 @@
 
     <script>
         // 1. Dark / Light Theme Toggle
+        let currentLanguage = 'en';
+        const languageSelector = document.getElementById('languageSelect');
         const themeToggle = document.getElementById('themeToggle');
+        const additionalLocales = {
+            fr: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | Guide de soutien et de crise',
+                ui: {
+                    language: 'Langue', themeLabel: 'Changer le thème de couleurs', emergencyLabel: 'Actions d’urgence (contacts américains)', copyPrefix: 'Copier',
+                    dark: '🌙 Mode sombre', light: '☀️ Mode clair',
+                    exit: 'Quitter rapidement ✕', openChat: 'Ouvrir le chatbot', closeChat: 'Fermer le chatbot',
+                    closeDrawer: 'Fermer le chatbot Aurora', newChat: 'Nouvelle conversation',
+                    send: 'Envoyer', chatTitle: 'Chatbot Aurora', chatStatus: 'Automatisé • Local • Non surveillé',
+                    greeting: 'Je suis là avec vous. Vous n’avez pas à porter tout cela seul(e). Qu’est-ce qui est le plus difficile maintenant, ou comment puis-je vous aider à trouver du soutien ?',
+                    intro: 'Je suis un guide automatisé de ressources, pas un conseiller en direct ou surveillé. Dites-moi quel soutien vous cherchez ou choisissez une option.',
+                    chips: ['Aide pour l’automutilation', 'Aide pour l’alcool', 'Plan de sécurité', 'Aide par texto', 'Me calmer'],
+                    user: 'Vous', typing: 'Aurora répond', feedbackQuestion: 'Cette réponse vous a-t-elle aidé ?',
+                    helpful: 'Cela m’a aidé', notHelpful: 'Pas utile', feedbackThanks: 'Merci, je suis heureux que cela vous ait aidé.',
+                    feedbackTry: 'Merci. Essayez une autre option ou contactez un service de crise.',
+                    heroBadge: 'Ressources américaines • Guide automatisé • Non surveillé',
+                    heroTitle: 'Guide de ressources HelpHub Aurora',
+                    heroIntro: 'Trouvez des lignes d’urgence, du soutien entre pairs, des ressources de rétablissement et des outils d’adaptation. Vous n’avez pas à trouver votre chemin seul(e).',
+                    privacy: 'Cette page ne vous demande pas votre nom. Chaque service externe a ses propres règles de confidentialité et d’admissibilité. Appuyez deux fois sur Échap pour quitter rapidement.',
+                    disclaimer: 'Ce guide automatisé n’est pas un service de crise surveillé. La plupart des contacts sont aux États-Unis; les services, coûts, règles de confidentialité et critères varient. Certaines descriptions de ressources, réponses aux questions fréquentes et pages externes peuvent être en anglais. Les traductions sont fournies à titre indicatif, n’ont pas été révisées par des professionnels et ne remplacent pas les services d’urgence ou les soins professionnels. En cas de danger physique immédiat, contactez les services d’urgence locaux; aux États-Unis, composez le 911. Pour une crise émotionnelle aux États-Unis, appelez ou textez le 988.',
+                    searchPlaceholder: 'Décrivez ce que vous ressentez (p. ex. « je ne veux plus vivre », « je cherche une thérapie »)…',
+                    chatPlaceholder: 'Dites-moi ce qui se passe (p. ex. « j’ai besoin d’aide »)…',
+                    searchLabel: 'Rechercher des ressources de soutien', reset: 'Réinitialiser les filtres',
+                    filterLabel: 'Filtrer les ressources par sujet', all: 'Toutes les ressources (16)',
+                    searchGuide: 'Parcourez les ressources ci-dessous ou ouvrez le chatbot Aurora pour voir des options.',
+                    noResults: 'Aucune ressource trouvée', noResultsText: 'Effacez la recherche ou réinitialisez les filtres pour afficher toutes les catégories.',
+                    categories: ['Santé mentale', 'Relations', 'Violence conjugale', 'LGBTQ+', 'Jeunes et familles', 'Consommation de substances', 'Agression sexuelle', 'Troubles alimentaires', 'Harcèlement', 'Vétérans', 'Thérapie', 'Traite des personnes', 'Aînés et aidants', 'Alimentation et logement', 'Handicap et accessibilité', 'Plan de sécurité'],
+                    sanctuaryLabel: 'Outils d’apaisement et d’ancrage',
+                    sanctuaryTitles: ['Ancrage sensoriel 5-4-3-2-1', 'Respiration apaisante 4-7-8', 'Texto et clavardage disponibles'],
+                    sanctuaryText: ['Regardez autour de vous et nommez en silence 5 choses que vous voyez, 4 que vous pouvez toucher, 3 que vous entendez, 2 que vous sentez et 1 que vous goûtez.', 'Si parler à voix haute semble risqué ou épuisant, vous pouvez envoyer un texto ou clavarder avec un conseiller.'],
+                    faq: 'Questions fréquentes',
+                    reviewNote: 'Les principaux numéros ont été vérifiés sur les sites officiels le 9 décembre 2026. Tous les services n’ont pas été vérifiés; confirmez les détails auprès de chaque fournisseur.',
+                    planTitle: 'Plan de sécurité et d’adaptation',
+                    planLabels: ['1. Signes avant-coureurs (pensées, émotions ou déclencheurs)', '2. Ce que je peux faire seul(e) maintenant', '3. Endroits sûrs ou distractions qui m’aident', '4. Personnes de confiance à appeler ou texter', '5. Comment rendre mon espace plus sûr maintenant'],
+                    planPlaceholders: ['P. ex. pensées rapides, tension, isolement', 'P. ex. respiration 4-7-8, musique, eau fraîche', 'P. ex. une pièce calme, une promenade', 'P. ex. ami(e), proche, conseiller ou collègue', 'P. ex. éloigner les objets dangereux et rester avec quelqu’un'],
+                    planPrivacy: 'Planifiez des gestes qui peuvent vous aider à vous sentir plus en sécurité. Le plan est enregistré dans ce navigateur, sans chiffrement, et peut être vu par d’autres personnes ayant accès à ce profil.',
+                    planSave: 'Enregistrer sur cet appareil', planCopy: 'Copier le plan', planClear: 'Effacer le plan',
+                    planHelper: 'Soutien rapide : textez HOME au 741741; appelez ou textez le 988 aux États-Unis; en cas de blessure grave ou de danger physique immédiat, appelez le 911.',
+                    planStatus: { saved: 'Plan enregistré dans ce navigateur. Il n’est pas chiffré.', loaded: 'Plan enregistré chargé depuis ce navigateur.', copied: 'Plan copié dans le presse-papiers.', cleared: 'Plan enregistré effacé.', error: 'Impossible d’effectuer cette action sur le plan. Réessayez ou effacez les données de ce site.' },
+                    footer: 'Si vous ou une autre personne êtes en danger physique immédiat, contactez les services d’urgence locaux. Aux États-Unis, composez le 911 ou rendez-vous aux urgences.',
+                    backTop: '↑ Retour en haut',
+                    yesDanger: 'Oui — danger immédiat', noSafe: 'Non — je suis en sécurité',
+                    action911: 'Appeler le 911', action988: 'Appeler le 988', actionText988: 'Texter le 988',
+                    actionText741741: 'Texter HOME au 741741', actionPoison: 'Appeler le centre antipoison (É.-U.)',
+                    viewCrisis: 'Voir les ressources de crise',
+                    resourceCall: 'Appeler le {number}', resourceText: 'Envoyer un SMS au {number}',
+                    resourceTextKeyword: 'Envoyer {keyword} au {number}', resourceCallText: 'Appeler ou texter le {number}'
+                },
+                pacer: {
+                    ready: 'Prêt', inhale: 'Inspirez (4 s)', hold: 'Retenez (7 s)', exhale: 'Expirez (8 s)',
+                    readyText: 'Commencez un cycle doux : inspirez 4 secondes, retenez 7 secondes, puis expirez 8 secondes.',
+                    inhaleText: 'Inspirez lentement par le nez…', holdText: 'Retenez doucement votre souffle, sans tension…',
+                    exhaleText: 'Expirez lentement et complètement par la bouche…',
+                    start: 'Démarrer le guide respiratoire', stop: 'Arrêter le guide respiratoire'
+                },
+                replies: {
+                    breathing: 'Une difficulté à respirer, une perte de conscience, une convulsion ou l’impossibilité de réveiller quelqu’un peut être une urgence médicale. Contactez immédiatement les services d’urgence locaux; aux États-Unis, composez le <strong>911</strong>. En cas d’intoxication ou de surdose possible, appelez le centre antipoison au <strong>1-800-222-1222</strong>.',
+                    overdose: 'Une intoxication ou une surdose possible nécessite rapidement l’avis d’un spécialiste. Aux États-Unis, appelez le centre antipoison au <strong>1-800-222-1222</strong>. Si la personne a du mal à respirer, est inconsciente, convulse ou est en danger immédiat, appelez le <strong>911</strong>.',
+                    danger: 'En cas de danger immédiat, de blessure, de surdose ou d’arme à proximité, contactez les services d’urgence locaux. Aux États-Unis, composez le <strong>911</strong> ou rendez-vous aux urgences. Si possible, éloignez-vous de tout objet pouvant servir à vous blesser et contactez une personne de confiance.',
+                    safe: 'Merci de me l’avoir dit. Si ces pensées s’intensifient ou si vous pensez pouvoir agir, restez avec une personne de confiance et contactez le <strong>988</strong> ou le <strong>911</strong> aux États-Unis. Vous pouvez aussi consulter la section de soutien en santé mentale et de crise.',
+                    selfHarm: 'Merci de me l’avoir dit. Si la coupure est profonde, béante ou ne cesse pas de saigner malgré une pression continue, appelez le <strong>911</strong> ou obtenez des soins urgents. Pour un soutien discret par texto, envoyez <strong>HOME</strong> au <strong>741741</strong>. Aux États-Unis, vous pouvez aussi appeler ou texter le <strong>988</strong>.',
+                    triage: 'Êtes-vous en danger immédiat, blessé(e), ou pensez-vous pouvoir agir selon ces pensées maintenant ? Répondez oui ou non. En cas d’urgence, contactez les services d’urgence locaux; aux États-Unis, composez le 911.',
+                    risk: 'Je suis désolé(e) que vous traversiez une telle souffrance. Vous comptez. Êtes-vous en danger immédiat, blessé(e), ou pensez-vous pouvoir agir selon ces pensées maintenant ?',
+                    fallback: 'Merci de nous avoir écrit. Vous pouvez consulter les ressources de cette page ou appeler ou texter le <strong>988</strong> aux États-Unis pour un soutien émotionnel. En cas de danger immédiat, composez le <strong>911</strong>.'
+                },
+                actions: { yes: 'Oui — danger immédiat', no: 'Non — je suis en sécurité', call911: 'Appeler le 911', call988: 'Appeler le 988', text988: 'Texter le 988', text741741: 'Texter HOME au 741741', poison: 'Appeler le centre antipoison (É.-U.)', crisis: 'Voir les ressources de crise' },
+                answers: {
+                    yes: ['oui', 'oui je suis en danger', 'oui je pourrais agir'],
+                    safe: ['oui je suis en sécurité', 'je suis en sécurité', 'je suis en sûreté'],
+                    unsafe: ['je ne suis pas en sécurité', 'je ne me sens pas en sécurité', 'je suis en danger'],
+                    no: ['non', 'non je ne suis pas en danger']
+                },
+                phrases: [
+                    ['je ne veux plus vivre', 'dont want to live'], ['je veux mourir', 'want to die'], ['je suis suicidaire', 'suicidal'],
+                    ['je veux me faire du mal', 'hurt myself'], ['je n arrive pas à respirer', 'trouble breathing'],
+                    ['je ne peux pas respirer', 'cant breathe'], ['surdose', 'overdose'], ['intoxication', 'poisoning'],
+                    ['automutilation', 'self harm'], ['logement', 'housing'], ['nourriture', 'food'],
+                    ['thérapie', 'therapy'], ['alcool', 'alcohol'], ['traite des personnes', 'trafficking']
+                ]
+            },
+            pt: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | Guia de apoio e crise',
+                ui: {
+                    language: 'Idioma', themeLabel: 'Alterar tema de cores', emergencyLabel: 'Ações de emergência (contatos dos EUA)', copyPrefix: 'Copiar',
+                    dark: '🌙 Modo escuro', light: '☀️ Modo claro',
+                    exit: 'Saída rápida ✕', openChat: 'Abrir chatbot', closeChat: 'Fechar chatbot',
+                    closeDrawer: 'Fechar chatbot Aurora', newChat: 'Nova conversa',
+                    send: 'Enviar', chatTitle: 'Chatbot Aurora', chatStatus: 'Automatizado • Local • Não monitorado',
+                    greeting: 'Estou aqui com você. Você não precisa enfrentar tudo sozinho(a). O que está mais difícil agora ou como posso ajudar a encontrar apoio?',
+                    intro: 'Sou um guia automatizado de recursos, não um conselheiro ao vivo ou monitorado. Conte que apoio procura ou escolha uma opção.',
+                    chips: ['Ajuda com automutilação', 'Ajuda com álcool', 'Plano de segurança', 'Ajuda por mensagem', 'Me acalmar'],
+                    user: 'Você', typing: 'Aurora está respondendo', feedbackQuestion: 'Esta resposta ajudou?',
+                    helpful: 'Ajudou', notHelpful: 'Não ajudou', feedbackThanks: 'Obrigado; fico feliz que tenha ajudado.',
+                    feedbackTry: 'Obrigado. Tente outra opção ou contate um serviço de crise.',
+                    heroBadge: 'Recursos dos EUA • Guia automatizado • Não monitorado',
+                    heroTitle: 'Guia de recursos HelpHub Aurora',
+                    heroIntro: 'Encontre linhas de crise, apoio entre pares, recursos de recuperação e ferramentas de enfrentamento. Você não precisa descobrir tudo sozinho(a).',
+                    privacy: 'Esta página não pede seu nome. Cada serviço externo tem suas próprias regras de privacidade e elegibilidade. Pressione Esc duas vezes para sair rapidamente.',
+                    disclaimer: 'Este guia automatizado não é um serviço de crise monitorado. A maioria dos contatos é dos EUA; disponibilidade, custos, privacidade e elegibilidade variam. Algumas descrições de recursos, respostas às perguntas frequentes e páginas externas podem estar em inglês. As traduções são apenas orientativas, não foram revisadas por profissionais e não substituem serviços de emergência nem atendimento profissional. Em perigo físico imediato, contate os serviços de emergência locais; nos EUA, ligue 911. Para apoio emocional nos EUA, ligue ou envie mensagem para 988.',
+                    searchPlaceholder: 'Descreva como está se sentindo (por exemplo: “não quero viver”, “preciso de terapia”)…',
+                    chatPlaceholder: 'Conte o que está acontecendo (por exemplo: “preciso de ajuda”)…',
+                    searchLabel: 'Buscar recursos de apoio', reset: 'Limpar filtros',
+                    filterLabel: 'Filtrar recursos por assunto', all: 'Todos os recursos (16)',
+                    searchGuide: 'Veja os recursos abaixo ou abra o chatbot Aurora para encontrar opções.',
+                    noResults: 'Nenhum recurso encontrado', noResultsText: 'Limpe a busca ou redefina os filtros para ver todas as categorias.',
+                    categories: ['Saúde mental', 'Relacionamentos', 'Violência doméstica', 'LGBTQ+', 'Jovens e famílias', 'Uso de substâncias', 'Violência sexual', 'Transtornos alimentares', 'Bullying', 'Veteranos', 'Terapia', 'Tráfico de pessoas', 'Idosos e cuidadores', 'Alimentação e moradia', 'Deficiência e acesso', 'Plano de segurança'],
+                    sanctuaryLabel: 'Ferramentas para acalmar e se conectar ao presente',
+                    sanctuaryTitles: ['Aterramento sensorial 5-4-3-2-1', 'Respiração calmante 4-7-8', 'Mensagem e chat disponíveis'],
+                    sanctuaryText: ['Olhe ao redor e nomeie em silêncio 5 coisas que vê, 4 que pode tocar, 3 que ouve, 2 que sente pelo cheiro e 1 que pode saborear.', 'Se falar em voz alta parecer inseguro ou cansativo, você pode enviar mensagem ou conversar por chat com um conselheiro.'],
+                    faq: 'Perguntas frequentes',
+                    reviewNote: 'Os principais contatos foram verificados nos sites oficiais em 9 de dezembro de 2026. Nem todos os serviços foram revisados; confirme os detalhes com cada fornecedor.',
+                    planTitle: 'Plano de segurança e enfrentamento',
+                    planLabels: ['1. Sinais de alerta (pensamentos, emoções ou gatilhos)', '2. O que posso fazer sozinho(a) agora', '3. Lugares seguros ou distrações que ajudam', '4. Pessoas de confiança para ligar ou enviar mensagem', '5. Como tornar meu espaço mais seguro agora'],
+                    planPlaceholders: ['Ex.: pensamentos acelerados, tensão, solidão', 'Ex.: respiração 4-7-8, música, água fria', 'Ex.: um cômodo tranquilo, caminhar', 'Ex.: amigo(a), familiar, conselheiro ou colega', 'Ex.: afastar objetos perigosos e ficar com outras pessoas'],
+                    planPrivacy: 'Planeje ações que possam ajudar você a se sentir mais seguro(a). O plano fica salvo neste navegador sem criptografia e pode ser visto por outras pessoas com acesso a este perfil.',
+                    planSave: 'Salvar neste dispositivo', planCopy: 'Copiar plano', planClear: 'Apagar plano',
+                    planHelper: 'Apoio rápido: envie HOME para 741741; ligue ou envie mensagem para 988 nos EUA; em caso de ferimento grave ou perigo físico imediato, ligue 911.',
+                    planStatus: { saved: 'Plano salvo neste navegador. Ele não é criptografado.', loaded: 'Plano salvo carregado deste navegador.', copied: 'Plano copiado para a área de transferência.', cleared: 'Plano salvo apagado.', error: 'Não foi possível concluir esta ação do plano. Tente novamente ou apague os dados deste site.' },
+                    footer: 'Se você ou outra pessoa estiver em perigo físico imediato, contate os serviços de emergência locais. Nos EUA, ligue 911 ou vá a um pronto-socorro.',
+                    backTop: '↑ Voltar ao topo',
+                    yesDanger: 'Sim — perigo imediato', noSafe: 'Não — estou em segurança',
+                    action911: 'Ligar para 911', action988: 'Ligar para 988', actionText988: 'Enviar mensagem para 988',
+                    actionText741741: 'Enviar HOME para 741741', actionPoison: 'Ligar para o Centro de Intoxicações (EUA)',
+                    viewCrisis: 'Ver recursos de crise',
+                    resourceCall: 'Ligar para {number}', resourceText: 'Enviar mensagem para {number}',
+                    resourceTextKeyword: 'Enviar {keyword} para {number}', resourceCallText: 'Ligar ou enviar mensagem para {number}'
+                },
+                pacer: {
+                    ready: 'Pronto', inhale: 'Inspire (4 s)', hold: 'Segure (7 s)', exhale: 'Expire (8 s)',
+                    readyText: 'Comece um ciclo suave: inspire por 4 segundos, segure por 7 e expire por 8.',
+                    inhaleText: 'Inspire lentamente pelo nariz…', holdText: 'Segure a respiração suavemente, sem tensão…',
+                    exhaleText: 'Expire lentamente e por completo pela boca…',
+                    start: 'Iniciar guia de respiração', stop: 'Parar guia de respiração'
+                },
+                replies: {
+                    breathing: 'Dificuldade para respirar, perda de consciência, convulsão ou não conseguir acordar alguém pode ser uma emergência médica. Contate os serviços de emergência locais agora; nos EUA, ligue <strong>911</strong>. Se também houver possível intoxicação ou overdose, ligue para o Centro de Intoxicações no <strong>1-800-222-1222</strong>.',
+                    overdose: 'Uma possível intoxicação ou overdose exige orientação especializada urgente. Nos EUA, ligue para o Centro de Intoxicações no <strong>1-800-222-1222</strong>. Se a pessoa estiver com dificuldade para respirar, inconsciente, convulsionando ou em perigo imediato, ligue <strong>911</strong>.',
+                    danger: 'Se houver perigo imediato, ferimento, overdose ou uma arma por perto, contate os serviços de emergência locais. Nos EUA, ligue <strong>911</strong> ou vá ao pronto-socorro. Se puder, afaste-se de qualquer coisa que possa ser usada para machucar você e procure alguém de confiança.',
+                    safe: 'Obrigado por me contar. Se esses pensamentos ficarem mais fortes ou você achar que pode agir, fique com alguém de confiança e contate o <strong>988</strong> ou <strong>911</strong> nos EUA. Você também pode abrir a seção de saúde mental e crise.',
+                    selfHarm: 'Obrigado por me contar. Se o corte for profundo, estiver aberto ou não parar de sangrar com pressão contínua, ligue para <strong>911</strong> ou procure atendimento urgente. Para apoio discreto por mensagem, envie <strong>HOME</strong> para <strong>741741</strong>. Nos EUA, você também pode ligar ou enviar mensagem para <strong>988</strong>.',
+                    triage: 'Você está em perigo imediato, ferido(a), ou acha que pode agir com base nesses pensamentos agora? Responda sim ou não. Em uma emergência, contate os serviços locais; nos EUA, ligue 911.',
+                    risk: 'Sinto muito que você esteja passando por tanta dor. Você importa. Está em perigo imediato, ferido(a), ou acha que pode agir com base nesses pensamentos agora?',
+                    fallback: 'Obrigado por escrever. Explore os recursos desta página ou ligue/envie mensagem para <strong>988</strong> nos EUA para apoio emocional. Em perigo imediato, ligue <strong>911</strong>.'
+                },
+                actions: { yes: 'Sim — perigo imediato', no: 'Não — estou em segurança', call911: 'Ligar para 911', call988: 'Ligar para 988', text988: 'Enviar mensagem para 988', text741741: 'Enviar HOME para 741741', poison: 'Ligar para o Centro de Intoxicações (EUA)', crisis: 'Ver recursos de crise' },
+                answers: {
+                    yes: ['sim', 'sim estou em perigo', 'sim posso agir'],
+                    safe: ['sim estou em segurança', 'estou em segurança', 'estou seguro', 'estou segura'],
+                    unsafe: ['não estou em segurança', 'não me sinto seguro', 'não me sinto segura', 'estou em perigo'],
+                    no: ['não', 'não estou em perigo']
+                },
+                phrases: [
+                    ['não quero mais viver', 'dont want to live'], ['não quero viver', 'dont want to live'], ['quero morrer', 'want to die'],
+                    ['quero me matar', 'kill myself'], ['suicídio', 'suicide'], ['não consigo respirar', 'cant breathe'],
+                    ['overdose', 'overdose'], ['intoxicação', 'poisoning'], ['automutilação', 'self harm'],
+                    ['moradia', 'housing'], ['comida', 'food'], ['terapia', 'therapy'], ['álcool', 'alcohol'],
+                    ['tráfico de pessoas', 'trafficking']
+                ]
+            },
+            zh: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | 危机与支持资源指南',
+                ui: {
+                    language: '语言', themeLabel: '切换颜色主题', emergencyLabel: '紧急操作（美国联系方式）', copyPrefix: '复制',
+                    dark: '🌙 深色模式', light: '☀️ 浅色模式',
+                    exit: '快速离开 ✕', openChat: '打开聊天助手', closeChat: '关闭聊天助手',
+                    closeDrawer: '关闭 Aurora 聊天助手', newChat: '新对话',
+                    send: '发送', chatTitle: 'Aurora 聊天助手', chatStatus: '自动回复 • 本地运行 • 无人监控',
+                    greeting: '我在这里陪着你。你不必独自承受这一切。此刻最难的是什么？或者我可以怎样帮你找到支持？',
+                    intro: '我是自动资源指南，不是实时或受监控的咨询服务。告诉我你需要哪种支持，或选择一个选项。',
+                    chips: ['自伤帮助', '酒精问题帮助', '安全计划', '短信帮助', '让我平静下来'],
+                    user: '你', typing: 'Aurora 正在回复', feedbackQuestion: '这个回答有帮助吗？',
+                    helpful: '有帮助', notHelpful: '没有帮助', feedbackThanks: '谢谢，很高兴这对你有帮助。',
+                    feedbackTry: '谢谢。请尝试其他选项，或联系危机支持服务。',
+                    heroBadge: '美国资源 • 自动指南 • 无人监控',
+                    heroTitle: 'HelpHub Aurora 支持资源指南',
+                    heroIntro: '查找危机热线、同伴支持、康复资源和应对工具。你不必独自寻找帮助。',
+                    privacy: '本页面不会询问你的姓名。每个外部服务都有自己的隐私和资格规定。随时连续按两次 Esc 可快速离开。',
+                    disclaimer: '这是自动资源指南，不是有人值守或监控的危机服务。大多数联系方式位于美国；服务、费用、隐私和资格要求各不相同。部分资源说明、常见问题解答和外部网站可能只有英文。这些翻译仅供一般参考，未经专业人员审核，不能代替急救或专业支持。若有即时人身危险，请联系当地急救服务；在美国拨打 911。美国的情绪危机支持可拨打或短信发送至 988。',
+                    searchPlaceholder: '描述你的感受（例如：“我不想活了”“我需要治疗”）…',
+                    chatPlaceholder: '告诉我发生了什么（例如：“我需要帮助”）…',
+                    searchLabel: '搜索支持资源', reset: '重置筛选',
+                    filterLabel: '按主题筛选资源', all: '所有资源（16）',
+                    searchGuide: '浏览下方资源，或打开 Aurora 聊天助手查看可用选项。',
+                    noResults: '未找到资源', noResultsText: '清除搜索内容或重置筛选，以查看所有类别。',
+                    categories: ['心理健康', '人际关系', '家庭暴力', 'LGBTQ+', '青少年与家庭', '物质使用', '性侵犯', '饮食障碍', '霸凌', '退伍军人', '心理治疗', '人口贩运', '老年人与照护者', '食物与住房', '残障与无障碍支持', '安全计划'],
+                    sanctuaryLabel: '平静与稳定情绪工具',
+                    sanctuaryTitles: ['5-4-3-2-1 感官安定练习', '4-7-8 平静呼吸练习', '可使用短信和在线聊天'],
+                    sanctuaryText: ['环顾周围并在心里说出：看到的5样东西、能触摸的4样、听到的3种声音、闻到的2种气味，以及尝到的1种味道。', '如果不方便或不想大声说话，可以使用短信或在线聊天联系受过培训的咨询人员。'],
+                    faq: '常见问题',
+                    reviewNote: '主要联系方式已于2026年12月9日根据官方网站核对。并非所有资源都经过全面审核；请向各服务提供方确认最新信息。',
+                    planTitle: '安全与应对计划',
+                    planLabels: ['1. 预警信号（想法、情绪或诱因）', '2. 现在我可以独自采取的应对方法', '3. 能帮助我的安全地点或分散注意力的事', '4. 可以联系的信任对象', '5. 现在如何让周围环境更安全'],
+                    planPlaceholders: ['例如：思绪很快、紧张、感到孤单', '例如：4-7-8 呼吸、音乐、冷水', '例如：安静的房间、散步', '例如：朋友、家人、辅导员或同事', '例如：移开危险物品并和他人待在一起'],
+                    planPrivacy: '提前规划帮助自己感觉更安全的行动。计划保存在此浏览器中，未加密，使用此浏览器配置文件的其他人可能会看到。',
+                    planSave: '保存到此设备', planCopy: '复制计划', planClear: '清除计划',
+                    planHelper: '快速支持：向 741741 发送 HOME；在美国拨打或短信联系 988；如有严重受伤或即时人身危险，请拨打 911。',
+                    planStatus: { saved: '计划已保存在此浏览器中，且未加密。', loaded: '已从此浏览器加载保存的计划。', copied: '计划已复制到剪贴板。', cleared: '已清除保存的计划。', error: '无法完成此计划操作。请重试或清除此网站的数据。' },
+                    footer: '如果你或他人面临即时人身危险，请联系当地急救服务。在美国拨打 911 或前往急诊室。',
+                    backTop: '↑ 返回顶部',
+                    yesDanger: '是 — 有即时危险', noSafe: '否 — 我现在安全',
+                    action911: '拨打 911', action988: '拨打 988', actionText988: '短信联系 988',
+                    actionText741741: '向 741741 发送 HOME', actionPoison: '联系美国毒物控制中心',
+                    viewCrisis: '查看危机支持资源',
+                    resourceCall: '拨打 {number}', resourceText: '短信联系 {number}',
+                    resourceTextKeyword: '向 {number} 发送 {keyword}', resourceCallText: '致电或短信联系 {number}'
+                },
+                pacer: {
+                    ready: '准备就绪', inhale: '吸气（4秒）', hold: '屏息（7秒）', exhale: '呼气（8秒）',
+                    readyText: '开始一个舒缓循环：吸气4秒，屏息7秒，然后呼气8秒。',
+                    inhaleText: '用鼻子慢慢吸气…', holdText: '轻轻屏息，不要紧张…',
+                    exhaleText: '用嘴慢慢、完整地呼气…',
+                    start: '开始呼吸练习', stop: '停止呼吸练习'
+                },
+                replies: {
+                    breathing: '呼吸困难、失去意识、抽搐或无法唤醒他人都可能是医疗急症。请立即联系当地急救服务；在美国拨打 <strong>911</strong>。如果也可能发生中毒或药物过量，请拨打美国毒物控制中心 <strong>1-800-222-1222</strong>。',
+                    overdose: '可能的中毒或药物过量需要立即获得专业指导。在美国拨打毒物控制中心 <strong>1-800-222-1222</strong>。如果当事人呼吸困难、失去意识、抽搐或面临即时危险，请立即拨打 <strong>911</strong>。',
+                    danger: '如果有即时危险、受伤、药物过量或附近有武器，请立即联系当地急救服务。在美国拨打 <strong>911</strong> 或前往急诊室。如果可以，请远离可能用来伤害自己的物品，并联系信任的人。',
+                    safe: '谢谢你告诉我。如果这些想法加重，或你觉得自己可能会采取行动，请和信任的人待在一起，并联系美国的 <strong>988</strong> 或 <strong>911</strong>。你也可以查看心理健康与危机支持部分。',
+                    selfHarm: '谢谢你告诉我。如果伤口很深、裂开，或持续按压后仍无法止血，请拨打 <strong>911</strong> 或立即就医。需要安静的短信支持时，可向 <strong>741741</strong> 发送 <strong>HOME</strong>。在美国也可拨打或短信联系 <strong>988</strong>。',
+                    triage: '你现在是否面临即时危险、受伤，或觉得自己可能会根据这些想法采取行动？请回答“是”或“否”。如遇紧急情况，请联系当地急救服务；在美国拨打 911。',
+                    risk: '很抱歉你正在承受这么多痛苦。你很重要。你现在是否面临即时危险、受伤，或觉得自己可能会根据这些想法采取行动？',
+                    fallback: '谢谢你联系我。你可以查看本页面的资源，或在美国拨打/短信联系 <strong>988</strong> 获得情绪支持。如有即时危险，请拨打 <strong>911</strong>。'
+                },
+                actions: { yes: '是 — 有即时危险', no: '否 — 我现在安全', call911: '拨打 911', call988: '拨打 988', text988: '短信联系 988', text741741: '向 741741 发送 HOME', poison: '联系美国毒物控制中心', crisis: '查看危机支持资源' },
+                answers: {
+                    yes: ['是', '是的', '我有危险'],
+                    safe: ['是我现在安全', '我现在安全', '我很安全'],
+                    unsafe: ['我不安全', '我现在不安全', '我有危险'],
+                    no: ['否', '不是', '我没有危险']
+                },
+                phrases: [
+                    ['不想活了', 'dont want to live'], ['不想继续活', 'dont want to live'], ['想死', 'want to die'],
+                    ['自杀', 'suicide'], ['无法呼吸', 'cant breathe'], ['不能呼吸', 'cant breathe'],
+                    ['药物过量', 'overdose'], ['中毒', 'poisoning'], ['自残', 'self harm'],
+                    ['住房', 'housing'], ['食物', 'food'], ['心理治疗', 'therapy'], ['酒精', 'alcohol'],
+                    ['人口贩运', 'trafficking']
+                ]
+            },
+            ar: {
+                direction: 'rtl',
+                title: 'HelpHub Aurora | دليل موارد الدعم والأزمات',
+                ui: {
+                    language: 'اللغة', themeLabel: 'تغيير ألوان المظهر', emergencyLabel: 'إجراءات الطوارئ (جهات اتصال أمريكية)', copyPrefix: 'نسخ',
+                    dark: '🌙 الوضع الداكن', light: '☀️ الوضع الفاتح',
+                    exit: 'خروج سريع ✕', openChat: 'فتح روبوت المحادثة', closeChat: 'إغلاق روبوت المحادثة',
+                    closeDrawer: 'إغلاق روبوت Aurora', newChat: 'محادثة جديدة',
+                    send: 'إرسال', chatTitle: 'روبوت Aurora', chatStatus: 'آلي • محلي • غير مراقب',
+                    greeting: 'أنا هنا معك. لست مضطرًا إلى مواجهة كل هذا وحدك. ما أصعب شيء الآن، أو كيف أساعدك في العثور على الدعم؟',
+                    intro: 'أنا دليل موارد آلي، ولست مستشارًا مباشرًا أو خدمة مراقبة. أخبرني بنوع الدعم الذي تبحث عنه أو اختر خيارًا.',
+                    chips: ['مساعدة لإيذاء النفس', 'مساعدة بشأن الكحول', 'خطة أمان', 'مساعدة بالرسائل', 'مساعدتي على الهدوء'],
+                    user: 'أنت', typing: 'Aurora يرد الآن', feedbackQuestion: 'هل كانت هذه الإجابة مفيدة؟',
+                    helpful: 'كانت مفيدة', notHelpful: 'لم تكن مفيدة', feedbackThanks: 'شكرًا، يسعدني أن ذلك أفادك.',
+                    feedbackTry: 'شكرًا. جرّب خيارًا آخر أو تواصل مع خدمة دعم الأزمات.',
+                    heroBadge: 'موارد أمريكية • دليل آلي • غير مراقب',
+                    heroTitle: 'دليل موارد الدعم من HelpHub Aurora',
+                    heroIntro: 'اعثر على خطوط الأزمات ودعم الأقران وموارد التعافي وأدوات التكيف. لست مضطرًا إلى معرفة نقطة البداية وحدك.',
+                    privacy: 'لا تطلب هذه الصفحة اسمك. لكل خدمة خارجية قواعدها الخاصة للخصوصية والأهلية. اضغط على Esc مرتين للخروج السريع.',
+                    disclaimer: 'هذا دليل موارد آلي وليس خدمة أزمات يعمل عليها موظفون أو يراقبونها. معظم جهات الاتصال في الولايات المتحدة؛ وتختلف الخدمات والتكاليف والخصوصية والأهلية. قد تكون بعض أوصاف الموارد وإجابات الأسئلة الشائعة والمواقع الخارجية باللغة الإنجليزية. الترجمات للتوجيه العام فقط ولم يراجعها متخصصون، ولا تحل محل خدمات الطوارئ أو الرعاية المهنية. عند وجود خطر جسدي فوري، اتصل بخدمات الطوارئ المحلية؛ وفي الولايات المتحدة اتصل بالرقم 911. للدعم النفسي في الولايات المتحدة، اتصل أو أرسل رسالة نصية إلى 988.',
+                    searchPlaceholder: 'صف شعورك (مثل: «لا أريد أن أعيش»، «أحتاج إلى علاج نفسي»)…',
+                    chatPlaceholder: 'أخبرني بما يحدث (مثل: «أحتاج إلى مساعدة») …',
+                    searchLabel: 'البحث عن موارد الدعم', reset: 'إعادة ضبط عوامل التصفية',
+                    filterLabel: 'تصفية الموارد حسب الموضوع', all: 'كل الموارد (16)',
+                    searchGuide: 'تصفح الموارد أدناه أو افتح روبوت Aurora للاطلاع على الخيارات.',
+                    noResults: 'لم يتم العثور على موارد', noResultsText: 'امسح البحث أو أعد ضبط عوامل التصفية لعرض كل الفئات.',
+                    categories: ['الصحة النفسية', 'العلاقات', 'العنف المنزلي', 'مجتمع LGBTQ+', 'الشباب والعائلات', 'تعاطي المواد', 'الاعتداء الجنسي', 'اضطرابات الأكل', 'التنمر', 'المحاربون القدامى', 'العلاج النفسي', 'الاتجار بالبشر', 'كبار السن ومقدمو الرعاية', 'الغذاء والسكن', 'الإعاقة وإمكانية الوصول', 'خطة الأمان'],
+                    sanctuaryLabel: 'أدوات للتهدئة والتركيز على الحاضر',
+                    sanctuaryTitles: ['تمرين الحواس 5-4-3-2-1', 'تنفس مهدئ 4-7-8', 'الدعم النصي والمحادثة متاحان'],
+                    sanctuaryText: ['انظر حولك وسمِّ في ذهنك 5 أشياء تراها، و4 أشياء تلمسها، و3 أصوات تسمعها، ورائحتين تشمهما، ومذاقًا واحدًا تتذوقه.', 'إذا كان الكلام بصوت مرتفع غير آمن أو مرهقًا، يمكنك إرسال رسالة نصية أو استخدام المحادثة للتواصل مع مستشار.'],
+                    faq: 'الأسئلة الشائعة',
+                    reviewNote: 'تم التحقق من جهات الاتصال الرئيسية في المواقع الرسمية بتاريخ 9 ديسمبر 2026. لم تُراجع جميع الموارد بشكل شامل؛ يرجى تأكيد التفاصيل مع كل جهة.',
+                    planTitle: 'خطة الأمان والتكيف',
+                    planLabels: ['1. علامات التحذير (أفكار أو مشاعر أو محفزات)', '2. ما يمكنني فعله بنفسي الآن', '3. أماكن آمنة أو أنشطة تشتت انتباهي', '4. أشخاص أثق بهم للاتصال أو المراسلة', '5. كيف أجعل المكان أكثر أمانًا الآن'],
+                    planPlaceholders: ['مثال: تسارع الأفكار، توتر، شعور بالوحدة', 'مثال: تنفس 4-7-8، موسيقى، ماء بارد', 'مثال: غرفة هادئة، المشي', 'مثال: صديق، قريب، مستشار أو زميل', 'مثال: إبعاد الأشياء الخطرة والبقاء مع الآخرين'],
+                    planPrivacy: 'خطط مسبقًا لخطوات قد تساعدك على الشعور بأمان أكبر. تُحفظ الخطة في هذا المتصفح دون تشفير، وقد يراها من لديه حق الوصول إلى ملف المتصفح.',
+                    planSave: 'حفظ على هذا الجهاز', planCopy: 'نسخ الخطة', planClear: 'مسح الخطة',
+                    planHelper: 'دعم سريع: أرسل HOME إلى 741741؛ اتصل أو أرسل رسالة إلى 988 في الولايات المتحدة؛ واتصل بـ911 عند الإصابة الخطيرة أو الخطر الجسدي الفوري.',
+                    planStatus: { saved: 'حُفظت الخطة في هذا المتصفح، وهي غير مشفرة.', loaded: 'تم تحميل الخطة المحفوظة من هذا المتصفح.', copied: 'تم نسخ الخطة إلى الحافظة.', cleared: 'تم مسح الخطة المحفوظة.', error: 'تعذر إكمال هذا الإجراء للخطة. حاول مرة أخرى أو امسح بيانات هذا الموقع.' },
+                    footer: 'إذا كنت أنت أو شخص آخر في خطر جسدي فوري، فاتصل بخدمات الطوارئ المحلية. في الولايات المتحدة اتصل بـ911 أو اذهب إلى قسم الطوارئ.',
+                    backTop: '↑ العودة إلى الأعلى',
+                    yesDanger: 'نعم — يوجد خطر فوري', noSafe: 'لا — أنا بأمان الآن',
+                    action911: 'اتصل بـ911', action988: 'اتصل بـ988', actionText988: 'أرسل رسالة إلى 988',
+                    actionText741741: 'أرسل HOME إلى 741741', actionPoison: 'اتصل بمركز السموم (الولايات المتحدة)',
+                    viewCrisis: 'عرض موارد الأزمات',
+                    resourceCall: 'اتصل بـ{number}', resourceText: 'أرسل رسالة إلى {number}',
+                    resourceTextKeyword: 'أرسل {keyword} إلى {number}', resourceCallText: 'اتصل أو أرسل رسالة إلى {number}'
+                },
+                pacer: {
+                    ready: 'جاهز', inhale: 'شهيق (4 ثوانٍ)', hold: 'احبس النفس (7 ثوانٍ)', exhale: 'زفير (8 ثوانٍ)',
+                    readyText: 'ابدأ دورة هادئة: خذ شهيقًا 4 ثوانٍ، واحبس النفس 7 ثوانٍ، ثم أخرج الزفير 8 ثوانٍ.',
+                    inhaleText: 'خذ شهيقًا ببطء من الأنف…', holdText: 'احبس النفس برفق ومن دون توتر…',
+                    exhaleText: 'أخرج الزفير ببطء وبالكامل من الفم…',
+                    start: 'بدء تمرين التنفس', stop: 'إيقاف تمرين التنفس'
+                },
+                replies: {
+                    breathing: 'قد تكون صعوبة التنفس أو فقدان الوعي أو التشنج أو عدم القدرة على إيقاظ شخص حالة طبية طارئة. اتصل فورًا بخدمات الطوارئ المحلية؛ وفي الولايات المتحدة اتصل بـ<strong>911</strong>. إذا كان هناك احتمال تسمم أو جرعة زائدة أيضًا، فاتصل بمركز السموم على <strong>1-800-222-1222</strong>.',
+                    overdose: 'يتطلب احتمال التسمم أو الجرعة الزائدة إرشادًا متخصصًا عاجلًا. في الولايات المتحدة اتصل بمركز السموم على <strong>1-800-222-1222</strong>. إذا كان الشخص يعاني صعوبة في التنفس أو فاقدًا للوعي أو يتشنج أو في خطر فوري، فاتصل بـ<strong>911</strong>.',
+                    danger: 'إذا كان هناك خطر فوري أو إصابة أو جرعة زائدة أو سلاح قريب، فاتصل بخدمات الطوارئ المحلية الآن. في الولايات المتحدة اتصل بـ<strong>911</strong> أو اذهب إلى قسم الطوارئ. إذا استطعت، ابتعد عن أي شيء قد تستخدمه لإيذاء نفسك واتصل بشخص تثق به.',
+                    safe: 'شكرًا لإخباري. إذا ازدادت هذه الأفكار أو ظننت أنك قد تتصرف بناءً عليها، فابقَ مع شخص تثق به واتصل بـ<strong>988</strong> أو <strong>911</strong> في الولايات المتحدة. يمكنك أيضًا فتح قسم دعم الصحة النفسية والأزمات.',
+                    selfHarm: 'شكرًا لإخباري. إذا كان الجرح عميقًا أو مفتوحًا أو لم يتوقف النزيف مع الضغط المستمر، فاتصل بـ<strong>911</strong> أو اطلب رعاية طبية عاجلة. للدعم النصي بسرية، أرسل <strong>HOME</strong> إلى <strong>741741</strong>. وفي الولايات المتحدة يمكنك أيضًا الاتصال أو إرسال رسالة إلى <strong>988</strong>.',
+                    triage: 'هل تواجه خطرًا فوريًا أو أُصبت، أو تعتقد أنك قد تتصرف بناءً على هذه الأفكار الآن؟ أجب بنعم أو لا. في الطوارئ اتصل بخدمات الطوارئ المحلية؛ وفي الولايات المتحدة اتصل بـ911.',
+                    risk: 'آسف لأنك تمر بكل هذا الألم. أنت مهم. هل تواجه خطرًا فوريًا أو أُصبت، أو تعتقد أنك قد تتصرف بناءً على هذه الأفكار الآن؟',
+                    fallback: 'شكرًا لتواصلك. تصفح موارد هذه الصفحة أو اتصل أو أرسل رسالة إلى <strong>988</strong> في الولايات المتحدة للدعم النفسي. في الخطر الفوري اتصل بـ<strong>911</strong>.'
+                },
+                actions: { yes: 'نعم — يوجد خطر فوري', no: 'لا — أنا بأمان الآن', call911: 'اتصل بـ911', call988: 'اتصل بـ988', text988: 'أرسل رسالة إلى 988', text741741: 'أرسل HOME إلى 741741', poison: 'اتصل بمركز السموم (الولايات المتحدة)', crisis: 'عرض موارد الأزمات' },
+                answers: {
+                    yes: ['نعم', 'نعم أنا في خطر', 'قد أتصرف'],
+                    safe: ['نعم أنا بأمان', 'أنا بأمان الآن'],
+                    unsafe: ['لست بأمان', 'أنا لست بأمان', 'أنا في خطر'],
+                    no: ['لا', 'لا لست في خطر']
+                },
+                phrases: [
+                    ['لا أريد أن أعيش', 'dont want to live'], ['أريد أن أموت', 'want to die'], ['انتحار', 'suicide'],
+                    ['لا أستطيع التنفس', 'cant breathe'], ['جرعة زائدة', 'overdose'], ['تسمم', 'poisoning'],
+                    ['إيذاء النفس', 'self harm'], ['سكن', 'housing'], ['طعام', 'food'], ['علاج نفسي', 'therapy'],
+                    ['كحول', 'alcohol'], ['الاتجار بالبشر', 'trafficking']
+                ]
+            },
+            tl: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | Gabay sa suporta at krisis',
+                ui: {
+                    language: 'Wika', themeLabel: 'Palitan ang kulay ng tema', emergencyLabel: 'Mga aksiyong pang-emergency (mga contact sa U.S.)', copyPrefix: 'Kopyahin',
+                    dark: '🌙 Madilim na tema', light: '☀️ Maliwanag na tema',
+                    exit: 'Mabilis na umalis ✕', openChat: 'Buksan ang chatbot', closeChat: 'Isara ang chatbot',
+                    closeDrawer: 'Isara ang Aurora chatbot', newChat: 'Bagong usapan',
+                    send: 'Ipadala', chatTitle: 'Aurora Chatbot', chatStatus: 'Awtomatiko • Lokal • Hindi mino-monitor',
+                    greeting: 'Nandito ako para sa iyo. Hindi mo kailangang dalhin ito nang mag-isa. Ano ang pinakamahirap ngayon, o paano kita matutulungang makahanap ng suporta?',
+                    intro: 'Awtomatikong gabay ito sa mga mapagkukunan, hindi live o mino-monitor na tagapayo. Sabihin kung anong suporta ang hinahanap mo o pumili ng opsyon.',
+                    chips: ['Tulong sa pananakit sa sarili', 'Tulong sa alak', 'Plano para sa kaligtasan', 'Tulong sa text', 'Kumalma'],
+                    user: 'Ikaw', typing: 'Sumasagot si Aurora', feedbackQuestion: 'Nakatulong ba ang sagot na ito?',
+                    helpful: 'Nakatulong', notHelpful: 'Hindi nakatulong', feedbackThanks: 'Salamat; natutuwa akong nakatulong ito.',
+                    feedbackTry: 'Salamat. Subukan ang ibang opsyon o makipag-ugnayan sa serbisyo para sa krisis.',
+                    heroBadge: 'Mga mapagkukunan sa U.S. • Awtomatikong gabay • Hindi mino-monitor',
+                    heroTitle: 'Gabay sa mga mapagkukunan ng HelpHub Aurora',
+                    heroIntro: 'Maghanap ng mga crisis line, suporta ng kapwa, mapagkukunan sa paggaling, at mga paraan ng pagharap. Hindi mo kailangang magsimula nang mag-isa.',
+                    privacy: 'Hindi hinihingi ng pahinang ito ang pangalan mo. May sariling patakaran sa privacy at pagiging kwalipikado ang bawat panlabas na serbisyo. Pindutin ang Esc nang dalawang beses para mabilis na umalis.',
+                    disclaimer: 'Awtomatikong gabay ito sa mga mapagkukunan, hindi mino-monitor o pinatatakbong crisis service. Karamihan sa mga contact ay nasa U.S.; nag-iiba ang serbisyo, gastos, privacy, at kwalipikasyon. Maaaring Ingles ang ilang paglalarawan ng mapagkukunan, sagot sa mga madalas itanong, at panlabas na website. Pangkalahatang gabay lamang ang mga salin, hindi sinuri ng mga propesyonal, at hindi kapalit ng serbisyong pang-emergency o propesyonal na tulong. Kung may agarang panganib sa katawan, tawagan ang lokal na serbisyong pang-emergency; sa U.S., tumawag sa 911. Para sa emosyonal na suporta sa U.S., tumawag o mag-text sa 988.',
+                    searchPlaceholder: 'Ilarawan ang nararamdaman mo (hal. “ayoko nang mabuhay”, “kailangan ko ng therapy”)…',
+                    chatPlaceholder: 'Sabihin kung ano ang nangyayari (hal. “kailangan ko ng tulong”)…',
+                    searchLabel: 'Maghanap ng mga mapagkukunan ng suporta', reset: 'I-reset ang mga filter',
+                    filterLabel: 'I-filter ang mga mapagkukunan ayon sa paksa', all: 'Lahat ng mapagkukunan (16)',
+                    searchGuide: 'Tingnan ang mga mapagkukunan sa ibaba o buksan ang Aurora chatbot para sa mga opsyon.',
+                    noResults: 'Walang nahanap na mapagkukunan', noResultsText: 'Burahin ang paghahanap o i-reset ang mga filter para makita ang lahat ng kategorya.',
+                    categories: ['Kalusugang pangkaisipan', 'Mga relasyon', 'Karahasan sa tahanan', 'LGBTQ+', 'Kabataan at pamilya', 'Paggamit ng substansiya', 'Seksuwal na pang-aabuso', 'Eating disorder', 'Pambu-bully', 'Mga beterano', 'Therapy', 'Human trafficking', 'Nakatatanda at tagapag-alaga', 'Pagkain at tirahan', 'Kapansanan at access', 'Plano para sa kaligtasan'],
+                    sanctuaryLabel: 'Mga paraan para kumalma at manatili sa kasalukuyan',
+                    sanctuaryTitles: ['Pagkilala sa pandama 5-4-3-2-1', 'Pampakalma na paghinga 4-7-8', 'May text at chat na suporta'],
+                    sanctuaryText: ['Tumingin sa paligid at tahimik na pangalanan ang 5 bagay na nakikita, 4 na nahahawakan, 3 na naririnig, 2 na naaamoy, at 1 na nalalasahan.', 'Kung hindi ligtas o nakakapagod magsalita nang malakas, maaari kang mag-text o makipag-chat sa isang tagapayo.'],
+                    faq: 'Mga madalas itanong',
+                    reviewNote: 'Sinuri ang mga pangunahing contact sa mga opisyal na website noong Disyembre 9, 2026. Hindi lubusang nasuri ang lahat ng mapagkukunan; tiyakin ang detalye sa bawat provider.',
+                    planTitle: 'Plano para sa kaligtasan at pagharap',
+                    planLabels: ['1. Mga babalang palatandaan (isip, damdamin, o trigger)', '2. Mga kaya kong gawin mag-isa ngayon', '3. Ligtas na lugar o makatutulong na pang-abala', '4. Mga pinagkakatiwalaang taong matatawagan o mate-text', '5. Paano gagawing mas ligtas ang paligid ko ngayon'],
+                    planPlaceholders: ['Hal. mabilis na isip, tensiyon, pag-iisa', 'Hal. 4-7-8 na paghinga, musika, malamig na tubig', 'Hal. tahimik na kuwarto, paglalakad', 'Hal. kaibigan, kapamilya, tagapayo, o katrabaho', 'Hal. ilayo ang mapanganib na bagay at sumama sa iba'],
+                    planPrivacy: 'Magplano ng mga hakbang na makatutulong para maging mas ligtas ang pakiramdam mo. Naka-save ang plano sa browser na ito nang walang encryption at maaaring makita ng iba na may access sa profile.',
+                    planSave: 'I-save sa device na ito', planCopy: 'Kopyahin ang plano', planClear: 'Burahin ang plano',
+                    planHelper: 'Mabilis na suporta: i-text ang HOME sa 741741; tumawag o mag-text sa 988 sa U.S.; para sa malubhang pinsala o agarang pisikal na panganib, tumawag sa 911.',
+                    planStatus: { saved: 'Naka-save ang plano sa browser na ito at hindi naka-encrypt.', loaded: 'Na-load ang naka-save na plano mula sa browser na ito.', copied: 'Nakopya ang plano sa clipboard.', cleared: 'Nabura ang naka-save na plano.', error: 'Hindi maisagawa ang pagkilos sa plano. Subukan muli o burahin ang data ng site na ito.' },
+                    footer: 'Kung ikaw o ang ibang tao ay nasa agarang pisikal na panganib, tawagan ang lokal na serbisyong pang-emergency. Sa U.S., tumawag sa 911 o pumunta sa emergency room.',
+                    backTop: '↑ Bumalik sa itaas',
+                    yesDanger: 'Oo — may agarang panganib', noSafe: 'Hindi — ligtas ako ngayon',
+                    action911: 'Tumawag sa 911', action988: 'Tumawag sa 988', actionText988: 'Mag-text sa 988',
+                    actionText741741: 'I-text ang HOME sa 741741', actionPoison: 'Tumawag sa Poison Control (U.S.)',
+                    viewCrisis: 'Tingnan ang mga mapagkukunan para sa krisis',
+                    resourceCall: 'Tumawag sa {number}', resourceText: 'Mag-text sa {number}',
+                    resourceTextKeyword: 'I-text ang {keyword} sa {number}', resourceCallText: 'Tumawag o mag-text sa {number}'
+                },
+                pacer: {
+                    ready: 'Handa na', inhale: 'Langhap (4 s)', hold: 'Pigilan (7 s)', exhale: 'Bugha (8 s)',
+                    readyText: 'Simulan ang banayad na siklo: langhap nang 4 segundo, pigilan nang 7, at bugha nang 8.',
+                    inhaleText: 'Dahan-dahang langhap sa ilong…', holdText: 'Dahan-dahang pigilan ang hininga…',
+                    exhaleText: 'Dahan-dahan at lubusang bugha sa bibig…',
+                    start: 'Simulan ang gabay sa paghinga', stop: 'Itigil ang gabay sa paghinga'
+                },
+                replies: {
+                    breathing: 'Maaaring emerhensiyang medikal ang hirap sa paghinga, pagkawala ng malay, kombulsyon, o hindi magising ang isang tao. Tawagan agad ang lokal na serbisyong pang-emergency; sa U.S., tumawag sa <strong>911</strong>. Kung posibleng may pagkalason o overdose din, tawagan ang Poison Control sa <strong>1-800-222-1222</strong>.',
+                    overdose: 'Kailangan ng agarang payo ng eksperto sa posibleng pagkalason o overdose. Sa U.S., tawagan ang Poison Control sa <strong>1-800-222-1222</strong>. Kung hirap huminga, walang malay, nangingisay, o nasa agarang panganib ang tao, tumawag sa <strong>911</strong>.',
+                    danger: 'Kung may agarang panganib, pinsala, overdose, o armas sa malapit, tawagan agad ang lokal na serbisyong pang-emergency. Sa U.S., tumawag sa <strong>911</strong> o pumunta sa emergency room. Kung kaya, lumayo sa anumang maaaring gamitin para saktan ang sarili at kontakin ang taong pinagkakatiwalaan mo.',
+                    safe: 'Salamat sa pagsabi sa akin. Kung lumala ang mga kaisipang ito o baka kumilos ka, manatili kasama ang taong pinagkakatiwalaan mo at kontakin ang <strong>988</strong> o <strong>911</strong> sa U.S. Maaari mo ring buksan ang seksiyon para sa kalusugang pangkaisipan at krisis.',
+                    selfHarm: 'Salamat sa pagsabi sa akin. Kung malalim o nakanganga ang sugat, o hindi tumitigil ang pagdurugo kahit tuloy-tuloy ang pagdiin, tumawag sa <strong>911</strong> o magpagamot agad. Para sa pribadong suporta sa text, i-text ang <strong>HOME</strong> sa <strong>741741</strong>. Sa U.S., maaari ka ring tumawag o mag-text sa <strong>988</strong>.',
+                    triage: 'Nasa agarang panganib ka ba, nasaktan, o sa palagay mo ay maaari kang kumilos batay sa mga kaisipang ito ngayon? Sumagot ng oo o hindi. Kung emerhensiya, tawagan ang lokal na serbisyong pang-emergency; sa U.S., tumawag sa 911.',
+                    risk: 'Ikinalulungkot kong napakasakit ng pinagdaraanan mo. Mahalaga ka. Nasa agarang panganib ka ba, nasaktan, o sa palagay mo ay maaari kang kumilos batay sa mga kaisipang ito ngayon?',
+                    fallback: 'Salamat sa paglapit. Tingnan ang mga mapagkukunan sa pahinang ito o tumawag/mag-text sa <strong>988</strong> sa U.S. para sa emosyonal na suporta. Kung may agarang panganib, tumawag sa <strong>911</strong>.'
+                },
+                actions: { yes: 'Oo — may agarang panganib', no: 'Hindi — ligtas ako ngayon', call911: 'Tumawag sa 911', call988: 'Tumawag sa 988', text988: 'Mag-text sa 988', text741741: 'I-text ang HOME sa 741741', poison: 'Tumawag sa Poison Control (U.S.)', crisis: 'Tingnan ang mga mapagkukunan para sa krisis' },
+                answers: {
+                    yes: ['oo', 'oo nasa panganib ako', 'maaari akong kumilos'],
+                    safe: ['oo ligtas ako', 'ligtas ako ngayon'],
+                    unsafe: ['hindi ako ligtas', 'hindi ligtas ang pakiramdam ko', 'nasa panganib ako'],
+                    no: ['hindi', 'hindi ako nasa panganib']
+                },
+                phrases: [
+                    ['ayoko nang mabuhay', 'dont want to live'], ['gusto kong mamatay', 'want to die'], ['magpakamatay', 'suicide'],
+                    ['hindi makahinga', 'trouble breathing'], ['hindi ako makahinga', 'cant breathe'], ['overdose', 'overdose'],
+                    ['pagkalason', 'poisoning'], ['saktan ang sarili', 'self harm'], ['tirahan', 'housing'],
+                    ['pagkain', 'food'], ['therapy', 'therapy'], ['alak', 'alcohol'], ['human trafficking', 'trafficking']
+                ]
+            },
+            vi: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | Hướng dẫn hỗ trợ và khủng hoảng',
+                ui: {
+                    language: 'Ngôn ngữ', themeLabel: 'Đổi giao diện màu', emergencyLabel: 'Thao tác khẩn cấp (liên hệ tại Hoa Kỳ)', copyPrefix: 'Sao chép',
+                    dark: '🌙 Giao diện tối', light: '☀️ Giao diện sáng',
+                    exit: 'Thoát nhanh ✕', openChat: 'Mở chatbot', closeChat: 'Đóng chatbot',
+                    closeDrawer: 'Đóng chatbot Aurora', newChat: 'Cuộc trò chuyện mới',
+                    send: 'Gửi', chatTitle: 'Chatbot Aurora', chatStatus: 'Tự động • Cục bộ • Không được giám sát',
+                    greeting: 'Tôi ở đây cùng bạn. Bạn không cần phải tự mình gánh chịu mọi thứ. Điều gì khó khăn nhất lúc này, hoặc tôi có thể giúp bạn tìm hỗ trợ như thế nào?',
+                    intro: 'Tôi là hướng dẫn tài nguyên tự động, không phải tư vấn viên trực tiếp hay được giám sát. Hãy cho biết bạn cần hỗ trợ gì hoặc chọn một mục.',
+                    chips: ['Hỗ trợ tự làm hại bản thân', 'Hỗ trợ về rượu', 'Kế hoạch an toàn', 'Hỗ trợ qua tin nhắn', 'Giúp tôi bình tĩnh'],
+                    user: 'Bạn', typing: 'Aurora đang trả lời', feedbackQuestion: 'Câu trả lời này có hữu ích không?',
+                    helpful: 'Có ích', notHelpful: 'Không hữu ích', feedbackThanks: 'Cảm ơn; tôi mừng vì câu trả lời hữu ích.',
+                    feedbackTry: 'Cảm ơn. Hãy thử lựa chọn khác hoặc liên hệ dịch vụ hỗ trợ khủng hoảng.',
+                    heroBadge: 'Tài nguyên tại Hoa Kỳ • Hướng dẫn tự động • Không giám sát',
+                    heroTitle: 'Hướng dẫn tài nguyên hỗ trợ HelpHub Aurora',
+                    heroIntro: 'Tìm đường dây khủng hoảng, hỗ trợ đồng đẳng, tài nguyên phục hồi và công cụ ứng phó. Bạn không cần tự mình tìm cách bắt đầu.',
+                    privacy: 'Trang này không hỏi tên bạn. Mỗi dịch vụ bên ngoài có quy định riêng về quyền riêng tư và điều kiện sử dụng. Nhấn Esc hai lần để thoát nhanh.',
+                    disclaimer: 'Đây là danh mục tài nguyên tự động, không phải dịch vụ khủng hoảng có nhân viên hoặc được giám sát. Hầu hết liên hệ ở Hoa Kỳ; dịch vụ, chi phí, quyền riêng tư và điều kiện khác nhau. Một số mô tả tài nguyên, câu trả lời thường gặp và trang web bên ngoài có thể bằng tiếng Anh. Bản dịch chỉ nhằm cung cấp hướng dẫn chung, chưa được chuyên gia kiểm duyệt và không thay thế dịch vụ khẩn cấp hoặc hỗ trợ chuyên môn. Nếu có nguy hiểm thể chất tức thì, hãy gọi dịch vụ khẩn cấp địa phương; tại Hoa Kỳ gọi 911. Để được hỗ trợ khủng hoảng tại Hoa Kỳ, gọi hoặc nhắn tin 988.',
+                    searchPlaceholder: 'Mô tả cảm xúc của bạn (ví dụ: “không muốn sống nữa”, “cần trị liệu”)…',
+                    chatPlaceholder: 'Hãy kể điều đang xảy ra (ví dụ: “tôi cần giúp đỡ”)…',
+                    searchLabel: 'Tìm tài nguyên hỗ trợ', reset: 'Đặt lại bộ lọc',
+                    filterLabel: 'Lọc tài nguyên theo chủ đề', all: 'Tất cả tài nguyên (16)',
+                    searchGuide: 'Xem các tài nguyên bên dưới hoặc mở chatbot Aurora để tìm lựa chọn phù hợp.',
+                    noResults: 'Không tìm thấy tài nguyên', noResultsText: 'Xóa nội dung tìm kiếm hoặc đặt lại bộ lọc để xem tất cả danh mục.',
+                    categories: ['Sức khỏe tâm thần', 'Mối quan hệ', 'Bạo lực gia đình', 'LGBTQ+', 'Thanh thiếu niên và gia đình', 'Sử dụng chất gây nghiện', 'Tấn công tình dục', 'Rối loạn ăn uống', 'Bắt nạt', 'Cựu chiến binh', 'Trị liệu', 'Buôn người', 'Người cao tuổi và người chăm sóc', 'Thực phẩm và nhà ở', 'Khuyết tật và hỗ trợ tiếp cận', 'Kế hoạch an toàn'],
+                    sanctuaryLabel: 'Công cụ giúp bình tĩnh và tập trung vào hiện tại',
+                    sanctuaryTitles: ['Neo giác quan 5-4-3-2-1', 'Hướng dẫn thở bình tĩnh 4-7-8', 'Có hỗ trợ qua tin nhắn và trò chuyện'],
+                    sanctuaryText: ['Nhìn quanh và thầm gọi tên 5 thứ bạn thấy, 4 thứ bạn có thể chạm, 3 âm thanh bạn nghe, 2 mùi bạn ngửi và 1 vị bạn nếm.', 'Nếu nói thành lời không an toàn hoặc khiến bạn mệt mỏi, bạn có thể nhắn tin hoặc trò chuyện với tư vấn viên.'],
+                    faq: 'Câu hỏi thường gặp',
+                    reviewNote: 'Các liên hệ chính đã được đối chiếu với trang web chính thức vào ngày 9 tháng 12 năm 2026. Không phải tất cả tài nguyên đều được rà soát đầy đủ; hãy xác nhận thông tin với từng nhà cung cấp.',
+                    planTitle: 'Kế hoạch an toàn và ứng phó',
+                    planLabels: ['1. Dấu hiệu cảnh báo (suy nghĩ, cảm xúc hoặc yếu tố kích hoạt)', '2. Việc tôi có thể tự làm ngay bây giờ', '3. Nơi an toàn hoặc hoạt động giúp phân tâm', '4. Người đáng tin cậy để gọi hoặc nhắn tin', '5. Cách làm cho không gian an toàn hơn ngay lúc này'],
+                    planPlaceholders: ['Ví dụ: suy nghĩ dồn dập, căng thẳng, cô đơn', 'Ví dụ: thở 4-7-8, nghe nhạc, nước lạnh', 'Ví dụ: phòng yên tĩnh, đi dạo', 'Ví dụ: bạn bè, gia đình, cố vấn hoặc đồng nghiệp', 'Ví dụ: cất vật nguy hiểm và ở cạnh người khác'],
+                    planPrivacy: 'Lên kế hoạch trước cho những việc có thể giúp bạn cảm thấy an toàn hơn. Kế hoạch được lưu trong trình duyệt này, không được mã hóa và người khác dùng hồ sơ này có thể xem.',
+                    planSave: 'Lưu trên thiết bị này', planCopy: 'Sao chép kế hoạch', planClear: 'Xóa kế hoạch',
+                    planHelper: 'Hỗ trợ nhanh: nhắn HOME đến 741741; gọi hoặc nhắn 988 tại Hoa Kỳ; nếu bị thương nặng hoặc nguy hiểm thể chất tức thì, gọi 911.',
+                    planStatus: { saved: 'Đã lưu kế hoạch trong trình duyệt này; kế hoạch không được mã hóa.', loaded: 'Đã tải kế hoạch đã lưu từ trình duyệt này.', copied: 'Đã sao chép kế hoạch vào bộ nhớ tạm.', cleared: 'Đã xóa kế hoạch đã lưu.', error: 'Không thể hoàn tất thao tác với kế hoạch. Hãy thử lại hoặc xóa dữ liệu của trang web này.' },
+                    footer: 'Nếu bạn hoặc người khác gặp nguy hiểm thể chất tức thì, hãy gọi dịch vụ khẩn cấp địa phương. Tại Hoa Kỳ, gọi 911 hoặc đến phòng cấp cứu.',
+                    backTop: '↑ Trở lên đầu trang',
+                    yesDanger: 'Có — đang gặp nguy hiểm tức thì', noSafe: 'Không — hiện tôi an toàn',
+                    action911: 'Gọi 911', action988: 'Gọi 988', actionText988: 'Nhắn tin 988',
+                    actionText741741: 'Nhắn HOME đến 741741', actionPoison: 'Gọi Trung tâm Chống độc (Hoa Kỳ)',
+                    viewCrisis: 'Xem tài nguyên hỗ trợ khủng hoảng',
+                    resourceCall: 'Gọi {number}', resourceText: 'Nhắn tin {number}',
+                    resourceTextKeyword: 'Gửi {keyword} đến {number}', resourceCallText: 'Gọi hoặc nhắn tin {number}'
+                },
+                pacer: {
+                    ready: 'Sẵn sàng', inhale: 'Hít vào (4 giây)', hold: 'Giữ (7 giây)', exhale: 'Thở ra (8 giây)',
+                    readyText: 'Bắt đầu chu kỳ nhẹ nhàng: hít vào 4 giây, giữ 7 giây, rồi thở ra 8 giây.',
+                    inhaleText: 'Từ từ hít vào bằng mũi…', holdText: 'Nhẹ nhàng giữ hơi thở, không gồng…',
+                    exhaleText: 'Từ từ thở ra hết bằng miệng…',
+                    start: 'Bắt đầu hướng dẫn thở', stop: 'Dừng hướng dẫn thở'
+                },
+                replies: {
+                    breathing: 'Khó thở, bất tỉnh, co giật hoặc không thể đánh thức ai đó có thể là cấp cứu y tế. Hãy liên hệ dịch vụ khẩn cấp địa phương ngay; tại Hoa Kỳ gọi <strong>911</strong>. Nếu cũng có thể bị ngộ độc hoặc dùng thuốc quá liều, gọi Trung tâm Chống độc theo số <strong>1-800-222-1222</strong>.',
+                    overdose: 'Nghi ngờ ngộ độc hoặc dùng thuốc quá liều cần được chuyên gia hướng dẫn khẩn cấp. Tại Hoa Kỳ, gọi Trung tâm Chống độc theo số <strong>1-800-222-1222</strong>. Nếu người đó khó thở, bất tỉnh, co giật hoặc gặp nguy hiểm tức thì, gọi <strong>911</strong>.',
+                    danger: 'Nếu có nguy hiểm tức thì, bị thương, dùng thuốc quá liều hoặc có vũ khí gần đó, hãy liên hệ dịch vụ khẩn cấp địa phương ngay. Tại Hoa Kỳ, gọi <strong>911</strong> hoặc đến phòng cấp cứu. Nếu có thể, hãy tránh xa vật có thể dùng để làm hại bản thân và liên hệ người bạn tin tưởng.',
+                    safe: 'Cảm ơn bạn đã nói với tôi. Nếu những suy nghĩ này mạnh hơn hoặc bạn nghĩ mình có thể hành động, hãy ở cạnh người bạn tin tưởng và liên hệ <strong>988</strong> hoặc <strong>911</strong> tại Hoa Kỳ. Bạn cũng có thể mở mục hỗ trợ sức khỏe tâm thần và khủng hoảng.',
+                    selfHarm: 'Cảm ơn bạn đã nói với tôi. Nếu vết cắt sâu, há miệng hoặc vẫn chảy máu sau khi ấn liên tục, hãy gọi <strong>911</strong> hoặc tìm chăm sóc y tế khẩn cấp. Để được hỗ trợ kín đáo qua tin nhắn, gửi <strong>HOME</strong> đến <strong>741741</strong>. Tại Hoa Kỳ, bạn cũng có thể gọi hoặc nhắn tin <strong>988</strong>.',
+                    triage: 'Bạn có đang gặp nguy hiểm tức thì, bị thương, hoặc nghĩ rằng mình có thể hành động theo những suy nghĩ này ngay lúc này không? Hãy trả lời có hoặc không. Nếu khẩn cấp, liên hệ dịch vụ địa phương; tại Hoa Kỳ gọi 911.',
+                    risk: 'Tôi rất tiếc vì bạn đang chịu nhiều đau đớn. Bạn rất quan trọng. Bạn có đang gặp nguy hiểm tức thì, bị thương, hoặc nghĩ rằng mình có thể hành động theo những suy nghĩ này ngay lúc này không?',
+                    fallback: 'Cảm ơn bạn đã liên hệ. Hãy xem tài nguyên trên trang này hoặc gọi/nhắn tin <strong>988</strong> tại Hoa Kỳ để được hỗ trợ tinh thần. Nếu gặp nguy hiểm tức thì, gọi <strong>911</strong>.'
+                },
+                actions: { yes: 'Có — đang gặp nguy hiểm tức thì', no: 'Không — hiện tôi an toàn', call911: 'Gọi 911', call988: 'Gọi 988', text988: 'Nhắn tin 988', text741741: 'Nhắn HOME đến 741741', poison: 'Gọi Trung tâm Chống độc (Hoa Kỳ)', crisis: 'Xem tài nguyên hỗ trợ khủng hoảng' },
+                answers: {
+                    yes: ['có', 'có tôi đang gặp nguy hiểm', 'tôi có thể hành động'],
+                    safe: ['có tôi đang an toàn', 'tôi đang an toàn', 'tôi an toàn'],
+                    unsafe: ['tôi không an toàn', 'tôi đang gặp nguy hiểm'],
+                    no: ['không', 'không tôi không gặp nguy hiểm']
+                },
+                phrases: [
+                    ['không muốn sống nữa', 'dont want to live'], ['muốn chết', 'want to die'], ['tự tử', 'suicide'],
+                    ['không thở được', 'cant breathe'], ['quá liều', 'overdose'], ['ngộ độc', 'poisoning'],
+                    ['tự làm hại bản thân', 'self harm'], ['nhà ở', 'housing'], ['thức ăn', 'food'],
+                    ['trị liệu', 'therapy'], ['rượu', 'alcohol'], ['buôn người', 'trafficking']
+                ]
+            },
+            ko: {
+                direction: 'ltr',
+                title: 'HelpHub Aurora | 위기 및 지원 자원 안내',
+                ui: {
+                    language: '언어', themeLabel: '색상 테마 변경', emergencyLabel: '긴급 연락처 (미국 연락처)', copyPrefix: '복사',
+                    dark: '🌙 다크 모드', light: '☀️ 라이트 모드',
+                    exit: '빠른 나가기 ✕', openChat: '챗봇 열기', closeChat: '챗봇 닫기',
+                    closeDrawer: 'Aurora 챗봇 닫기', newChat: '새 대화',
+                    send: '보내기', chatTitle: 'Aurora 챗봇', chatStatus: '자동 안내 • 로컬 • 모니터링되지 않음',
+                    greeting: '제가 함께할게요. 혼자서 모든 것을 감당하지 않아도 됩니다. 지금 가장 힘든 일은 무엇인가요? 어떤 지원을 찾도록 도와드릴까요?',
+                    intro: '저는 자동화된 자원 안내이며 실시간 상담사나 모니터링 서비스가 아닙니다. 필요한 지원을 말하거나 옵션을 선택하세요.',
+                    chips: ['자해 관련 도움', '음주 관련 도움', '안전 계획', '문자 지원', '마음 진정하기'],
+                    user: '나', typing: 'Aurora가 답변 중', feedbackQuestion: '이 답변이 도움이 되었나요?',
+                    helpful: '도움이 됐어요', notHelpful: '도움이 안 됐어요', feedbackThanks: '고마워요. 도움이 됐다니 다행이에요.',
+                    feedbackTry: '고마워요. 다른 방법을 시도하거나 위기 지원 서비스에 연락하세요.',
+                    heroBadge: '미국 지원 자원 • 자동 안내 • 모니터링되지 않음',
+                    heroTitle: 'HelpHub Aurora 지원 자원 안내',
+                    heroIntro: '위기 상담 전화, 동료 지원, 회복 자원과 대처 도구를 찾아보세요. 혼자 시작점을 찾지 않아도 됩니다.',
+                    privacy: '이 페이지는 이름을 묻지 않습니다. 외부 서비스마다 개인정보 보호 및 이용 자격 규정이 다릅니다. Esc 키를 두 번 누르면 빠르게 나갈 수 있습니다.',
+                    disclaimer: '이 페이지는 자동 자원 안내이며 직원이 응대하거나 모니터링하는 위기 서비스가 아닙니다. 대부분의 연락처는 미국에 있으며 서비스, 비용, 개인정보 보호 및 이용 자격은 다를 수 있습니다. 일부 자원 설명, 자주 묻는 질문 답변 및 외부 사이트는 영어로 제공될 수 있습니다. 번역은 일반 안내용이며 전문가의 검토를 거치지 않았고 응급 서비스나 전문 지원을 대신하지 않습니다. 즉각적인 신체적 위험이 있으면 현지 응급 서비스에 연락하세요. 미국에서는 911에 전화하세요. 미국에서 위기 지원이 필요하면 988에 전화하거나 문자를 보내세요.',
+                    searchPlaceholder: '느낌을 설명해 주세요 (예: “더 살고 싶지 않아요”, “치료가 필요해요”)…',
+                    chatPlaceholder: '무슨 일이 있는지 알려 주세요 (예: “도움이 필요해요”)…',
+                    searchLabel: '지원 자원 검색', reset: '필터 초기화',
+                    filterLabel: '주제별 자원 필터', all: '전체 자원 (16)',
+                    searchGuide: '아래 자원을 살펴보거나 Aurora 챗봇을 열어 선택지를 확인하세요.',
+                    noResults: '자원을 찾을 수 없습니다', noResultsText: '검색어를 지우거나 필터를 초기화하면 모든 항목을 볼 수 있습니다.',
+                    categories: ['정신 건강', '관계', '가정 폭력', 'LGBTQ+', '청소년 및 가족', '물질 사용', '성폭력', '섭식 장애', '괴롭힘', '재향군인', '치료', '인신매매', '노인 및 돌봄 제공자', '식품 및 주거', '장애 및 접근성', '안전 계획'],
+                    sanctuaryLabel: '마음을 진정시키고 현재에 집중하는 도구',
+                    sanctuaryTitles: ['5-4-3-2-1 감각 안정법', '4-7-8 진정 호흡', '문자 및 채팅 지원 가능'],
+                    sanctuaryText: ['주변을 둘러보고 보이는 것 5개, 만질 수 있는 것 4개, 들리는 소리 3개, 냄새 2개, 맛 1개를 마음속으로 말해 보세요.', '큰 소리로 말하는 것이 위험하거나 힘들다면 문자나 채팅으로 상담사와 연락할 수 있습니다.'],
+                    faq: '자주 묻는 질문',
+                    reviewNote: '주요 연락처는 2026년 12월 9일 공식 웹사이트에서 확인했습니다. 모든 자원을 철저히 검토한 것은 아니므로 각 제공 기관에서 최신 정보를 확인하세요.',
+                    planTitle: '안전 및 대처 계획',
+                    planLabels: ['1. 경고 신호 (생각, 감정 또는 유발 요인)', '2. 지금 혼자 할 수 있는 일', '3. 도움이 되는 안전한 장소 또는 주의 전환 방법', '4. 전화하거나 문자를 보낼 믿을 수 있는 사람', '5. 지금 주변을 더 안전하게 만드는 방법'],
+                    planPlaceholders: ['예: 생각이 복잡함, 긴장, 외로움', '예: 4-7-8 호흡, 음악, 찬물', '예: 조용한 방, 산책', '예: 친구, 가족, 상담사 또는 동료', '예: 위험한 물건을 치우고 다른 사람과 함께 있기'],
+                    planPrivacy: '더 안전하다고 느끼는 데 도움이 될 행동을 미리 계획하세요. 계획은 이 브라우저에 암호화되지 않은 상태로 저장되며 같은 프로필을 사용하는 사람이 볼 수 있습니다.',
+                    planSave: '이 기기에 저장', planCopy: '계획 복사', planClear: '계획 지우기',
+                    planHelper: '빠른 지원: 741741에 HOME 문자 보내기; 미국에서는 988에 전화하거나 문자 보내기; 심각한 부상 또는 즉각적인 신체 위험은 911에 연락하세요.',
+                    planStatus: { saved: '계획이 이 브라우저에 저장되었습니다. 암호화되지 않았습니다.', loaded: '이 브라우저에서 저장된 계획을 불러왔습니다.', copied: '계획을 클립보드에 복사했습니다.', cleared: '저장된 계획을 지웠습니다.', error: '계획 작업을 완료할 수 없습니다. 다시 시도하거나 이 사이트의 데이터를 지우세요.' },
+                    footer: '본인이나 다른 사람이 즉각적인 신체적 위험에 처했다면 현지 응급 서비스에 연락하세요. 미국에서는 911에 전화하거나 응급실로 가세요.',
+                    backTop: '↑ 맨 위로',
+                    yesDanger: '예 — 즉각적인 위험', noSafe: '아니요 — 지금은 안전해요',
+                    action911: '911에 전화', action988: '988에 전화', actionText988: '988에 문자 보내기',
+                    actionText741741: '741741에 HOME 문자 보내기', actionPoison: '미국 독극물 관리센터에 전화',
+                    viewCrisis: '위기 지원 자원 보기',
+                    resourceCall: '{number}에 전화', resourceText: '{number}에 문자 보내기',
+                    resourceTextKeyword: '{number}에 {keyword} 문자 보내기', resourceCallText: '{number}에 전화하거나 문자 보내기'
+                },
+                pacer: {
+                    ready: '준비', inhale: '들이쉬기 (4초)', hold: '멈추기 (7초)', exhale: '내쉬기 (8초)',
+                    readyText: '천천히 시작하세요: 4초 동안 들이쉬고, 7초 멈춘 뒤, 8초 동안 내쉽니다.',
+                    inhaleText: '코로 천천히 들이쉬세요…', holdText: '긴장하지 말고 부드럽게 멈추세요…',
+                    exhaleText: '입으로 천천히 끝까지 내쉬세요…',
+                    start: '호흡 안내 시작', stop: '호흡 안내 중지'
+                },
+                replies: {
+                    breathing: '호흡 곤란, 의식 상실, 발작 또는 누군가를 깨울 수 없는 상황은 의료 응급 상황일 수 있습니다. 즉시 현지 응급 서비스에 연락하세요. 미국에서는 <strong>911</strong>에 전화하세요. 중독이나 약물 과다 복용 가능성도 있으면 독극물 관리센터 <strong>1-800-222-1222</strong>에 연락하세요.',
+                    overdose: '중독 또는 약물 과다 복용이 의심되면 전문가의 긴급 안내가 필요합니다. 미국에서는 독극물 관리센터 <strong>1-800-222-1222</strong>에 전화하세요. 호흡 곤란, 의식 상실, 발작 또는 즉각적인 위험이 있으면 <strong>911</strong>에 전화하세요.',
+                    danger: '즉각적인 위험, 부상, 과다 복용 또는 근처에 무기가 있으면 현지 응급 서비스에 즉시 연락하세요. 미국에서는 <strong>911</strong>에 전화하거나 응급실로 가세요. 가능하면 자신을 해칠 수 있는 물건에서 멀어지고 믿을 수 있는 사람에게 연락하세요.',
+                    safe: '말해줘서 고마워요. 이런 생각이 더 강해지거나 행동으로 옮길 것 같으면 믿을 수 있는 사람과 함께 있고 미국의 <strong>988</strong> 또는 <strong>911</strong>에 연락하세요. 정신 건강 및 위기 지원 항목을 열어볼 수도 있습니다.',
+                    selfHarm: '말해줘서 고마워요. 상처가 깊거나 벌어졌거나 계속 눌러도 출혈이 멈추지 않으면 <strong>911</strong>에 연락하거나 즉시 진료를 받으세요. 조용히 문자로 지원받으려면 <strong>741741</strong>에 <strong>HOME</strong>을 보내세요. 미국에서는 <strong>988</strong>에 전화하거나 문자를 보낼 수도 있습니다.',
+                    triage: '지금 즉각적인 위험에 처해 있거나 다쳤나요? 또는 지금 이런 생각대로 행동할 것 같나요? 예 또는 아니요로 답해 주세요. 응급 상황이면 현지 응급 서비스에 연락하고, 미국에서는 911에 전화하세요.',
+                    risk: '많이 힘든 시간을 보내고 있어 마음이 아픕니다. 당신은 소중합니다. 지금 즉각적인 위험에 처해 있거나 다쳤나요? 또는 지금 이런 생각대로 행동할 것 같나요?',
+                    fallback: '연락해줘서 고마워요. 이 페이지의 자원을 살펴보거나 미국에서 정서적 지원을 위해 <strong>988</strong>에 전화하거나 문자하세요. 즉각적인 위험이 있으면 <strong>911</strong>에 연락하세요.'
+                },
+                actions: { yes: '예 — 즉각적인 위험', no: '아니요 — 지금은 안전해요', call911: '911에 전화', call988: '988에 전화', text988: '988에 문자 보내기', text741741: '741741에 HOME 문자 보내기', poison: '미국 독극물 관리센터에 전화', crisis: '위기 지원 자원 보기' },
+                answers: {
+                    yes: ['예', '네', '지금 위험해요', '행동할 수도 있어요'],
+                    safe: ['네 안전해요', '지금은 안전해요', '안전합니다'],
+                    unsafe: ['안전하지 않아요', '지금 위험해요'],
+                    no: ['아니요', '아니오', '위험하지 않아요']
+                },
+                phrases: [
+                    ['더 이상 살고 싶지 않아', 'dont want to live'], ['죽고 싶어', 'want to die'], ['자살', 'suicide'],
+                    ['숨을 못 쉬겠어', 'cant breathe'], ['과다복용', 'overdose'], ['중독', 'poisoning'],
+                    ['자해', 'self harm'], ['주거', 'housing'], ['음식', 'food'], ['치료', 'therapy'],
+                    ['술', 'alcohol'], ['인신매매', 'trafficking']
+                ]
+            }
+        };
+
+        function updateThemeToggleText() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const locale = additionalLocales[currentLanguage];
+            themeToggle.textContent = locale
+                ? (isDark ? locale.ui.light : locale.ui.dark)
+                : currentLanguage === 'es'
+                    ? (isDark ? '☀️ Modo claro' : '🌙 Modo oscuro')
+                    : (isDark ? '☀️ Light Mode' : '🌙 Dark Mode');
+        }
+
         const savedTheme = localStorage.getItem('helphub-theme');
         if (savedTheme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');
-            themeToggle.textContent = '☀️ Light Mode';
+            updateThemeToggleText();
         }
 
         themeToggle.addEventListener('click', () => {
@@ -1818,12 +2423,11 @@
             if (isDark) {
                 document.documentElement.removeAttribute('data-theme');
                 localStorage.setItem('helphub-theme', 'light');
-                themeToggle.textContent = '🌙 Dark Mode';
             } else {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 localStorage.setItem('helphub-theme', 'dark');
-                themeToggle.textContent = '☀️ Light Mode';
             }
+            updateThemeToggleText();
         });
 
         // 2. History-Replacing Quick Exit (Button + Double Escape Key)
@@ -1855,35 +2459,76 @@
         let pacerRunning = false;
         let pacerTimers = [];
 
+        function updatePacerLocale() {
+            const locale = additionalLocales[currentLanguage];
+            if (locale) {
+                const stage = pacerRing.classList.contains('inhale')
+                    ? 'inhale'
+                    : pacerRing.classList.contains('hold')
+                        ? 'hold'
+                        : pacerRing.classList.contains('exhale')
+                            ? 'exhale'
+                            : 'ready';
+                pacerRing.textContent = locale.pacer[stage];
+                pacerInstruction.textContent = locale.pacer[`${stage}Text`];
+                pacerToggleBtn.textContent = pacerRunning ? locale.pacer.stop : locale.pacer.start;
+                return;
+            }
+            const isSpanish = currentLanguage === 'es';
+            const stage = pacerRing.classList.contains('inhale')
+                ? 'inhale'
+                : pacerRing.classList.contains('hold')
+                    ? 'hold'
+                    : pacerRing.classList.contains('exhale')
+                        ? 'exhale'
+                        : 'ready';
+            const ringLabels = isSpanish
+                ? { ready: 'Listo', inhale: 'Inhala (4 s)', hold: 'Mantén (7 s)', exhale: 'Exhala (8 s)' }
+                : { ready: 'Ready', inhale: 'Inhale (4s)', hold: 'Hold (7s)', exhale: 'Exhale (8s)' };
+            const instructions = isSpanish
+                ? {
+                    ready: 'Inicia un ciclo suave: inhala 4 segundos, mantén 7 y exhala 8.',
+                    inhale: 'Inhala lentamente por la nariz...',
+                    hold: 'Mantén la respiración suavemente, sin tensión...',
+                    exhale: 'Exhala lenta y completamente por la boca...'
+                }
+                : {
+                    ready: 'Tap below to start a gentle 4s inhale, 7s hold, 8s exhale cycle.',
+                    inhale: 'Breathe in slowly through your nose...',
+                    hold: 'Hold gently without tension...',
+                    exhale: 'Exhale slowly and completely through your mouth...'
+                };
+            pacerRing.textContent = ringLabels[stage];
+            pacerInstruction.textContent = instructions[stage];
+            pacerToggleBtn.textContent = isSpanish
+                ? (pacerRunning ? 'Detener guía de respiración' : 'Iniciar guía de respiración')
+                : (pacerRunning ? 'Stop Breathing Guide' : 'Start Breathing Guide');
+        }
+
         function stopPacer() {
             pacerRunning = false;
             pacerTimers.forEach(clearTimeout);
             pacerTimers = [];
             pacerRing.className = 'pacer-ring';
-            pacerRing.textContent = 'Ready';
-            pacerInstruction.textContent = 'Tap below to start a gentle 4s inhale, 7s hold, 8s exhale cycle.';
-            pacerToggleBtn.textContent = 'Start Breathing Guide';
+            updatePacerLocale();
         }
 
         function runBreathCycle() {
             if (!pacerRunning) return;
 
             pacerRing.className = 'pacer-ring inhale';
-            pacerRing.textContent = 'Inhale (4s)';
-            pacerInstruction.textContent = 'Breathe in slowly through your nose...';
+            updatePacerLocale();
 
             pacerTimers.push(setTimeout(() => {
                 if (!pacerRunning) return;
                 pacerRing.className = 'pacer-ring hold';
-                pacerRing.textContent = 'Hold (7s)';
-                pacerInstruction.textContent = 'Hold gently without tension...';
+                updatePacerLocale();
             }, 4000));
 
             pacerTimers.push(setTimeout(() => {
                 if (!pacerRunning) return;
                 pacerRing.className = 'pacer-ring exhale';
-                pacerRing.textContent = 'Exhale (8s)';
-                pacerInstruction.textContent = 'Exhale slowly and completely through your mouth...';
+                updatePacerLocale();
             }, 11000));
 
             pacerTimers.push(setTimeout(() => {
@@ -1896,7 +2541,7 @@
                 stopPacer();
             } else {
                 pacerRunning = true;
-                pacerToggleBtn.textContent = 'Stop Breathing Guide';
+                updatePacerLocale();
                 runBreathCycle();
             }
         });
@@ -1972,12 +2617,95 @@
             ['unconsious', 'unconscious']
         ]);
 
-        function normalizeSupportQuery(value) {
+        const spanishSupportPhrases = [
+            ['no quiero estar aqui', 'dont want to be here'],
+            ['no quiero seguir viviendo', 'dont want to live'],
+            ['no quiero vivir', 'dont want to live'],
+            ['no quiero estar vivo', 'dont want to live'],
+            ['quiero quitarme la vida', 'end my life'],
+            ['estoy pensando en suicidarme', 'suicidal'],
+            ['quiero suicidarme', 'suicidal'],
+            ['me siento suicida', 'suicidal'],
+            ['me quiero matar', 'kill myself'],
+            ['hacerme dano', 'hurt myself'],
+            ['me corte', 'cut myself'],
+            ['cortarme', 'cut myself'],
+            ['me cuesta respirar', 'trouble breathing'],
+            ['no puedo respirar', 'cant breathe'],
+            ['no puede respirar', 'cant breathe'],
+            ['tome demasiadas pastillas', 'took too many pills'],
+            ['tome muchas pastillas', 'took too many pills'],
+            ['trata de personas', 'trafficking'],
+            ['trafico humano', 'trafficking'],
+            ['violencia domestica', 'domestic violence'],
+            ['abuso domestico', 'domestic violence'],
+            ['agresion sexual', 'sexual assault'],
+            ['abuso sexual', 'sexual assault'],
+            ['adultos mayores', 'older adult'],
+            ['persona mayor', 'older adult'],
+            ['adulto mayor', 'older adult'],
+            ['personas mayores', 'older adult'],
+            ['vida independiente', 'independent living'],
+            ['servicios publicos', 'utility'],
+            ['acoso escolar', 'bullying'],
+            ['cuidar a un familiar', 'caregiver'],
+            ['cuidador', 'caregiver'],
+            ['cuidadora', 'caregiver'],
+            ['sobredosis', 'overdose'],
+            ['intoxicacion', 'poisoning'],
+            ['discapacidad', 'disability'],
+            ['accesibilidad', 'accessibility'],
+            ['vivienda', 'housing'],
+            ['desalojo', 'evict'],
+            ['renta', 'rent'],
+            ['comida', 'food'],
+            ['facturas', 'bills'],
+            ['terapia', 'therapy'],
+            ['terapeuta', 'therapist'],
+            ['consejero', 'counselor'],
+            ['consejera', 'counselor'],
+            ['asesoramiento', 'counseling'],
+            ['ansiedad', 'anxiety'],
+            ['panico', 'panic'],
+            ['veterano', 'veteran'],
+            ['veterana', 'veteran'],
+            ['militar', 'military'],
+            ['fuerzas armadas', 'military'],
+            ['relaciones', 'relationships'],
+            ['relacion', 'relationship'],
+            ['pareja', 'partner'],
+            ['lesbiana', 'lesbian'],
+            ['mensaje de texto', 'text'],
+            ['texto', 'text'],
+            ['apuestas', 'gambling'],
+            ['alquiler', 'rent'],
+            ['duelo', 'grief'],
+            ['perdida', 'loss']
+        ];
+
+        function normalizeSupportText(value) {
             return String(value)
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9]+/g, ' ')
+                .replace(/\p{M}/gu, '')
+                .replace(/[^\p{L}\p{N}]+/gu, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function normalizeSupportQuery(value) {
+            let normalized = normalizeSupportText(value);
+            const phrases = [
+                ...spanishSupportPhrases,
+                ...Object.values(additionalLocales).flatMap((locale) => locale.phrases)
+            ];
+            phrases.forEach(([phrase, replacement]) => {
+                const normalizedPhrase = normalizeSupportText(phrase);
+                if (normalizedPhrase) {
+                    normalized = normalized.replaceAll(normalizedPhrase, ` ${replacement} `);
+                }
+            });
+            return normalized
                 .replace(/\bover\s+dose\b/g, 'overdose')
                 .replace(/\bdon t\b/g, 'dont')
                 .replace(/\bcan t\b/g, 'cant')
@@ -2190,6 +2918,21 @@
             return searchIntentRules.find((rule) => rule.match(cleaned)) || null;
         }
 
+        const spanishSearchMessages = {
+            'mental-health': 'No tienes que afrontar esto a solas. En EE. UU., llama o envía un mensaje al 988 para recibir apoyo durante una crisis.',
+            'substance': 'Puedes encontrar apoyo y opciones de tratamiento para el consumo de sustancias en estos recursos.',
+            'safety-plan': 'Puedes crear un plan de seguridad y afrontamiento en esta página. Si lo guardas, quedará en este navegador sin cifrado.',
+            'relationships': 'Aquí encontrarás apoyo para relaciones, límites, rupturas y cómo te sientes.',
+            'domestic-violence': 'Si no te sientes a salvo, puedes comunicarte con un defensor y revisar opciones de seguridad.',
+            'lgbtq': 'Aquí encontrarás recursos de apoyo y crisis para personas LGBTQ+.',
+            'veterans': 'Aquí encontrarás opciones de apoyo para veteranos, miembros de las fuerzas armadas y sus familias.',
+            'therapy': 'Explora directorios para encontrar terapia y apoyo continuo.',
+            'human-trafficking': 'Si tú o alguien más podría estar viviendo una situación de trata de personas, llama al 1-888-373-7888. Si hay peligro inmediato, llama al 911 en EE. UU.',
+            'older-adults': 'Eldercare Locator ayuda a encontrar servicios locales para personas mayores, sus familias y cuidadores. Llama o envía un mensaje al 1-800-677-1116.',
+            'disability': 'DIAL es un directorio de EE. UU. para encontrar organizaciones locales que apoyan la vida independiente y la accesibilidad.',
+            'basic-needs': 'Llama al 211 para encontrar referencias locales de alimentos, vivienda y servicios públicos. Las opciones varían según la ubicación.'
+        };
+
         function renderSearchGuide(rawQuery, matchedIntent) {
             const cleaned = rawQuery.trim();
             if (!cleaned) {
@@ -2207,11 +2950,19 @@
                     { label: 'Ask Chatbot About This', type: 'chat' }
                 ];
 
-            searchGuideText.innerHTML = matchedIntent
-                ? matchedIntent.message
-                : `<strong>Looking for help with "${escapeHtml(cleaned)}"?</strong> You can filter the cards below or open the <strong>Aurora Chatbot</strong> for guided next steps.`;
+            const locale = additionalLocales[currentLanguage];
+            searchGuideText.innerHTML = locale
+                ? `<strong>${escapeHtml(cleaned)}</strong><br>${locale.ui.searchGuide}`
+                : currentLanguage === 'es'
+                    ? (matchedIntent
+                    ? (spanishSearchMessages[matchedIntent.category] || 'Puedes explorar las secciones y recursos relacionados con tu búsqueda.')
+                    : `<strong>¿Buscas ayuda con "${escapeHtml(cleaned)}"?</strong> Puedes filtrar los recursos o abrir el chatbot Aurora para ver opciones.`)
+                    : (matchedIntent
+                    ? matchedIntent.message
+                    : `<strong>Looking for help with "${escapeHtml(cleaned)}"?</strong> You can filter the cards below or open the <strong>Aurora Chatbot</strong> for guided next steps.`);
 
-            searchGuideActions.innerHTML = actionItems.map((act) => {
+            searchGuideActions.innerHTML = actionItems.map((originalAction) => {
+                const act = localizeAction(originalAction);
                 if (act.type === 'jump') {
                     return `<button type="button" class="bot-action-btn primary-link" data-guide-jump="${act.category}">${act.label}</button>`;
                 }
@@ -2303,6 +3054,7 @@
             btn.addEventListener('click', () => {
                 const textToCopy = btn.dataset.copy;
                 const originalText = btn.textContent;
+                const locale = additionalLocales[currentLanguage];
                 btn.setAttribute('aria-live', 'polite');
                 const restoreLabel = () => {
                     btn.textContent = originalText;
@@ -2310,18 +3062,18 @@
                 };
 
                 if (!navigator.clipboard?.writeText) {
-                    btn.textContent = 'Copy unavailable';
+                    btn.textContent = locale?.ui.planStatus.error || (currentLanguage === 'es' ? 'Copia no disponible' : 'Copy unavailable');
                     console.error('Clipboard access is unavailable in this browser.');
                     setTimeout(restoreLabel, 1800);
                     return;
                 }
 
                 navigator.clipboard.writeText(textToCopy).then(() => {
-                    btn.textContent = 'Copied!';
+                    btn.textContent = locale?.ui.planStatus.copied || (currentLanguage === 'es' ? '¡Copiado!' : 'Copied!');
                     btn.classList.add('copied');
                     setTimeout(restoreLabel, 1800);
                 }).catch((error) => {
-                    btn.textContent = 'Copy unavailable';
+                    btn.textContent = locale?.ui.planStatus.error || (currentLanguage === 'es' ? 'Copia no disponible' : 'Copy unavailable');
                     console.error('Could not copy the contact number:', error);
                     setTimeout(restoreLabel, 1800);
                 });
@@ -2338,9 +3090,44 @@
             spaceSafety: document.getElementById('planSpaceSafety')
         };
         const planStatusMessage = document.getElementById('planStatusMessage');
+        let planStatusKey = '';
         const savePlanBtn = document.getElementById('savePlanBtn');
         const copyPlanBtn = document.getElementById('copyPlanBtn');
         const clearPlanBtn = document.getElementById('clearPlanBtn');
+
+        const spanishPlanStatusMessages = new Map([
+            ['Saved plan could not be read from this browser.', 'No se pudo leer el plan guardado en este navegador.'],
+            ['Saved plan loaded from this browser.', 'Se cargó el plan guardado en este navegador.'],
+            ['Saved plan could not be loaded. Clear it and make a new plan.', 'No se pudo cargar el plan. Bórralo y crea uno nuevo.'],
+            ['Saved in this browser. It is not encrypted; clear it on shared devices.', 'Guardado en este navegador. No está cifrado; bórralo en dispositivos compartidos.'],
+            ['Could not save the plan in this browser. Copy it or keep it somewhere safe.', 'No se pudo guardar el plan en este navegador. Cópialo o guárdalo en un lugar seguro.'],
+            ['Copied your safety & coping plan to clipboard.', 'Se copió tu plan de seguridad y afrontamiento.'],
+            ['Could not copy the plan. Your browser may block clipboard access.', 'No se pudo copiar el plan. Es posible que el navegador bloquee el portapapeles.'],
+            ['Cleared the saved plan from this browser.', 'Se borró el plan guardado en este navegador.'],
+            ['Could not clear the saved plan. Clear this site’s browser data instead.', 'No se pudo borrar el plan. Borra los datos de este sitio en el navegador.']
+        ]);
+        const planStatusTypes = new Map([
+            ['Saved plan could not be read from this browser.', 'error'],
+            ['Saved plan loaded from this browser.', 'loaded'],
+            ['Saved plan could not be loaded. Clear it and make a new plan.', 'error'],
+            ['Saved in this browser. It is not encrypted; clear it on shared devices.', 'saved'],
+            ['Could not save the plan in this browser. Copy it or keep it somewhere safe.', 'error'],
+            ['Copied your safety & coping plan to clipboard.', 'copied'],
+            ['Could not copy the plan. Your browser may block clipboard access.', 'error'],
+            ['Cleared the saved plan from this browser.', 'cleared'],
+            ['Could not clear the saved plan. Clear this site’s browser data instead.', 'error']
+        ]);
+
+        function setPlanStatusMessage(message) {
+            planStatusKey = message;
+            const locale = additionalLocales[currentLanguage];
+            const statusType = planStatusTypes.get(message);
+            planStatusMessage.textContent = locale && statusType
+                ? locale.ui.planStatus[statusType]
+                : currentLanguage === 'es'
+                    ? (spanishPlanStatusMessages.get(message) || message)
+                    : message;
+        }
 
         function readPlanInputs() {
             return {
@@ -2357,7 +3144,7 @@
             try {
                 raw = localStorage.getItem(PLAN_STORAGE_KEY);
             } catch (error) {
-                planStatusMessage.textContent = 'Saved plan could not be read from this browser.';
+                setPlanStatusMessage('Saved plan could not be read from this browser.');
                 console.error('Could not read the saved safety plan:', error);
                 return;
             }
@@ -2374,10 +3161,10 @@
                 planFields.trustedPeople.value = saved.trustedPeople || '';
                 planFields.spaceSafety.value = saved.spaceSafety || '';
                 if (Object.values(saved).some(Boolean)) {
-                    planStatusMessage.textContent = 'Saved plan loaded from this browser.';
+                    setPlanStatusMessage('Saved plan loaded from this browser.');
                 }
             } catch (error) {
-                planStatusMessage.textContent = 'Saved plan could not be loaded. Clear it and make a new plan.';
+                setPlanStatusMessage('Saved plan could not be loaded. Clear it and make a new plan.');
                 console.error('Could not parse the saved safety plan:', error);
             }
         }
@@ -2386,14 +3173,33 @@
             const planData = readPlanInputs();
             try {
                 localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(planData));
-                planStatusMessage.textContent = 'Saved in this browser. It is not encrypted; clear it on shared devices.';
+                setPlanStatusMessage('Saved in this browser. It is not encrypted; clear it on shared devices.');
             } catch (error) {
-                planStatusMessage.textContent = 'Could not save the plan in this browser. Copy it or keep it somewhere safe.';
+                setPlanStatusMessage('Could not save the plan in this browser. Copy it or keep it somewhere safe.');
                 console.error('Could not save the safety plan:', error);
             }
         }
 
         function formatPlanSummary(planData) {
+            const locale = additionalLocales[currentLanguage];
+            if (locale) {
+                return [
+                    locale.ui.planTitle,
+                    ...Object.values(planData).map((value, index) => `${locale.ui.planLabels[index]}: ${value || '—'}`),
+                    locale.ui.planHelper
+                ].join('\n');
+            }
+            if (currentLanguage === 'es') {
+                return [
+                    'Mi plan de seguridad y afrontamiento',
+                    `1. Señales de alerta: ${planData.warningSigns || '—'}`,
+                    `2. Acciones para afrontar el momento: ${planData.internalCoping || '—'}`,
+                    `3. Lugares seguros o distracciones: ${planData.safePlaces || '—'}`,
+                    `4. Personas de confianza: ${planData.trustedPeople || '—'}`,
+                    `5. Seguridad del espacio: ${planData.spaceSafety || '—'}`,
+                    'Apoyo: Envía AYUDA al 741741 | Llama o envía un mensaje al 988 (EE. UU.) | Emergencia: 911 (EE. UU.)'
+                ].join('\n');
+            }
             return [
                 'My Safety & Coping Plan',
                 `1. Warning signs: ${planData.warningSigns || '—'}`,
@@ -2412,9 +3218,9 @@
         copyPlanBtn.addEventListener('click', () => {
             const summary = formatPlanSummary(readPlanInputs());
             navigator.clipboard.writeText(summary).then(() => {
-                planStatusMessage.textContent = 'Copied your safety & coping plan to clipboard.';
+                setPlanStatusMessage('Copied your safety & coping plan to clipboard.');
             }).catch((error) => {
-                planStatusMessage.textContent = 'Could not copy the plan. Your browser may block clipboard access.';
+                setPlanStatusMessage('Could not copy the plan. Your browser may block clipboard access.');
                 console.error('Could not copy the safety plan:', error);
             });
         });
@@ -2425,9 +3231,9 @@
                 Object.values(planFields).forEach((el) => {
                     el.value = '';
                 });
-                planStatusMessage.textContent = 'Cleared the saved plan from this browser.';
+                setPlanStatusMessage('Cleared the saved plan from this browser.');
             } catch (error) {
-                planStatusMessage.textContent = 'Could not clear the saved plan. Clear this site’s browser data instead.';
+                setPlanStatusMessage('Could not clear the saved plan. Clear this site’s browser data instead.');
                 console.error('Could not clear the saved safety plan:', error);
             }
         });
@@ -2448,12 +3254,24 @@
             const wasOpen = !robotDrawer.hidden;
             robotDrawer.hidden = !isOpen;
             robotToggleBtn.setAttribute('aria-expanded', String(isOpen));
-            robotToggleBtn.setAttribute('aria-label', isOpen ? 'Close Chatbot' : 'Open Chatbot');
+            updateRobotToggleLabel();
             if (isOpen) {
                 assistantInput.focus();
             } else if (wasOpen) {
                 robotToggleBtn.focus();
             }
+        }
+
+        function updateRobotToggleLabel() {
+            const isOpen = !robotDrawer.hidden;
+            const locale = additionalLocales[currentLanguage];
+            const label = locale
+                ? (isOpen ? locale.ui.closeChat : locale.ui.openChat)
+                : currentLanguage === 'es'
+                    ? (isOpen ? 'Cerrar chatbot' : 'Abrir chatbot')
+                    : (isOpen ? 'Close Chatbot' : 'Open Chatbot');
+            robotToggleBtn.setAttribute('aria-label', label);
+            robotToggleBtn.setAttribute('title', label);
         }
 
         robotToggleBtn.addEventListener('click', () => {
@@ -2467,7 +3285,32 @@
         function resetChatLog() {
             crisisTriageActive = false;
             lastChatIntent = null;
-            assistantLog.innerHTML = `
+            const locale = additionalLocales[currentLanguage];
+            if (locale) {
+                assistantLog.innerHTML = `
+                    <div class="chat-msg bot-msg">
+                        <strong>${locale.ui.chatTitle}:</strong> ${locale.ui.greeting}
+                        <div class="bot-actions">
+                            <button type="button" class="bot-action-btn primary-link" data-quick-reply="i cut myself and i need help">${locale.ui.chips[0]}</button>
+                            <button type="button" class="bot-action-btn" data-quick-reply="im an alocholic and i need help">${locale.ui.chips[1]}</button>
+                            <button type="button" class="bot-action-btn" data-quick-reply="safety plan">${locale.ui.chips[2]}</button>
+                            <button type="button" class="bot-action-btn" data-quick-reply="text">${locale.ui.chips[3]}</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            assistantLog.innerHTML = currentLanguage === 'es' ? `
+                <div class="chat-msg bot-msg">
+                    <strong>Chatbot:</strong> Me alegra que hayas escrito. No tienes que afrontar esto a solas. ¿Qué es lo más difícil en este momento o qué tipo de apoyo buscas?
+                    <div class="bot-actions">
+                        <button type="button" class="bot-action-btn primary-link" data-quick-reply="i cut myself and i need help">Ayuda por autolesiones</button>
+                        <button type="button" class="bot-action-btn" data-quick-reply="im an alocholic and i need help">Apoyo por alcohol</button>
+                        <button type="button" class="bot-action-btn" data-quick-reply="safety plan">Plan de seguridad</button>
+                        <button type="button" class="bot-action-btn" data-quick-reply="text">Apoyo por texto</button>
+                    </div>
+                </div>
+            ` : `
                 <div class="chat-msg bot-msg">
                     <strong>Chatbot:</strong> I'm here with you. You don't have to carry heavy feelings alone. What feels hardest right now, or how can I help connect you with support?
                     <div class="bot-actions">
@@ -2522,7 +3365,8 @@
 
         function buildActionsHtml(actions) {
             if (!actions || !actions.length) return '';
-            const buttons = actions.map((act) => {
+            const buttons = actions.map((originalAction) => {
+                const act = localizeAction(originalAction);
                 if (act.type === 'jump') {
                     return `<button type="button" class="bot-action-btn primary-link" data-jump="${act.category}">${act.label}</button>`;
                 }
@@ -2537,15 +3381,173 @@
             return `<div class="bot-actions">${buttons}</div>`;
         }
 
+        const spanishActionLabels = new Map([
+            ['Call 911 now (U.S.)', 'Llamar al 911 ahora (EE. UU.)'],
+            ['Call 911 Now (U.S.)', 'Llamar al 911 ahora (EE. UU.)'],
+            ['Call 911 (U.S.)', 'Llamar al 911 (EE. UU.)'],
+            ['Call 911', 'Llamar al 911'],
+            ['Call 911 for emergency symptoms (U.S.)', 'Llamar al 911 por síntomas de emergencia (EE. UU.)'],
+            ['Call Poison Control (U.S.)', 'Llamar al Centro de Toxicología (EE. UU.)'],
+            ['Call 988 (U.S.)', 'Llamar al 988 (EE. UU.)'],
+            ['Text 988 (U.S.)', 'Enviar mensaje al 988 (EE. UU.)'],
+            ['Call 988', 'Llamar al 988'],
+            ['Text 988', 'Enviar mensaje al 988'],
+            ['Text HOME to 741741', 'Enviar AYUDA al 741741'],
+            ['Yes — immediate danger', 'Sí — peligro inmediato'],
+            ['No — I am safe right now', 'No — estoy a salvo ahora'],
+            ['Text JOIN to 233733', 'Enviar JOIN al 233733'],
+            ['Call 888-373-7888', 'Llamar al 888-373-7888'],
+            ['Call 800-677-1116', 'Llamar al 800-677-1116'],
+            ['Text 800-677-1116', 'Enviar mensaje al 800-677-1116'],
+            ['Call 211', 'Llamar al 211'],
+            ['Call 800-662-4357', 'Llamar al 800-662-4357'],
+            ['Call SAMHSA (800-662-4357)', 'Llamar a SAMHSA (800-662-4357)'],
+            ['Call 800-799-7233', 'Llamar al 800-799-7233'],
+            ['Text START to 88788', 'Enviar START al 88788'],
+            ['Call 866-331-9474', 'Llamar al 866-331-9474'],
+            ['Text LOVEIS to 22522', 'Enviar LOVEIS al 22522'],
+            ['Call Trevor (866-488-7386)', 'Llamar a The Trevor Project (866-488-7386)'],
+            ['Text START to 678-678', 'Enviar START al 678-678'],
+            ['Text 838255', 'Enviar mensaje al 838255'],
+            ['Search DIAL', 'Buscar en DIAL'],
+            ['Ask Chatbot About This', 'Preguntar al chatbot sobre esto'],
+            ['Search Help Online', 'Buscar ayuda en línea'],
+            ['Silent Text (741741)', 'Apoyo por texto (741741)'],
+            ['Go to Human Trafficking Resources', 'Ver recursos sobre la trata de personas'],
+            ['Go to Older Adult Resources', 'Ver recursos para personas mayores'],
+            ['Go to Disability Resources', 'Ver recursos sobre discapacidad'],
+            ['Go to Food & Housing Resources', 'Ver recursos de alimentos y vivienda'],
+            ['Go to Food, Housing & Utility Help', 'Ver ayuda con alimentos, vivienda y servicios'],
+            ['Go to Crisis Resources', 'Ver recursos para crisis'],
+            ['Go to Substance Use Card', 'Ver recursos sobre consumo de sustancias'],
+            ['Go to Safety Plan Card', 'Ver el plan de seguridad'],
+            ['Go to Mental Health Card', 'Ver recursos de salud mental'],
+            ['Go to Domestic Violence Card', 'Ver recursos sobre violencia doméstica'],
+            ['Jump to Domestic Violence', 'Ir a violencia doméstica'],
+            ['Jump to Relationships Card', 'Ver recursos sobre relaciones'],
+            ['Jump to LGBTQ+ Card', 'Ver recursos LGBTQ+'],
+            ['Jump to Veterans Card', 'Ver recursos para veteranos'],
+            ['Jump to Therapy Card', 'Ver opciones de terapia'],
+            ['Jump to Substance Use Card', 'Ver recursos sobre sustancias'],
+            ['Start 4-7-8 Breathing', 'Iniciar respiración 4-7-8'],
+            ['Start 4-7-8 Pacer', 'Iniciar respiración 4-7-8'],
+            ['Find a Therapist', 'Buscar terapeuta'],
+            ['Find Local 211', 'Encontrar el 211 local'],
+            ['Open 988 Chat', 'Abrir chat de 988'],
+            ['This helped', 'Me ayudó'],
+            ['Not helpful', 'No me ayudó']
+        ]);
+
+        function localizeAction(action) {
+            const locale = additionalLocales[currentLanguage];
+            if (locale) {
+                const actionTranslations = new Map([
+                    ['Call 911 now (U.S.)', locale.actions.call911],
+                    ['Call 911 Now (U.S.)', locale.actions.call911],
+                    ['Call 911 (U.S.)', locale.actions.call911],
+                    ['Call 911', locale.actions.call911],
+                    ['Call 911 for emergency symptoms (U.S.)', locale.actions.call911],
+                    ['Call Poison Control (U.S.)', locale.actions.poison],
+                    ['Call 988 (U.S.)', locale.actions.call988],
+                    ['Call 988', locale.actions.call988],
+                    ['Text 988 (U.S.)', locale.actions.text988],
+                    ['Text 988', locale.actions.text988],
+                    ['Text HOME to 741741', locale.actions.text741741],
+                    ['Yes — immediate danger', locale.actions.yes],
+                    ['No — I am safe right now', locale.actions.no],
+                    ['Go to Crisis Resources', locale.actions.crisis]
+                ]);
+                let translatedLabel = actionTranslations.get(action.label);
+                if (!translatedLabel) {
+                    const callOrText = action.label.match(/^Call or Text (.+)$/i);
+                    const textTo = action.label.match(/^Text (.+) to (.+)$/i);
+                    const call = action.label.match(/^Call (.+)$/i);
+                    const text = action.label.match(/^Text (.+)$/i);
+                    if (callOrText) {
+                        translatedLabel = locale.ui.resourceCallText.replace('{number}', callOrText[1]);
+                    } else if (textTo) {
+                        translatedLabel = locale.ui.resourceTextKeyword
+                            .replace('{keyword}', textTo[1])
+                            .replace('{number}', textTo[2]);
+                    } else if (call) {
+                        translatedLabel = locale.ui.resourceCall.replace('{number}', call[1]);
+                    } else if (text && /^\d[\d-]*$/.test(text[1])) {
+                        translatedLabel = locale.ui.resourceText.replace('{number}', text[1]);
+                    } else {
+                        translatedLabel = action.label;
+                    }
+                }
+                return { ...action, label: translatedLabel };
+            }
+            if (currentLanguage !== 'es') return action;
+            const localized = { ...action, label: spanishActionLabels.get(action.label) || action.label };
+            if (localized.href === 'sms:741741' || localized.href === 'sms:741741?&body=HOME') {
+                localized.href = 'sms:741741?body=AYUDA';
+            }
+            return localized;
+        }
+
+        const spanishChatReplyPrefixes = [
+            ['Trouble breathing,', 'La dificultad para respirar, la pérdida del conocimiento, una convulsión o no poder despertar a alguien pueden ser una emergencia médica. Comunícate ahora con los servicios de emergencia locales; en EE. UU., llama al <strong>911</strong>. Si también podría haber una intoxicación o sobredosis, llama al Centro de Toxicología al <strong>1-800-222-1222</strong> para recibir orientación.'],
+            ['Possible poisoning or overdose', 'Una posible intoxicación o sobredosis requiere orientación experta urgente. En EE. UU., llama al Centro de Toxicología al <strong>1-800-222-1222</strong>. Si la persona tiene dificultad para respirar, está inconsciente, tiene convulsiones o está en peligro inmediato, llama al <strong>911</strong>. Si puedes, quédate con esa persona e informa qué tomó.'],
+            ['If there is immediate danger,', 'Si hay peligro inmediato, lesiones, una sobredosis o un arma cerca, comunícate ahora con los servicios de emergencia locales. En EE. UU., llama al <strong>911</strong> o ve a una sala de emergencias. Si puedes, aléjate de cualquier cosa que pudiera usarse para hacerte daño y contacta a alguien de confianza.'],
+            ['Thank you for telling me.', 'Gracias por contármelo. Si estos pensamientos se intensifican o crees que podrías actuar, quédate con alguien de confianza y comunícate con el <strong>988</strong> o el <strong>911</strong> en EE. UU. También puedes abrir la sección de salud mental y crisis.'],
+            ['Are you in immediate danger,', '¿Estás en peligro inmediato, tienes alguna lesión o crees que podrías actuar según estos pensamientos ahora? Responde <strong>sí</strong> o <strong>no</strong>. Si es una emergencia, comunícate con los servicios de emergencia locales; en EE. UU., llama al 911.'],
+            ['I hear how much pain', 'Siento que estés pasando por tanto. Me alegra que hayas podido decirlo. Tu vida importa. Antes de buscar otras opciones: <strong>¿estás en peligro inmediato, tienes alguna lesión o crees que podrías actuar según estos pensamientos ahora?</strong>'],
+            ["I've opened the <strong>Safety &amp; Coping Plan Builder", 'Abrí la sección <strong>Plan de Seguridad y Afrontamiento</strong> para que puedas anotar señales de alerta, acciones para sobrellevar el momento, lugares seguros y personas de confianza. Si guardas el plan, se almacena en este navegador sin cifrado y otras personas con acceso al dispositivo podrían verlo.'],
+            ["I'm glad you told me", 'Me alegra que me lo hayas contado. Si el corte es profundo, está abierto o no deja de sangrar con presión constante, llama al <strong>911</strong> o busca atención médica urgente. Para apoyo por texto, envía <strong>AYUDA</strong> al <strong>741741</strong> (Crisis Text Line). También puedes llamar o enviar un mensaje al <strong>988</strong> en EE. UU.'],
+            ['Asking for help with alcohol', 'Pedir ayuda con el alcohol requiere valor; no tienes que hacerlo a solas. En la sección de consumo de sustancias encontrarás opciones de apoyo y tratamiento. Consulta directamente con cada proveedor para confirmar sus servicios e idiomas disponibles.'],
+            ['Gambling stress', 'El estrés por las apuestas puede ser agotador y aislante. Aquí tienes opciones para buscar apoyo y hablar con alguien:'],
+            ["I'm so sorry for your loss.", 'Siento mucho tu pérdida. El duelo puede venir en oleadas y no hay una única manera correcta de vivirlo. Puedes comunicarte con el 988 en EE. UU., buscar un terapeuta o encontrar grupos locales de apoyo.'],
+            ['If you or someone may be experiencing human trafficking,', 'Si tú o alguien más podría estar viviendo una situación de trata de personas, la Línea Nacional contra la Trata de Personas puede ofrecer apoyo y referencias. Si hay peligro inmediato, comunícate con los servicios de emergencia locales; en EE. UU., llama al 911. Revisa la información de privacidad y reportes del proveedor antes de compartir datos que te identifiquen.'],
+            ['Eldercare Locator can help', 'Eldercare Locator ayuda a las personas mayores, sus familias y cuidadores a encontrar servicios locales. Llama o envía un mensaje de texto al 800-677-1116.'],
+            ['DIAL is a U.S. directory', 'DIAL es un directorio de EE. UU. que ayuda a encontrar organizaciones locales y estatales que apoyan la vida independiente, la defensa de derechos y la accesibilidad. Es un directorio en línea, no una línea de emergencia.'],
+            ['Worrying about a safe place', 'Preocuparse por tener un lugar seguro donde vivir, comida o cómo pagar las facturas puede ser muy estresante. Llama al <strong>211</strong> para encontrar referencias locales. Los servicios varían según la ubicación.'],
+            ['Talking out loud', 'Si hablar en voz alta no es posible o cómodo, enviar mensajes de texto o chatear también es válido. Estas opciones dependen del proveedor; consulta su disponibilidad, posibles cargos y prácticas de privacidad.'],
+            ['Your safety comes first.', 'Tu seguridad es lo primero. Si no te sientes a salvo o alguien te controla, un defensor puede ayudarte a considerar opciones sin presionarte. Cuando sea seguro, revisa la información de privacidad del proveedor.'],
+            ['You deserve affirming, respectful support', 'Mereces recibir apoyo respetuoso y afirmativo. Aquí tienes opciones de apoyo para personas LGBTQ+ y sus comunidades.'],
+            ['Thank you for reaching out. Support is available for Veterans', 'Gracias por comunicarte. Hay opciones de apoyo para veteranos, miembros de las fuerzas armadas y sus familias. Consulta con cada proveedor sus horarios y prácticas de privacidad.'],
+            ['Relationship hurt, conflict,', 'El dolor en una relación, los conflictos o la soledad pueden pesar mucho. Puedes hablar con alguien que te escuche y te apoye.'],
+            ["Let's take one slow moment", 'Tomemos un momento para respirar despacio. Puedes iniciar la guía de respiración 4-7-8 aquí, o comunicarte con alguien si necesitas apoyo.'],
+            ['Looking for ongoing support', 'Buscar apoyo continuo es un paso importante. Puedes explorar las opciones de terapia disponibles en HelpHub Aurora.'],
+            ["I've started the <strong>4-7-8 Calming Breath Pacer", 'Inicié la guía de respiración 4-7-8 (inhala 4 segundos, mantén 7 y exhala 8). Sigue el círculo a tu propio ritmo. También puedes llamar al 988 o enviar AYUDA al 741741 en EE. UU.'],
+            ["I hear that you're looking for support", 'Gracias por escribir. Puedo ayudarte a encontrar recursos en esta página. Si hay una emergencia, comunícate con los servicios de emergencia locales; en EE. UU., llama al 911. Para apoyo emocional en EE. UU., llama o envía un mensaje al 988, o envía AYUDA al 741741.']
+        ];
+
+        function localizeChatReply(text) {
+            const locale = additionalLocales[currentLanguage];
+            if (locale) {
+                const translations = [
+                    ['Trouble breathing,', locale.replies.breathing],
+                    ['Possible poisoning or overdose', locale.replies.overdose],
+                    ['If there is immediate danger,', locale.replies.danger],
+                    ['Thank you for telling me.', locale.replies.safe],
+                    ["I'm glad you told me", locale.replies.selfHarm],
+                    ['Are you in immediate danger,', locale.replies.triage],
+                    ['I hear how much pain', locale.replies.risk]
+                ];
+                const translation = translations.find(([prefix]) => text.startsWith(prefix));
+                return translation ? translation[1] : locale.replies.fallback;
+            }
+            if (currentLanguage !== 'es') return text;
+            const translation = spanishChatReplyPrefixes.find(([prefix]) => text.startsWith(prefix));
+            return translation ? translation[1] : 'Gracias por escribir. Explora las secciones de recursos o llama o envía un mensaje al 988 en EE. UU. Si hay peligro inmediato, llama al 911.';
+        }
+
         function appendChatMessage(htmlText, senderClass, actions) {
             const msgDiv = document.createElement('div');
             msgDiv.className = `chat-msg ${senderClass}`;
             msgDiv.innerHTML = htmlText + buildActionsHtml(actions);
             if (senderClass === 'bot-msg') {
+                const locale = additionalLocales[currentLanguage];
                 const feedback = document.createElement('div');
                 feedback.className = 'chat-feedback';
-                feedback.setAttribute('aria-label', 'Was this response helpful?');
-                feedback.innerHTML = '<button type="button" data-feedback="helpful">This helped</button><button type="button" data-feedback="not-helpful">Not helpful</button>';
+                feedback.setAttribute('aria-label', locale?.ui.feedbackQuestion || (currentLanguage === 'es' ? '¿Te resultó útil esta respuesta?' : 'Was this response helpful?'));
+                feedback.innerHTML = locale
+                    ? `<button type="button" data-feedback="helpful">${locale.ui.helpful}</button><button type="button" data-feedback="not-helpful">${locale.ui.notHelpful}</button>`
+                    : currentLanguage === 'es'
+                        ? '<button type="button" data-feedback="helpful">Me ayudó</button><button type="button" data-feedback="not-helpful">No me ayudó</button>'
+                        : '<button type="button" data-feedback="helpful">This helped</button><button type="button" data-feedback="not-helpful">Not helpful</button>';
                 msgDiv.appendChild(feedback);
             }
             assistantLog.appendChild(msgDiv);
@@ -2555,6 +3557,10 @@
         function getInteractiveReply(rawText) {
             const safeRaw = escapeHtml(rawText.trim());
             const q = normalizeSupportQuery(rawText);
+            const rawAnswer = normalizeSupportText(rawText);
+            const rawAnswerWithPunctuation = rawText.trim().toLowerCase()
+                .normalize('NFD')
+                .replace(/\p{M}/gu, '');
 
             const emergencySymptomPhrases = [
                 'cant breathe',
@@ -2604,7 +3610,24 @@
 
             if (crisisTriageActive) {
                 crisisTriageActive = false;
-                if (/^(yes|yeah|yep|i am|im|true|danger|hurt)\b/.test(q)) {
+                const spanishNegatedSafeAnswer = /^no[,;]\s*(?:estoy|me siento) a salvo\b/.test(rawAnswerWithPunctuation);
+                const spanishUnsafeAnswer = !spanishNegatedSafeAnswer && /^(no estoy a salvo|no me siento a salvo|no estoy seguro|no estoy segura|no me siento segura|estoy en peligro|si estoy en peligro|si podria actuar)\b/.test(rawAnswer);
+                const spanishSafeAnswer = spanishNegatedSafeAnswer || /^(si estoy a salvo|si me siento a salvo|estoy a salvo|me siento a salvo)\b/.test(rawAnswer);
+                const locale = additionalLocales[currentLanguage];
+                const matchesAnswer = (answers) => answers.some((answer) => rawAnswer.startsWith(normalizeSupportText(answer)));
+                const containsAnswer = (answers) => answers.some((answer) => rawAnswer.includes(normalizeSupportText(answer)));
+                const localizedUnsafeAnswer = locale && containsAnswer(locale.answers.unsafe);
+                const localizedSafeAnswer = locale && containsAnswer(locale.answers.safe);
+                const localizedYesAnswer = locale && matchesAnswer(locale.answers.yes);
+                const localizedNoAnswer = locale && matchesAnswer(locale.answers.no);
+                const englishYesAnswer = /^(yes|yeah|yep|i am|im|true|danger|hurt)\b/.test(q);
+                const englishNoAnswer = /^(no|not|nope|safe|i am okay|im okay)\b/.test(q);
+                if (
+                    spanishUnsafeAnswer ||
+                    localizedUnsafeAnswer ||
+                    (!spanishSafeAnswer && /^si\b/.test(rawAnswer)) ||
+                    ((localizedYesAnswer || englishYesAnswer) && !localizedSafeAnswer)
+                ) {
                     lastChatIntent = 'immediate-danger';
                     return {
                         text: "If there is immediate danger, injury, an overdose, or a weapon nearby, contact local emergency services now. In the U.S., call <strong>911</strong> or go to the nearest emergency room. If you can, move away from anything you could use to hurt yourself and contact a trusted person.",
@@ -2616,7 +3639,7 @@
                         ]
                     };
                 }
-                if (/^(no|not|nope|safe|i am okay|im okay)\b/.test(q)) {
+                if (spanishSafeAnswer || localizedSafeAnswer || localizedNoAnswer || englishNoAnswer) {
                     lastChatIntent = 'crisis-support';
                     return {
                         text: "Thank you for telling me. If the thoughts get stronger or you may act on them, stay with someone you trust and contact 988 or 911. You can also open the <strong>Mental Health &amp; Crisis Support</strong> section.",
@@ -2940,21 +3963,26 @@
             const text = (typeof customText === 'string' ? customText : assistantInput.value).trim();
             if (!text) return;
 
-            appendChatMessage(`<strong>You:</strong> ${escapeHtml(text)}`, 'user-msg');
+            const locale = additionalLocales[currentLanguage];
+            appendChatMessage(`<strong>${locale?.ui.user || (currentLanguage === 'es' ? 'Tú' : 'You')}:</strong> ${escapeHtml(text)}`, 'user-msg');
             if (typeof customText !== 'string') {
                 assistantInput.value = '';
             }
             const typing = document.createElement('div');
             typing.className = 'chat-msg bot-msg typing-msg';
             typing.setAttribute('role', 'status');
-            typing.innerHTML = '<span class="typing-dots" aria-label="Aurora is responding"><span></span><span></span><span></span></span>';
+            typing.innerHTML = locale
+                ? `<span class="typing-dots" aria-label="${locale.ui.typing}"><span></span><span></span><span></span></span>`
+                : currentLanguage === 'es'
+                    ? '<span class="typing-dots" aria-label="Aurora está respondiendo"><span></span><span></span><span></span></span>'
+                    : '<span class="typing-dots" aria-label="Aurora is responding"><span></span><span></span><span></span></span>';
             assistantLog.appendChild(typing);
             assistantLog.scrollTop = assistantLog.scrollHeight;
 
             const reply = getInteractiveReply(text);
             const showReply = () => {
                 typing.remove();
-                appendChatMessage(`<strong>Chatbot:</strong> ${reply.text}`, 'bot-msg', reply.actions);
+                appendChatMessage(`<strong>${locale?.ui.chatTitle || 'Chatbot'}:</strong> ${localizeChatReply(reply.text)}`, 'bot-msg', reply.actions);
                 if (typeof reply.onShow === 'function') {
                     reply.onShow();
                 }
@@ -2976,8 +4004,13 @@
             }
             const feedbackBtn = e.target.closest('[data-feedback]');
             if (feedbackBtn) {
+                const locale = additionalLocales[currentLanguage];
                 feedbackBtn.parentElement.textContent =
-                    feedbackBtn.dataset.feedback === 'helpful' ? 'Thanks — glad it helped.' : 'Thanks — try a different option or a crisis specialist.';
+                    locale
+                        ? (feedbackBtn.dataset.feedback === 'helpful' ? locale.ui.feedbackThanks : locale.ui.feedbackTry)
+                        : currentLanguage === 'es'
+                        ? (feedbackBtn.dataset.feedback === 'helpful' ? 'Gracias; me alegra que te haya servido.' : 'Gracias. Prueba otra opción o comunícate con un especialista en crisis.')
+                        : (feedbackBtn.dataset.feedback === 'helpful' ? 'Thanks — glad it helped.' : 'Thanks — try a different option or a crisis specialist.');
             }
         });
 
@@ -2994,6 +4027,447 @@
                 handleAssistantSubmit(chip.dataset.prompt);
             });
         });
+
+        const originalLocalizedHtml = new WeakMap();
+        const originalLocalizedAttributes = new WeakMap();
+        const originalResourceLinkContent = new WeakMap();
+
+        function localizeHtml(selector, spanishHtml) {
+            const nodes = document.querySelectorAll(selector);
+            nodes.forEach((node, index) => {
+                if (!originalLocalizedHtml.has(node)) {
+                    originalLocalizedHtml.set(node, node.innerHTML);
+                }
+                const localizedValue = Array.isArray(spanishHtml) ? spanishHtml[index] : spanishHtml;
+                node.innerHTML = currentLanguage === 'es' && localizedValue
+                    ? localizedValue
+                    : originalLocalizedHtml.get(node);
+            });
+        }
+
+        function localizeAttribute(selector, attribute, spanishValue) {
+            document.querySelectorAll(selector).forEach((node) => {
+                let originalAttributes = originalLocalizedAttributes.get(node);
+                if (!originalAttributes) {
+                    originalAttributes = {};
+                    originalLocalizedAttributes.set(node, originalAttributes);
+                }
+                if (!(attribute in originalAttributes)) {
+                    originalAttributes[attribute] = node.getAttribute(attribute);
+                }
+                const value = currentLanguage === 'es' ? spanishValue : originalAttributes[attribute];
+                if (value === null) {
+                    node.removeAttribute(attribute);
+                } else {
+                    node.setAttribute(attribute, value);
+                }
+            });
+        }
+
+        const resourceCategoryOrder = [
+            'mental-health', 'relationships', 'domestic-violence', 'lgbtq', 'youth', 'substance',
+            'sexual-assault', 'eating', 'bullying', 'veterans', 'therapy', 'human-trafficking',
+            'older-adults', 'basic-needs', 'disability', 'safety-plan'
+        ];
+
+        function localizeHtmlValue(selector, html) {
+            document.querySelectorAll(selector).forEach((node) => {
+                if (!originalLocalizedHtml.has(node)) {
+                    originalLocalizedHtml.set(node, node.innerHTML);
+                }
+                node.innerHTML = html;
+            });
+        }
+
+        function applyAdditionalLocale() {
+            const locale = additionalLocales[currentLanguage];
+            if (!locale) return;
+            const { ui } = locale;
+            const localizedStatic = [
+                ['.safety-bar a[href="tel:911"]', ui.action911],
+                ['.safety-bar a[href="tel:988"]', ui.action988],
+                ['.safety-bar a[href="sms:988"]', ui.actionText988],
+                ['.safety-bar a[href^="sms:741741"]', ui.actionText741741],
+                ['.hero-badge', ui.heroBadge],
+                ['.hero h1', ui.heroTitle],
+                ['.hero > p:not(.sub-reassurance):not(.resource-review-note)', ui.heroIntro],
+                ['.hero .sub-reassurance', ui.privacy],
+                ['.hero .service-disclaimer', ui.disclaimer],
+                ['.hero .resource-review-note', ui.reviewNote],
+                ['.clear-search-btn', ui.reset],
+                ['#languageLabel', ui.language],
+                ['#noResultsBox h3', ui.noResults],
+                ['#noResultsBox p', ui.noResultsText],
+                ['.sanctuary-grid .sanctuary-card h3', ui.sanctuaryTitles],
+                ['.sanctuary-card:nth-child(1) .sanctuary-body p', ui.sanctuaryText[0]],
+                ['.sanctuary-card:nth-child(3) .sanctuary-body p', ui.sanctuaryText[1]],
+                ['.section-card.full-span h2', ui.faq],
+                ['.section-card.full-span .tag-badge', ui.faq],
+                ['.section-card[data-category="safety-plan"] h2', ui.planTitle],
+                ['.section-card[data-category="safety-plan"] .plan-field-group label', ui.planLabels],
+                ['.section-card[data-category="safety-plan"] .resource-item > p', ui.planPrivacy],
+                ['.section-card[data-category="safety-plan"] .card-helper-note', ui.planHelper],
+                ['#savePlanBtn', ui.planSave],
+                ['#copyPlanBtn', ui.planCopy],
+                ['#clearPlanBtn', ui.planClear],
+                ['.robot-title-wrap strong', ui.chatTitle],
+                ['.robot-status', ui.chatStatus],
+                ['#robotResetBtn', ui.newChat],
+                ['.assistant-intro', ui.intro],
+                ['.assistant-quick-row button', ui.chips],
+                ['#assistantSendBtn', ui.send],
+                ['.robot-btn-label', ui.chatTitle],
+                ['footer p:first-child', `<strong>HelpHub Aurora</strong> • ${ui.footer}`],
+                ['footer p:last-child a', ui.backTop]
+            ];
+            localizedStatic.forEach(([selector, value]) => {
+                if (Array.isArray(value)) {
+                    document.querySelectorAll(selector).forEach((node, index) => {
+                        if (value[index]) localizeHtmlValueNode(node, value[index]);
+                    });
+                } else {
+                    localizeHtmlValue(selector, value);
+                }
+            });
+
+            localizeHtmlValue('#themeToggle', document.documentElement.getAttribute('data-theme') === 'dark' ? ui.light : ui.dark);
+            localizeHtmlValue('#quickExitBtn', ui.exit);
+            localizeHtmlValue('.section-card.full-span .tag-badge', ui.faq);
+            localizeHtmlValue('.filter-pills [data-filter="all"]', ui.all);
+            document.querySelectorAll('.copy-btn').forEach((button) => {
+                button.textContent = `${ui.copyPrefix} ${button.dataset.copy}`;
+            });
+            resourceCategoryOrder.forEach((category, index) => {
+                const label = ui.categories[index];
+                localizeHtmlValue(`.filter-pills [data-filter="${category}"]`, label);
+                localizeHtmlValue(`.section-card[data-category="${category}"] h2`, label);
+            });
+
+            const searchAttributes = [
+                ['#searchInput', 'aria-label', ui.searchLabel],
+                ['#searchInput', 'placeholder', ui.searchPlaceholder],
+                ['.control-panel', 'aria-label', ui.searchLabel],
+                ['.filter-pills[role="group"]', 'aria-label', ui.filterLabel],
+                ['.safety-bar', 'aria-label', ui.emergencyLabel],
+                ['nav.safety-bar', 'aria-label', ui.emergencyLabel],
+                ['.safety-bar a[href="tel:911"]', 'aria-label', ui.action911],
+                ['#robotDrawer', 'aria-label', ui.chatTitle],
+                ['.robot-dock', 'aria-label', ui.chatTitle],
+                ['#assistantLog', 'aria-label', ui.chatTitle],
+                ['#assistantInput', 'aria-label', ui.chatTitle],
+                ['#assistantInput', 'placeholder', ui.chatPlaceholder],
+                ['#robotCloseBtn', 'aria-label', ui.closeDrawer],
+                ['#robotResetBtn', 'title', ui.newChat],
+                ['#quickExitBtn', 'title', ui.exit],
+                ['#themeToggle', 'aria-label', ui.themeLabel],
+                ['.sanctuary-grid', 'aria-label', ui.sanctuaryLabel],
+                ['.section-card.full-span', 'aria-label', ui.faq],
+                ['#planWarningSigns', 'placeholder', ui.planPlaceholders[0]],
+                ['#planInternalCoping', 'placeholder', ui.planPlaceholders[1]],
+                ['#planSafePlaces', 'placeholder', ui.planPlaceholders[2]],
+                ['#planTrustedPeople', 'placeholder', ui.planPlaceholders[3]],
+                ['#planSpaceSafety', 'placeholder', ui.planPlaceholders[4]],
+                ['#savePlanBtn', 'aria-label', ui.planSave],
+                ['#copyPlanBtn', 'aria-label', ui.planCopy],
+                ['#clearPlanBtn', 'aria-label', ui.planClear],
+                ['.sanctuary-card:nth-child(1) img', 'alt', ui.sanctuaryTitles[0]],
+                ['.sanctuary-card:nth-child(3) img', 'alt', ui.sanctuaryTitles[2]]
+            ];
+            searchAttributes.forEach(([selector, attribute, value]) => {
+                document.querySelectorAll(selector).forEach((node) => node.setAttribute(attribute, value));
+            });
+
+            document.documentElement.dir = locale.direction;
+            localizeResourceLinks();
+            updateRobotToggleLabel();
+        }
+
+        function localizeHtmlValueNode(node, html) {
+            if (!originalLocalizedHtml.has(node)) {
+                originalLocalizedHtml.set(node, node.innerHTML);
+            }
+            node.innerHTML = html;
+        }
+
+        function localizeResourceLinks() {
+            const exactTranslations = new Map([
+                ['Chat Online', 'Chatear en línea'],
+                ['Live Chat', 'Chat en vivo'],
+                ['Online Peer Chat', 'Chat de apoyo entre pares'],
+                ['Confidential Chat', 'Chat confidencial'],
+                ['Online Hotline Chat', 'Chat en línea'],
+                ['TrevorChat', 'Chat de Trevor'],
+                ['Explore Guides', 'Explorar guías'],
+                ['One Love Home', 'Sitio de One Love'],
+                ['Support & Education', 'Apoyo y educación'],
+                ['988 en español', '988 en español']
+            ]);
+
+            document.querySelectorAll('.resource-item a').forEach((anchor) => {
+                if (!originalResourceLinkContent.has(anchor)) {
+                    originalResourceLinkContent.set(anchor, {
+                        html: anchor.innerHTML,
+                        text: anchor.textContent.trim()
+                    });
+                }
+                const original = originalResourceLinkContent.get(anchor);
+                if (currentLanguage !== 'es') {
+                    const locale = additionalLocales[currentLanguage];
+                    if (locale) {
+                        const href = anchor.getAttribute('href') || '';
+                        const callOrText = original.text.match(/^Call or Text (.+)$/i);
+                        const textTo = original.text.match(/^Text (.+) to (.+)$/i);
+                        const call = original.text.match(/^Call (.+)$/i);
+                        const textOnly = original.text.match(/^Text (.+)$/i);
+                        let translated;
+                        if (callOrText) {
+                            translated = locale.ui.resourceCallText.replace('{number}', callOrText[1]);
+                        } else if (textTo) {
+                            translated = locale.ui.resourceTextKeyword
+                                .replace('{keyword}', textTo[1])
+                                .replace('{number}', textTo[2]);
+                        } else if (call) {
+                            translated = locale.ui.resourceCall.replace('{number}', call[1]);
+                        } else if (textOnly && /^\d[\d-]*$/.test(textOnly[1])) {
+                            translated = locale.ui.resourceText.replace('{number}', textOnly[1]);
+                        } else if (textOnly && href.startsWith('sms:')) {
+                            const number = href.slice(4).split('?')[0];
+                            translated = locale.ui.resourceTextKeyword
+                                .replace('{keyword}', textOnly[1])
+                                .replace('{number}', number);
+                        }
+                        anchor.innerHTML = translated || original.html;
+                        return;
+                    }
+                    anchor.innerHTML = original.html;
+                    return;
+                }
+
+                const href = anchor.getAttribute('href') || '';
+                let translated = exactTranslations.get(original.text);
+                if (href.startsWith('sms:741741') && original.text.startsWith('Text HOME to 741741')) {
+                    translated = 'Envía AYUDA al 741741';
+                } else if (!translated) {
+                    const callOrText = original.text.match(/^Call or Text (.+)$/i);
+                    const textTo = original.text.match(/^Text (.+) to (.+)$/i);
+                    const call = original.text.match(/^Call (.+)$/i);
+                    const dial = original.text.match(/^Dial (.+), Press (.+)$/i);
+                    const textOnly = original.text.match(/^Text (.+)$/i);
+                    if (callOrText) {
+                        translated = `Llama o envía un mensaje al ${callOrText[1]}`;
+                    } else if (textTo) {
+                        translated = `Envía ${textTo[1]} al ${textTo[2]}`;
+                    } else if (call) {
+                        translated = `Llamar al ${call[1]}`;
+                    } else if (dial) {
+                        translated = `Marca ${dial[1]}; presiona ${dial[2]}`;
+                    } else if (textOnly && /^\d[\d-]*$/.test(textOnly[1])) {
+                        translated = `Enviar mensaje al ${textOnly[1]}`;
+                    } else if (textOnly && href.startsWith('sms:')) {
+                        const number = href.slice(4).split('?')[0];
+                        translated = `Envía ${textOnly[1]} al ${number}`;
+                    }
+                }
+                if (translated) anchor.textContent = translated;
+            });
+        }
+
+        const spanishStaticHtml = [
+            ['.safety-bar a[href="tel:911"]', 'Llamar al 911 (EE. UU.)'],
+            ['.safety-bar a[href="tel:988"]', '<span class="pulse-dot"></span> Llamar al 988 (EE. UU.)'],
+            ['.safety-bar a[href="sms:988"]', 'Enviar mensaje al 988 (EE. UU.)'],
+            ['.safety-bar a[href="sms:741741"]', 'Enviar AYUDA al 741741'],
+            ['.hero-badge', 'Recursos de EE. UU. &bull; Guía automatizada &bull; No monitoreada'],
+            ['.hero h1', 'Guía de recursos de apoyo HelpHub Aurora'],
+            ['.hero > p:not(.sub-reassurance):not(.resource-review-note)', 'Encuentra líneas de crisis, apoyo entre pares, recursos de recuperación y herramientas de afrontamiento. No tienes que encontrar el camino a solas.'],
+            ['.hero .sub-reassurance', 'Esta página no te pide tu nombre. Cada servicio externo tiene sus propias reglas de privacidad y elegibilidad. Presiona <strong>Esc</strong> dos veces para salir rápidamente.'],
+            ['.hero .service-disclaimer', '<strong>Esta es una guía automatizada de recursos, no un servicio de crisis atendido ni monitoreado.</strong> La mayoría de los contactos son de EE. UU.; la disponibilidad, el costo, la privacidad y los requisitos varían. Algunas descripciones de recursos, respuestas frecuentes y páginas externas pueden estar en inglés. Las traducciones son orientativas, no han sido revisadas profesionalmente y no sustituyen los servicios de emergencia ni la atención profesional. Si hay peligro inmediato, comunícate con los servicios de emergencia locales. En EE. UU., llama al 911 si hay peligro físico inmediato o llama/envía un mensaje al 988 para apoyo en crisis.'],
+            ['.hero .resource-review-note', 'Los contactos principales se revisaron en los sitios oficiales indicados el 9 de diciembre de 2026. No se revisaron exhaustivamente todos los recursos; confirma los detalles actuales con cada proveedor.'],
+            ['.clear-search-btn', 'Restablecer filtros'],
+            ['#languageLabel', 'Idioma'],
+            ['#noResultsBox h3', 'No se encontraron recursos'],
+            ['#noResultsBox p', 'Borra la búsqueda o selecciona <strong>Restablecer filtros</strong> para ver todas las categorías disponibles.'],
+            ['.sanctuary-card h3', ['Ancla de conexión con los sentidos 5-4-3-2-1', 'Guía de respiración tranquila 4-7-8', 'Texto y chat disponibles']],
+            ['.sanctuary-card:nth-child(1) .sanctuary-body p', 'Mira a tu alrededor y nombra en silencio <strong>5</strong> cosas que ves, <strong>4</strong> que puedes tocar, <strong>3</strong> que escuchas, <strong>2</strong> que hueles y <strong>1</strong> que puedes saborear.'],
+            ['.sanctuary-card:nth-child(2) .sanctuary-body p', 'Inicia un ciclo suave: inhala 4 segundos, mantén 7 y exhala 8. Puedes detenerte en cualquier momento.'],
+            ['.sanctuary-card:nth-child(3) .sanctuary-body p', 'Si hablar en voz alta no es seguro o resulta agotador, puedes usar las opciones de texto o chat para comunicarte con un consejero.'],
+            ['.section-card[data-category="mental-health"] h2', 'Salud mental y apoyo en crisis'],
+            ['.section-card[data-category="relationships"] h2', 'Apoyo para relaciones y citas'],
+            ['.section-card[data-category="domestic-violence"] h2', 'Apoyo para violencia doméstica'],
+            ['.section-card[data-category="lgbtq"] h2', 'Apoyo de crisis y pares LGBTQ+'],
+            ['.section-card[data-category="youth"] h2', 'Apoyo para jóvenes y familias'],
+            ['.section-card[data-category="substance"] h2', 'Consumo de sustancias y recuperación'],
+            ['.section-card[data-category="sexual-assault"] h2', 'Apoyo por agresión sexual'],
+            ['.section-card[data-category="eating"] h2', 'Trastornos alimentarios e imagen corporal'],
+            ['.section-card[data-category="bullying"] h2', 'Acoso y ciberacoso'],
+            ['.section-card[data-category="veterans"] h2', 'Veteranos y miembros de las fuerzas armadas'],
+            ['.section-card[data-category="therapy"] h2', 'Encontrar terapia y apoyo continuo'],
+            ['.section-card[data-category="human-trafficking"] h2', 'Apoyo para la trata de personas y explotación'],
+            ['.section-card[data-category="older-adults"] h2', 'Apoyo para personas mayores y cuidadores'],
+            ['.section-card[data-category="basic-needs"] h2', 'Ayuda con alimentos, vivienda y servicios públicos'],
+            ['.section-card[data-category="disability"] h2', 'Apoyo para discapacidad y accesibilidad'],
+            ['.section-card[data-category="safety-plan"] h2', 'Plan de seguridad y afrontamiento'],
+            ['.section-card[data-category="safety-plan"] .plan-field-group label', [
+                '1. Señales tempranas de alerta (pensamientos, emociones o detonantes)',
+                '2. Cosas que puedo hacer por mi cuenta ahora',
+                '3. Lugares seguros o distracciones que me ayudan',
+                '4. Personas de confianza a quienes puedo llamar o escribir',
+                '5. Cómo hacer que mi espacio sea más seguro ahora'
+            ]],
+            ['.section-card[data-category="safety-plan"] .resource-item > p', 'Planifica acciones que te ayuden a sentirte más a salvo. Si guardas el plan, queda almacenado en este navegador en este dispositivo; no está cifrado y otras personas con acceso al perfil podrían verlo. Usa <strong>Borrar plan</strong> en dispositivos compartidos.'],
+            ['.section-card[data-category="safety-plan"] .card-helper-note', '<strong>Opciones de apoyo rápido:</strong> Envía <strong>AYUDA</strong> al <strong>741741</strong> para apoyo por texto; llama o envía un mensaje al <strong>988</strong> para apoyo en crisis; o llama al <strong>911</strong> / busca atención urgente ante una herida profunda o peligro físico inmediato.'],
+            ['#savePlanBtn', 'Guardar en este dispositivo'],
+            ['#copyPlanBtn', 'Copiar plan'],
+            ['#clearPlanBtn', 'Borrar plan'],
+            ['.section-card.full-span h2', 'Preguntas frecuentes'],
+            ['.section-card.full-span details summary', [
+                '¿Los recursos son gratuitos y confidenciales?',
+                '¿Qué pasa si presiono «Salida rápida» o pulso Escape dos veces?',
+                '¿Puedo enviar un mensaje de texto en vez de hablar?',
+                '¿Qué información guarda o envía esta página?'
+            ]],
+            ['.section-card.full-span details p', [
+                'Muchos servicios son gratuitos, pero los costos, cargos por mensajes, requisitos, horarios y prácticas de privacidad varían. Revisa el sitio oficial de cada proveedor. Esta página no ofrece ni monitorea consejería de crisis.',
+                'Salida rápida reemplaza esta página en la pestaña actual con Google. No borra el historial del navegador, de la red ni del dispositivo, y no evita la supervisión de otros programas. Úsala solo si es seguro hacerlo.',
+                'Sí. Algunas líneas ofrecen apoyo por texto o chat. Por ejemplo, Crisis Text Line ofrece apoyo en español: envía AYUDA al 741741. Confirma los métodos actuales con cada proveedor.',
+                'La búsqueda y las respuestas del chatbot se procesan en tu navegador; esta página no envía ni guarda el chat. Los sitios externos reciben información cuando abres sus enlaces. El plan de seguridad se guarda en el almacenamiento local del navegador sin cifrado. Los proveedores de imágenes externos reciben una solicitud cuando se carga la página.'
+            ]],
+            ['.robot-title-wrap strong', 'Chatbot Aurora'],
+            ['.robot-status', 'Automatizado &bull; Local &bull; No monitoreado'],
+            ['#robotResetBtn', 'Nuevo chat'],
+            ['.assistant-intro', 'Soy una guía automatizada de recursos, no un consejero en vivo ni monitoreado. Cuéntame qué apoyo buscas o elige una opción.'],
+            ['.assistant-quick-row button', ['Ayuda por autolesiones', 'Apoyo por alcohol', 'Plan de seguridad', 'Apoyo por texto', 'Calmarme']],
+            ['#assistantSendBtn', 'Enviar'],
+            ['.robot-btn-label', 'Chatbot'],
+            ['footer p:first-child', '<strong>HelpHub Aurora</strong> &bull; Si tú u otra persona están en peligro físico inmediato, comunícate con los servicios de emergencia locales. En EE. UU., llama al <strong>911</strong> o ve a la sala de emergencias.'],
+            ['footer p:last-child a', '&uarr; Volver arriba']
+        ];
+
+        function applyLanguage(language) {
+            const previousLanguage = currentLanguage;
+            const supportedLanguages = new Set(['en', 'es', ...Object.keys(additionalLocales)]);
+            currentLanguage = supportedLanguages.has(language) ? language : 'en';
+            document.documentElement.lang = currentLanguage;
+            document.documentElement.dir = additionalLocales[currentLanguage]?.direction || 'ltr';
+            languageSelector.value = currentLanguage;
+            document.title = additionalLocales[currentLanguage]?.title || (currentLanguage === 'es'
+                ? 'HelpHub Aurora | Guía de recursos de apoyo'
+                : 'HelpHub Aurora | Crisis & Support Resource Guide');
+
+            spanishStaticHtml.forEach(([selector, spanishHtml]) => localizeHtml(selector, spanishHtml));
+
+            const spanishFilterLabels = {
+                all: 'Todos los recursos (16)',
+                'mental-health': 'Salud mental',
+                relationships: 'Relaciones',
+                'domestic-violence': 'Violencia doméstica',
+                lgbtq: 'LGBTQ+',
+                youth: 'Jóvenes y familias',
+                substance: 'Consumo de sustancias',
+                'sexual-assault': 'Agresión sexual',
+                eating: 'Trastornos alimentarios',
+                bullying: 'Acoso',
+                veterans: 'Veteranos',
+                therapy: 'Buscar terapia',
+                'human-trafficking': 'Trata de personas',
+                'older-adults': 'Personas mayores y cuidadores',
+                'basic-needs': 'Alimentos y vivienda',
+                disability: 'Discapacidad y acceso',
+                'safety-plan': 'Plan de seguridad'
+            };
+            document.querySelectorAll('.filter-pills [data-filter]').forEach((button) => {
+                const key = button.dataset.filter;
+                localizeHtml(`[data-filter="${key}"]`, spanishFilterLabels[key]);
+            });
+
+            const spanishSectionTags = {
+                'mental-health': 'Recursos de crisis y apoyo entre pares',
+                relationships: 'Confidencial',
+                'domestic-violence': 'Más de 200 idiomas',
+                lgbtq: 'Afirmativo',
+                youth: 'Seguro las 24 horas',
+                substance: 'Gratis las 24 horas',
+                'sexual-assault': 'Confidencial',
+                eating: 'Apoyo entre pares y clínico',
+                bullying: 'Jóvenes y familias',
+                veterans: 'Confidencial las 24 horas',
+                therapy: 'Directorios',
+                'human-trafficking': 'Apoyo las 24 horas',
+                'older-adults': 'Servicios locales',
+                'basic-needs': 'Referencias locales',
+                disability: 'Directorio del gobierno de EE. UU.',
+                'safety-plan': 'Guardado local opcional'
+            };
+            Object.entries(spanishSectionTags).forEach(([category, label]) => {
+                localizeHtml(`.section-card[data-category="${category}"] .tag-badge`, label);
+            });
+            localizeHtml('.section-card.full-span .tag-badge', 'Privacidad y seguridad');
+
+            const spanishCopyLabels = new Map([
+                ['Copy Number', 'Copiar número'],
+                ['Copy 988', 'Copiar 988'],
+                ['Copy 741741', 'Copiar 741741'],
+                ['Copy 211', 'Copiar 211']
+            ]);
+            document.querySelectorAll('.copy-btn').forEach((button) => {
+                if (!originalLocalizedHtml.has(button)) originalLocalizedHtml.set(button, button.innerHTML);
+                button.innerHTML = currentLanguage === 'es'
+                    ? (spanishCopyLabels.get(originalLocalizedHtml.get(button)) || 'Copiar número')
+                    : originalLocalizedHtml.get(button);
+            });
+
+            localizeAttribute('.safety-bar', 'aria-label', 'Acciones de emergencia (contactos de EE. UU.)');
+            localizeAttribute('.safety-bar a[href="tel:911"]', 'aria-label', 'Llamar al 911 en EE. UU.');
+            localizeAttribute('#searchInput', 'aria-label', 'Buscar recursos de apoyo');
+            localizeAttribute('#searchInput', 'placeholder', 'Escribe cómo te sientes (por ejemplo: «no quiero vivir», «necesito terapia»)...');
+            localizeAttribute('.control-panel', 'aria-label', 'Buscar y filtrar recursos de apoyo');
+            localizeAttribute('.filter-pills[role="group"]', 'aria-label', 'Filtrar recursos por tema');
+            localizeAttribute('#robotDrawer', 'aria-label', 'Chatbot de recursos Aurora');
+            localizeAttribute('.robot-dock', 'aria-label', 'Asistente chatbot Aurora');
+            localizeAttribute('#assistantLog', 'aria-label', 'Mensajes del chat');
+            localizeAttribute('.sanctuary-grid', 'aria-label', 'Herramientas para calmarse y conectar con el presente');
+            localizeAttribute('.section-card.full-span', 'aria-label', 'Preguntas frecuentes');
+            localizeAttribute('.sanctuary-card:nth-child(1) img', 'alt', 'Valle verde con neblina al amanecer');
+            localizeAttribute('.sanctuary-card:nth-child(3) img', 'alt', 'Lago de montaña tranquilo que refleja un cielo sereno');
+            localizeAttribute('#assistantInput', 'aria-label', 'Escribe tu mensaje para Aurora');
+            localizeAttribute('#assistantInput', 'placeholder', 'Cuéntame qué sucede (por ejemplo: necesito ayuda)...');
+            localizeAttribute('#robotCloseBtn', 'aria-label', 'Cerrar chatbot Aurora');
+            localizeAttribute('#robotResetBtn', 'title', 'Iniciar un chat nuevo');
+            localizeAttribute('#quickExitBtn', 'title', 'Reemplaza esta pestaña con Google; no borra el historial del navegador ni del dispositivo');
+            localizeAttribute('#themeToggle', 'aria-label', 'Cambiar tema de color');
+            localizeAttribute('nav.safety-bar', 'aria-label', 'Acciones de emergencia (contactos de EE. UU.)');
+
+            localizeAttribute('#planWarningSigns', 'placeholder', 'Por ejemplo: pensamientos acelerados, tensión, sentirme a solas');
+            localizeAttribute('#planInternalCoping', 'placeholder', 'Por ejemplo: respiración 4-7-8, música, agua fría');
+            localizeAttribute('#planSafePlaces', 'placeholder', 'Por ejemplo: una habitación tranquila, salir a caminar');
+            localizeAttribute('#planTrustedPeople', 'placeholder', 'Por ejemplo: amistad, familiar, consejero o compañero');
+            localizeAttribute('#planSpaceSafety', 'placeholder', 'Por ejemplo: alejar objetos peligrosos y estar con otras personas');
+            localizeAttribute('#planWarningSigns', 'aria-label', 'Señales tempranas de alerta');
+            localizeAttribute('#savePlanBtn', 'aria-label', 'Guardar el plan en este dispositivo');
+            localizeAttribute('#copyPlanBtn', 'aria-label', 'Copiar el plan de seguridad');
+            localizeAttribute('#clearPlanBtn', 'aria-label', 'Borrar el plan guardado');
+            localizeAttribute('a[href^="sms:741741"]', 'href', 'sms:741741?body=AYUDA');
+            localizeResourceLinks();
+
+            localizeHtml('#languageLabel', currentLanguage === 'es' ? 'Idioma' : 'Language');
+            localizeHtml('#themeToggle', currentLanguage === 'es'
+                ? (document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Modo claro' : '🌙 Modo oscuro')
+                : (document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode'));
+            localizeHtml('#quickExitBtn', currentLanguage === 'es' ? 'Salida rápida ✕' : 'Quick Exit ✕');
+            localizeHtml('#robotCloseBtn', currentLanguage === 'es' ? '&times;' : '&times;');
+            updateThemeToggleText();
+            updateRobotToggleLabel();
+            if (planStatusKey) setPlanStatusMessage(planStatusKey);
+
+            if (previousLanguage !== currentLanguage && assistantLog.querySelectorAll('.chat-msg').length === 1) {
+                resetChatLog();
+            }
+            updatePacerLocale();
+            applyAdditionalLocale();
+            if (searchInput.value.trim()) applyFilters();
+        }
+
+        languageSelector.addEventListener('change', () => applyLanguage(languageSelector.value));
     </script>
 </body>
 </html>
