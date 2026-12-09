@@ -582,6 +582,11 @@
             color: var(--text-muted);
         }
 
+        .resource-item .resource-caveat {
+            margin: 10px 0 0;
+            font-size: 12px;
+        }
+
         .plan-field-group {
             margin-bottom: 12px;
         }
@@ -1072,22 +1077,22 @@
             <strong>This is an automated resource directory, not a staffed or monitored crisis service.</strong>
             Most listed contacts are for the United States; availability, cost, privacy, and eligibility vary. Check the provider's official site for current details. If you are in immediate danger, contact local emergency services. In the U.S., call 911 for immediate physical danger or call/text 988 for crisis support.
         </aside>
-        <p class="resource-review-note">Contact routes for 988, Crisis Text Line, Poison Control, Love is Respect, the National Domestic Violence Hotline, and The Trevor Project were checked against their official sites on December 9, 2026. Other listings were not comprehensively reviewed; confirm current details with each provider.</p>
+        <p class="resource-review-note">Contact routes for 988, Crisis Text Line, Poison Control, Love is Respect, the National Domestic Violence Hotline, The Trevor Project, the National Human Trafficking Hotline, Eldercare Locator, 211, and DIAL were checked against official sites on December 9, 2026. Other listings were not comprehensively reviewed; confirm current details with each provider.</p>
     </header>
 
     <main class="container">
 
         <!-- Live Search & Category Filter Console -->
-        <section class="control-panel" aria-label="Search and filter helplines">
+        <section class="control-panel" aria-label="Search and filter support resources">
             <div class="search-row">
                 <div class="search-input-wrap">
                     <span class="search-icon" aria-hidden="true">🔍</span>
-                    <input type="search" id="searchInput" class="search-input" placeholder="Try typing how you feel (e.g., &quot;im an alocholic and i need help&quot;, safety plan, LGBTQ)..." aria-label="Search helplines">
+                    <input type="search" id="searchInput" class="search-input" placeholder="Try typing how you feel (e.g., &quot;im an alocholic and i need help&quot;, safety plan, LGBTQ)..." aria-label="Search support resources">
                 </div>
                 <button type="button" id="clearSearchBtn" class="clear-search-btn">Reset Filters</button>
             </div>
             <div class="filter-pills" role="group" aria-label="Filter support resources by topic">
-                <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Support (12)</button>
+                <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Support (16)</button>
                 <button type="button" class="filter-pill" data-filter="mental-health" aria-pressed="false">Mental Health</button>
                 <button type="button" class="filter-pill" data-filter="relationships" aria-pressed="false">Relationships</button>
                 <button type="button" class="filter-pill" data-filter="domestic-violence" aria-pressed="false">Domestic Violence</button>
@@ -1099,6 +1104,10 @@
                 <button type="button" class="filter-pill" data-filter="bullying" aria-pressed="false">Bullying</button>
                 <button type="button" class="filter-pill" data-filter="veterans" aria-pressed="false">Veterans</button>
                 <button type="button" class="filter-pill" data-filter="therapy" aria-pressed="false">Find a Therapist</button>
+                <button type="button" class="filter-pill" data-filter="human-trafficking" aria-pressed="false">Human Trafficking</button>
+                <button type="button" class="filter-pill" data-filter="older-adults" aria-pressed="false">Older Adults &amp; Caregivers</button>
+                <button type="button" class="filter-pill" data-filter="basic-needs" aria-pressed="false">Food &amp; Housing</button>
+                <button type="button" class="filter-pill" data-filter="disability" aria-pressed="false">Disability &amp; Access</button>
                 <button type="button" class="filter-pill" data-filter="safety-plan" aria-pressed="false">Safety Plan</button>
             </div>
             <div class="search-guide-banner" id="searchGuideBanner" hidden>
@@ -1563,7 +1572,86 @@
                 </div>
             </section>
 
-            <!-- 12. Personal Safety & Coping Plan Builder -->
+            <!-- 12. Human Trafficking Support -->
+            <section class="section-card" data-category="human-trafficking">
+                <div class="section-top">
+                    <h2>Human Trafficking &amp; Exploitation Support</h2>
+                    <span class="tag-badge">24/7 Support</span>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-title-row">
+                        <strong>National Human Trafficking Hotline</strong>
+                        <button type="button" class="copy-btn" data-copy="1-888-373-7888">Copy Number</button>
+                    </div>
+                    <p>For potential trafficking situations, call for confidential support and referrals in more than 200 languages. If there is immediate danger, call 911.</p>
+                    <div class="btn-row">
+                        <a href="tel:1-888-373-7888" class="btn-primary">Call 888-373-7888</a>
+                        <a href="sms:233733?body=JOIN" class="btn-primary">Text JOIN to 233733</a>
+                        <a href="https://humantraffickinghotline.org/chat" target="_blank" rel="noopener" class="btn-secondary">Chat Online</a>
+                        <a href="https://humantraffickinghotline.org/en/get-help" target="_blank" rel="noopener" class="btn-secondary">Get Help &amp; Safety Information</a>
+                    </div>
+                    <p class="resource-caveat">Text and data rates may apply. Review the provider's privacy and reporting information before sharing identifying details.</p>
+                </div>
+            </section>
+
+            <!-- 13. Older Adult & Caregiver Support -->
+            <section class="section-card" data-category="older-adults">
+                <div class="section-top">
+                    <h2>Older Adult &amp; Caregiver Support</h2>
+                    <span class="tag-badge">Local Services</span>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-title-row">
+                        <strong>Eldercare Locator</strong>
+                        <button type="button" class="copy-btn" data-copy="1-800-677-1116">Copy Number</button>
+                    </div>
+                    <p>A public service connecting older adults, families, and caregivers with local services and support. Staff can be reached by phone or text.</p>
+                    <div class="btn-row">
+                        <a href="tel:1-800-677-1116" class="btn-primary">Call 800-677-1116</a>
+                        <a href="sms:1-800-677-1116" class="btn-primary">Text 800-677-1116</a>
+                        <a href="https://eldercare.acl.gov/home" target="_blank" rel="noopener" class="btn-secondary">Find Local Services</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 14. Food, Housing & Utility Help -->
+            <section class="section-card" data-category="basic-needs">
+                <div class="section-top">
+                    <h2>Food, Housing &amp; Utility Help</h2>
+                    <span class="tag-badge">Local Referrals</span>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-title-row">
+                        <strong>211 Local Community Services</strong>
+                        <button type="button" class="copy-btn" data-copy="211">Copy 211</button>
+                    </div>
+                    <p>Connect with local referrals for housing, food, utility bills, and other community needs. Available services and eligibility depend on your location.</p>
+                    <div class="btn-row">
+                        <a href="tel:211" class="btn-primary">Call 211</a>
+                        <a href="https://www.211.org/about-us/your-local-211" target="_blank" rel="noopener" class="btn-secondary">Find Local 211</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 15. Disability & Access Support -->
+            <section class="section-card" data-category="disability">
+                <div class="section-top">
+                    <h2>Disability &amp; Access Support</h2>
+                    <span class="tag-badge">U.S. Government Directory</span>
+                </div>
+                <div class="resource-item">
+                    <div class="resource-title-row">
+                        <strong>Disability Information and Access Locator (DIAL)</strong>
+                    </div>
+                    <p>Find state and local organizations that support independent living, accessibility, advocacy, and assistive technology. DIAL is an online directory, not an emergency hotline.</p>
+                    <div class="btn-row">
+                        <a href="https://dial.acl.gov/" target="_blank" rel="noopener" class="btn-primary">Search DIAL</a>
+                        <a href="https://acl.gov/programs/aging-and-disability-networks/centers-independent-living" target="_blank" rel="noopener" class="btn-secondary">Centers for Independent Living</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 16. Personal Safety & Coping Plan Builder -->
             <section class="section-card" data-category="safety-plan">
                 <div class="section-top">
                     <h2>Safety &amp; Coping Plan Builder</h2>
@@ -1824,6 +1912,85 @@
         const searchGuideActions = document.getElementById('searchGuideActions');
         let activeCategory = 'all';
 
+        const supportTypoCorrections = new Map([
+            ['suicde', 'suicide'],
+            ['suicid', 'suicide'],
+            ['sucide', 'suicide'],
+            ['suicideal', 'suicidal'],
+            ['suicdal', 'suicidal'],
+            ['sucidal', 'suicidal'],
+            ['suicidial', 'suicidal'],
+            ['suicadal', 'suicidal'],
+            ['selfharm', 'self harm'],
+            ['cuting', 'cutting'],
+            ['cuttting', 'cutting'],
+            ['overdos', 'overdose'],
+            ['overdsoe', 'overdose'],
+            ['overdse', 'overdose'],
+            ['overdoes', 'overdose'],
+            ['poision', 'poison'],
+            ['poinson', 'poison'],
+            ['poisioning', 'poisoning'],
+            ['alchohol', 'alcohol'],
+            ['alochol', 'alcohol'],
+            ['alchahol', 'alcohol'],
+            ['alocholic', 'alcohol'],
+            ['alchoholic', 'alcohol'],
+            ['anxeity', 'anxiety'],
+            ['anxity', 'anxiety'],
+            ['anxietty', 'anxiety'],
+            ['brethe', 'breathe'],
+            ['breathng', 'breathing'],
+            ['trafficing', 'trafficking'],
+            ['traficking', 'trafficking'],
+            ['traffiking', 'trafficking'],
+            ['eldrly', 'elderly'],
+            ['eldely', 'elderly'],
+            ['caregivver', 'caregiver'],
+            ['disabilty', 'disability'],
+            ['disablity', 'disability'],
+            ['housng', 'housing'],
+            ['houssing', 'housing'],
+            ['homless', 'homeless'],
+            ['sheltr', 'shelter'],
+            ['domstic', 'domestic'],
+            ['domesic', 'domestic'],
+            ['abusse', 'abuse'],
+            ['relatoinship', 'relationship'],
+            ['relatioship', 'relationship'],
+            ['therpy', 'therapy'],
+            ['therapey', 'therapy'],
+            ['counsling', 'counseling'],
+            ['bullyng', 'bullying'],
+            ['bulling', 'bullying'],
+            ['vetran', 'veteran'],
+            ['vetaran', 'veteran'],
+            ['assult', 'assault'],
+            ['asault', 'assault'],
+            ['assualt', 'assault'],
+            ['evction', 'eviction'],
+            ['unconsious', 'unconscious']
+        ]);
+
+        function normalizeSupportQuery(value) {
+            return String(value)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, ' ')
+                .replace(/\bover\s+dose\b/g, 'overdose')
+                .replace(/\bdon t\b/g, 'dont')
+                .replace(/\bcan t\b/g, 'cant')
+                .replace(/\bwon t\b/g, 'wont')
+                .replace(/\bi m\b/g, 'im')
+                .split(/\s+/)
+                .map((word) => supportTypoCorrections.get(word) || word)
+                .join(' ')
+                .replace(/\bmy self\b/g, 'myself')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
         const searchIntentRules = [
             {
                 match: (q) => (
@@ -1916,6 +2083,45 @@
                 ]
             },
             {
+                match: (q) => q.includes('traffick') || q.includes('forced labor') || q.includes('forced sex') || q.includes('commercial sex') || q.includes('exploitation'),
+                category: 'human-trafficking',
+                message: '<strong>Human Trafficking Support:</strong> If you or someone may be experiencing trafficking, the National Human Trafficking Hotline can offer support and referrals. If there is immediate danger, call 911.',
+                actions: [
+                    { label: 'Call 888-373-7888', href: 'tel:1-888-373-7888', primary: true },
+                    { label: 'Text JOIN to 233733', href: 'sms:233733?body=JOIN' },
+                    { label: 'Go to Human Trafficking Resources', type: 'jump', category: 'human-trafficking' }
+                ]
+            },
+            {
+                match: (q) => q.includes('elder') || q.includes('older adult') || q.includes('caregiver') || q.includes('aging') || q.includes('senior'),
+                category: 'older-adults',
+                message: '<strong>Older Adult &amp; Caregiver Support:</strong> Eldercare Locator connects older adults, families, and caregivers with local services. Call or text 800-677-1116.',
+                actions: [
+                    { label: 'Call 800-677-1116', href: 'tel:1-800-677-1116', primary: true },
+                    { label: 'Text 800-677-1116', href: 'sms:1-800-677-1116' },
+                    { label: 'Go to Older Adult Resources', type: 'jump', category: 'older-adults' }
+                ]
+            },
+            {
+                match: (q) => q.includes('disabilit') || q.includes('accessibility') || q.includes('independent living'),
+                category: 'disability',
+                message: '<strong>Disability &amp; Access Support:</strong> DIAL is a U.S. directory for state and local organizations that support independent living, advocacy, and accessibility.',
+                actions: [
+                    { label: 'Search DIAL', href: 'https://dial.acl.gov/', primary: true },
+                    { label: 'Go to Disability Resources', type: 'jump', category: 'disability' }
+                ]
+            },
+            {
+                match: (q) => q.includes('food') || q.includes('housing') || q.includes('evict') || q.includes('rent') || q.includes('utility') || q.includes('shelter') || q.includes('homeless'),
+                category: 'basic-needs',
+                message: '<strong>Food, Housing &amp; Utility Help:</strong> Call 211 to find local referrals. Available services vary by location.',
+                actions: [
+                    { label: 'Call 211', href: 'tel:211', primary: true },
+                    { label: 'Find Local 211', href: 'https://www.211.org/about-us/your-local-211' },
+                    { label: 'Go to Food & Housing Resources', type: 'jump', category: 'basic-needs' }
+                ]
+            },
+            {
                 match: (q) => (
                     q.includes('abus') ||
                     q.includes('unsafe') ||
@@ -1975,11 +2181,11 @@
                     { label: 'Open Path Collective', href: 'https://openpathcollective.org/' },
                     { label: 'Ask Chatbot', type: 'chat' }
                 ]
-            }
+            },
         ];
 
         function detectSearchIntent(query) {
-            const cleaned = query.trim().toLowerCase();
+            const cleaned = normalizeSupportQuery(query);
             if (!cleaned) return null;
             return searchIntentRules.find((rule) => rule.match(cleaned)) || null;
         }
@@ -2023,7 +2229,7 @@
 
         function applyFilters() {
             const rawQuery = searchInput.value;
-            const query = rawQuery.trim().toLowerCase();
+            const query = normalizeSupportQuery(rawQuery);
             const matchedIntent = detectSearchIntent(query);
             const stopWords = new Set(['im', 'i', 'am', 'an', 'a', 'and', 'i', 'need', 'help', 'with', 'for', 'to', 'me', 'please', 'my', 'feel', 'feeling', 'some']);
             const keywords = query
@@ -2348,19 +2554,7 @@
 
         function getInteractiveReply(rawText) {
             const safeRaw = escapeHtml(rawText.trim());
-            const q = rawText
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9]+/g, ' ')
-                .replace(/\bdon t\b/g, 'dont')
-                .replace(/\bcan t\b/g, 'cant')
-                .replace(/\bwon t\b/g, 'wont')
-                .replace(/\bi m\b/g, 'im')
-                .replace(/\b(alcoholic|alochol|alchohol|alocholic)\b/g, 'alcohol')
-                .replace(/\b(overdos(e|ed)|over dose)\b/g, 'overdose')
-                .replace(/\s+/g, ' ')
-                .trim();
+            const q = normalizeSupportQuery(rawText);
 
             const emergencySymptomPhrases = [
                 'cant breathe',
@@ -2573,14 +2767,51 @@
                 };
             }
 
-            // Housing, eviction, bills, or food/utility needs
-            if (q.includes('evict') || q.includes('rent') || q.includes('homeless') || q.includes('shelter') || q.includes('food') || q.includes('bills') || q.includes('housing')) {
+            if (q.includes('traffick') || q.includes('forced labor') || q.includes('forced sex') || q.includes('commercial sex') || q.includes('exploitation')) {
                 return {
-                    text: "Worrying about a safe place to stay, food, or bills is deeply stressful. You can call or visit <strong>211</strong> for local housing and community resources, or search local assistance programs right away:",
+                    text: "If you or someone may be experiencing human trafficking, the National Human Trafficking Hotline can offer support and referrals. If there is immediate danger, contact local emergency services; in the U.S., call 911. Review the provider's privacy and reporting information before sharing identifying details.",
+                    onShow: () => jumpToCategory('human-trafficking'),
                     actions: [
+                        { label: 'Go to Human Trafficking Resources', type: 'jump', category: 'human-trafficking' },
+                        { label: 'Call 888-373-7888', href: 'tel:1-888-373-7888', primary: true },
+                        { label: 'Text JOIN to 233733', href: 'sms:233733?body=JOIN' },
+                        { label: 'Chat Online', href: 'https://humantraffickinghotline.org/chat' }
+                    ]
+                };
+            }
+
+            if (q.includes('elder') || q.includes('older adult') || q.includes('caregiver') || q.includes('aging') || q.includes('senior')) {
+                return {
+                    text: "Eldercare Locator can help older adults, families, and caregivers find local services. Call or text 800-677-1116, or open the Older Adult & Caregiver Support section.",
+                    onShow: () => jumpToCategory('older-adults'),
+                    actions: [
+                        { label: 'Go to Older Adult Resources', type: 'jump', category: 'older-adults' },
+                        { label: 'Call 800-677-1116', href: 'tel:1-800-677-1116', primary: true },
+                        { label: 'Text 800-677-1116', href: 'sms:1-800-677-1116' }
+                    ]
+                };
+            }
+
+            if (q.includes('disabilit') || q.includes('accessibility') || q.includes('independent living')) {
+                return {
+                    text: "DIAL is a U.S. directory for state and local organizations that support independent living, advocacy, and accessibility. It is an online directory, not an emergency hotline.",
+                    onShow: () => jumpToCategory('disability'),
+                    actions: [
+                        { label: 'Go to Disability Resources', type: 'jump', category: 'disability', primary: true },
+                        { label: 'Search DIAL', href: 'https://dial.acl.gov/' }
+                    ]
+                };
+            }
+
+            // Housing, eviction, bills, or food/utility needs
+            if (q.includes('evict') || q.includes('rent') || q.includes('homeless') || q.includes('shelter') || q.includes('food') || q.includes('bill') || q.includes('utility') || q.includes('housing')) {
+                return {
+                    text: "Worrying about a safe place to stay, food, or bills is deeply stressful. Call <strong>211</strong> for local referrals; I can also show the Food, Housing &amp; Utility Help section. Services vary by location.",
+                    onShow: () => jumpToCategory('basic-needs'),
+                    actions: [
+                        { label: 'Go to Food, Housing & Utility Help', type: 'jump', category: 'basic-needs' },
                         { label: 'Call 211 Local Help', href: 'tel:211', primary: true },
-                        { label: 'Open 211.org', href: 'https://www.211.org/' },
-                        { label: 'Search Housing & Shelter Help', href: 'https://www.google.com/search?q=emergency+housing+and+food+assistance+211' }
+                        { label: 'Find Local 211', href: 'https://www.211.org/about-us/your-local-211' }
                     ]
                 };
             }
