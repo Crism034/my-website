@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HelpHub Aurora | 24/7 Private Crisis &amp; Emotional Sanctuary</title>
+    <title>HelpHub Aurora | Crisis &amp; Support Resource Guide</title>
     <style>
         /* Design System Tokens - Botanical Emerald & Warm Ivory */
         :root {
@@ -55,6 +55,11 @@
 
         * {
             box-sizing: border-box;
+        }
+
+        :where(a, button, input, summary, [tabindex]):focus-visible {
+            outline: 3px solid var(--warm-accent);
+            outline-offset: 3px;
         }
 
         html {
@@ -218,6 +223,17 @@
 
         .hero .sub-reassurance {
             margin-top: 10px;
+        }
+
+        .hero .service-disclaimer {
+            max-width: 860px;
+            margin: 18px auto 0;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.28);
+            color: #ffffff;
+            font-size: 14px;
             font-size: 13px;
             color: #99f6e4;
         }
@@ -857,21 +873,6 @@
             color: var(--text-muted);
         }
 
-        .assistant-ai-consent {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            margin: 0 0 10px;
-            color: var(--text-muted);
-            font-size: 12px;
-            line-height: 1.4;
-        }
-
-        .assistant-ai-consent input {
-            margin-top: 3px;
-            accent-color: var(--accent);
-        }
-
         .assistant-quick-row {
             display: flex;
             flex-wrap: wrap;
@@ -932,8 +933,13 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .typing-dots span {
-                animation: none;
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
             }
         }
 
@@ -1036,24 +1042,29 @@
 <body id="top">
 
     <!-- Sticky Safety, Theme & History-Replacing Quick Exit Bar -->
-    <nav class="safety-bar" aria-label="Emergency Quick Actions">
+    <nav class="safety-bar" aria-label="Emergency Quick Actions (U.S. contacts)">
         <div class="safety-group">
-            <a href="tel:911" class="safety-pill urgent-911">Call 911</a>
-            <a href="tel:988" class="safety-pill"><span class="pulse-dot"></span> Call 988</a>
-            <a href="sms:741741" class="safety-pill">Text 741741</a>
+            <a href="tel:911" class="safety-pill urgent-911">Call 911 (U.S.)</a>
+            <a href="tel:988" class="safety-pill"><span class="pulse-dot"></span> Call 988 (U.S.)</a>
+            <a href="sms:988" class="safety-pill">Text 988 (U.S.)</a>
+            <a href="sms:741741" class="safety-pill">Text 741741 (U.S.)</a>
         </div>
         <div class="safety-group">
             <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">🌙 Dark Mode</button>
-            <button type="button" class="exit-btn" id="quickExitBtn" title="Immediately leaves this page and replaces browser history">Quick Exit ✕</button>
+            <button type="button" class="exit-btn" id="quickExitBtn" title="Replaces this tab with Google; does not erase browser or device history">Quick Exit ✕</button>
         </div>
     </nav>
 
     <!-- Panoramic Atmospheric Hero -->
     <header class="hero">
-        <div class="hero-badge"><span class="pulse-dot"></span> 100% Free &bull; Confidential &bull; 24/7</div>
-        <h1>HelpHub Aurora Sanctuary</h1>
-        <p>Immediate, judgment-free crisis support, peer warm lines, recovery directories, and personal coping tools — you never have to carry this alone.</p>
-        <p class="sub-reassurance">No insurance, real name, or explanation needed. Press <strong>Esc</strong> twice anytime for instant Quick Exit.</p>
+        <div class="hero-badge">U.S.-Focused Resources &bull; Automated Guide &bull; Not Monitored</div>
+        <h1>HelpHub Aurora Support Resource Guide</h1>
+        <p>Find crisis hotlines, peer support, recovery directories, and personal coping tools. You don't have to figure out where to start alone.</p>
+        <p class="sub-reassurance">This page does not ask for your name. Each external service has its own privacy and eligibility rules. Press <strong>Esc</strong> twice anytime for Quick Exit.</p>
+        <aside class="service-disclaimer" role="note">
+            <strong>This is an automated resource directory, not a staffed or monitored crisis service.</strong>
+            Most listed contacts are for the United States; availability, cost, privacy, and eligibility vary. Check the provider's official site for current details. If you are in immediate danger, contact local emergency services. In the U.S., call 911 for immediate physical danger or call/text 988 for crisis support.
+        </aside>
     </header>
 
     <main class="container">
@@ -1067,23 +1078,23 @@
                 </div>
                 <button type="button" id="clearSearchBtn" class="clear-search-btn">Reset Filters</button>
             </div>
-            <div class="filter-pills" role="tablist">
-                <button type="button" class="filter-pill active" data-filter="all">All Support (12)</button>
-                <button type="button" class="filter-pill" data-filter="mental-health">Mental Health</button>
-                <button type="button" class="filter-pill" data-filter="relationships">Relationships</button>
-                <button type="button" class="filter-pill" data-filter="domestic-violence">Domestic Violence</button>
-                <button type="button" class="filter-pill" data-filter="lgbtq">LGBTQ+</button>
-                <button type="button" class="filter-pill" data-filter="youth">Youth &amp; Family</button>
-                <button type="button" class="filter-pill" data-filter="substance">Substance Use</button>
-                <button type="button" class="filter-pill" data-filter="sexual-assault">Sexual Assault</button>
-                <button type="button" class="filter-pill" data-filter="eating">Eating Disorders</button>
-                <button type="button" class="filter-pill" data-filter="bullying">Bullying</button>
-                <button type="button" class="filter-pill" data-filter="veterans">Veterans</button>
-                <button type="button" class="filter-pill" data-filter="therapy">Find a Therapist</button>
-                <button type="button" class="filter-pill" data-filter="safety-plan">Safety Plan</button>
+            <div class="filter-pills" role="group" aria-label="Filter support resources by topic">
+                <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Support (12)</button>
+                <button type="button" class="filter-pill" data-filter="mental-health" aria-pressed="false">Mental Health</button>
+                <button type="button" class="filter-pill" data-filter="relationships" aria-pressed="false">Relationships</button>
+                <button type="button" class="filter-pill" data-filter="domestic-violence" aria-pressed="false">Domestic Violence</button>
+                <button type="button" class="filter-pill" data-filter="lgbtq" aria-pressed="false">LGBTQ+</button>
+                <button type="button" class="filter-pill" data-filter="youth" aria-pressed="false">Youth &amp; Family</button>
+                <button type="button" class="filter-pill" data-filter="substance" aria-pressed="false">Substance Use</button>
+                <button type="button" class="filter-pill" data-filter="sexual-assault" aria-pressed="false">Sexual Assault</button>
+                <button type="button" class="filter-pill" data-filter="eating" aria-pressed="false">Eating Disorders</button>
+                <button type="button" class="filter-pill" data-filter="bullying" aria-pressed="false">Bullying</button>
+                <button type="button" class="filter-pill" data-filter="veterans" aria-pressed="false">Veterans</button>
+                <button type="button" class="filter-pill" data-filter="therapy" aria-pressed="false">Find a Therapist</button>
+                <button type="button" class="filter-pill" data-filter="safety-plan" aria-pressed="false">Safety Plan</button>
             </div>
             <div class="search-guide-banner" id="searchGuideBanner" hidden>
-                <p id="searchGuideText"></p>
+                <p id="searchGuideText" aria-live="polite"></p>
                 <div class="btn-row" id="searchGuideActions"></div>
             </div>
         </section>
@@ -1101,8 +1112,8 @@
             <article class="sanctuary-card">
                 <div class="sanctuary-body pacer-box">
                     <h3>4-7-8 Calming Breath Pacer</h3>
-                    <div class="pacer-ring" id="pacerRing">Ready</div>
-                    <p id="pacerInstruction">Tap below to start a gentle 4s inhale, 7s hold, 8s exhale cycle.</p>
+                    <div class="pacer-ring" id="pacerRing" aria-hidden="true">Ready</div>
+                    <p id="pacerInstruction" aria-live="polite" aria-atomic="true">Tap below to start a gentle 4s inhale, 7s hold, 8s exhale cycle.</p>
                     <button type="button" class="pacer-btn" id="pacerToggleBtn">Start Breathing Guide</button>
                 </div>
             </article>
@@ -1117,9 +1128,9 @@
         </section>
 
         <!-- Empty Search Fallback -->
-        <div class="no-results" id="noResultsBox">
-            <h3>No matching helplines found</h3>
-            <p>Try clearing your search or tap <strong>Reset Filters</strong> to view all 24/7 crisis, coping, and peer support options.</p>
+        <div class="no-results" id="noResultsBox" role="status" aria-live="polite">
+            <h3>No matching resources found</h3>
+            <p>Try clearing your search or tap <strong>Reset Filters</strong> to view all available resource categories.</p>
         </div>
 
         <!-- Main Filterable Resource Grid -->
@@ -1129,7 +1140,7 @@
             <section class="section-card" data-category="mental-health">
                 <div class="section-top">
                     <h2>Mental Health &amp; Crisis Support</h2>
-                    <span class="tag-badge">24/7 Free</span>
+                    <span class="tag-badge">Crisis &amp; Peer Resources</span>
                 </div>
                 <div class="resource-item">
                     <div class="resource-title-row">
@@ -1526,7 +1537,7 @@
                     <div class="resource-title-row">
                         <strong>Open Path Collective (Affordable Therapy)</strong>
                     </div>
-                    <p>Nonprofit network offering in-person and online therapy sessions between $40 and $70 for individuals lacking adequate insurance.</p>
+                    <p>Offers lower-cost in-person and online therapy. Fees, eligibility, and availability vary; check the official site for current details.</p>
                     <div class="btn-row">
                         <a href="https://openpathcollective.org" target="_blank" rel="noopener" class="btn-secondary">Browse Therapists</a>
                         <a href="https://openpathcollective.org/find-a-clinician/" target="_blank" rel="noopener" class="btn-secondary">Find a Clinician</a>
@@ -1548,13 +1559,13 @@
             <section class="section-card" data-category="safety-plan">
                 <div class="section-top">
                     <h2>Safety &amp; Coping Plan Builder</h2>
-                    <span class="tag-badge">Private Local</span>
+                    <span class="tag-badge">Optional Local Save</span>
                 </div>
                 <div class="resource-item">
                     <div class="resource-title-row">
                         <strong>Your Step-by-Step Coping Plan</strong>
                     </div>
-                    <p>Map out calm actions ahead of time so you don't have to guess what to do when stress or urges spike. Saved privately in this browser only.</p>
+                    <p>Map out calm actions ahead of time. If you save your plan, it stays in this browser's storage on this device; it is not encrypted and may be visible to others who use this browser profile. Use <strong>Clear Plan</strong> on shared devices.</p>
 
                     <div class="plan-field-group">
                         <label for="planWarningSigns">1. Early warning signs (thoughts, feelings, or triggers)</label>
@@ -1584,7 +1595,7 @@
                     <div class="plan-status" id="planStatusMessage" role="status" aria-live="polite"></div>
 
                     <div class="btn-row">
-                        <button type="button" class="btn-primary" id="savePlanBtn">Save Plan Privately</button>
+                        <button type="button" class="btn-primary" id="savePlanBtn">Save on This Device</button>
                         <button type="button" class="btn-secondary" id="copyPlanBtn">Copy Plan</button>
                         <button type="button" class="btn-secondary" id="clearPlanBtn">Clear Plan</button>
                     </div>
@@ -1603,20 +1614,20 @@
                 <span class="tag-badge">Privacy &amp; Safety</span>
             </div>
             <details>
-                <summary>Do these hotlines cost money or require health insurance?</summary>
-                <p>No. Every crisis call, text line, and chat service listed in HelpHub Aurora is 100% free and does not ask for health insurance, payment, or your real name.</p>
+                <summary>Are the listed resources free and confidential?</summary>
+                <p>Many are free, but costs, phone/text charges, eligibility, hours, and privacy practices vary by provider. Check the official provider site linked on each card for current details. This page itself does not provide or monitor crisis counseling.</p>
             </details>
             <details>
                 <summary>What happens when I press "Quick Exit" or hit Escape twice?</summary>
-                <p>HelpHub Aurora immediately redirects your browser to Google using <code>location.replace()</code>, which overwrites this page in your current tab history so pressing the Back button will not return here.</p>
+                <p>Quick Exit replaces this page in the current tab with Google. It does not erase browser, network, or device history, and it cannot prevent monitoring by other software. Use it only if doing so is safe for you.</p>
             </details>
             <details>
                 <summary>Can I text instead of talking out loud?</summary>
                 <p>Yes. Most major lines—including 988, Crisis Text Line (741741), Love is Respect (22522), and the Domestic Violence Hotline (88788)—offer silent text or web chat support.</p>
             </details>
             <details>
-                <summary>Does HelpHub Aurora track my searches or store my personal data?</summary>
-                <p>No. All search filtering runs privately inside your own browser, and any Safety &amp; Coping Plan you save is stored only in your browser's local storage on this device.</p>
+                <summary>What does this page store or send?</summary>
+                <p>Search filtering and chatbot matching run in your browser; the chat is not sent to a server or saved by this page. If you click an external link or search action, that site receives your request. A saved Safety &amp; Coping Plan is kept in this browser's local storage and is not encrypted, so others using this browser profile or device may be able to see it. Use Clear Plan and clear browser data when needed. External image providers receive a request when the page loads; linked services receive one when you open their links.</p>
             </details>
         </section>
 
@@ -1637,7 +1648,7 @@
                         </span>
                         <div>
                             <strong>Aurora Chatbot</strong>
-                            <span class="robot-status">Supportive &bull; Optional AI</span>
+                            <span class="robot-status">Automated &bull; Local &bull; Not Monitored</span>
                         </div>
                     </div>
                     <div class="robot-header-actions">
@@ -1646,12 +1657,7 @@
                     </div>
                 </div>
 
-                <p class="assistant-intro">I'm here with you. Tell me what you're going through or tap an option below, and I'll point you to help.</p>
-                <label class="assistant-ai-consent">
-                    <input type="checkbox" id="assistantAiConsent">
-                    <span>Optional AI: check to send your message and recent chat to OpenAI for unmatched questions. Avoid identifying details. This is not emergency or professional care.</span>
-                </label>
-
+                <p class="assistant-intro">I'm an automated resource guide, not a live or monitored counselor. Tell me what support you're looking for, or tap an option below.</p>
                 <div class="assistant-quick-row">
                     <button type="button" class="filter-pill assistant-chip" data-prompt="i cut myself and i need help">Self-Harm / Cut Help</button>
                     <button type="button" class="filter-pill assistant-chip" data-prompt="im an alocholic and i need help">Alcohol / Sober Help</button>
@@ -1660,7 +1666,7 @@
                     <button type="button" class="filter-pill assistant-chip" data-prompt="breathing">Calm Down</button>
                 </div>
 
-                <div class="assistant-log" id="assistantLog" aria-live="polite">
+                <div class="assistant-log" id="assistantLog" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions text">
                     <div class="chat-msg bot-msg">
                         <strong>Chatbot:</strong> I'm really glad you reached out. You don't have to carry heavy feelings alone. What feels hardest right now, or how can I help connect you with support?
                         <div class="bot-actions">
@@ -1698,7 +1704,7 @@
     </main>
 
     <footer>
-        <p><strong>HelpHub Aurora</strong> &bull; If you or someone else is in immediate physical danger, please call <strong>911</strong> or go to your nearest emergency room.</p>
+        <p><strong>HelpHub Aurora</strong> &bull; If you or someone else is in immediate physical danger, contact local emergency services. In the U.S., call <strong>911</strong> or go to the nearest emergency room.</p>
         <p><a href="#top">&uarr; Back to top</a></p>
     </footer>
 
@@ -1733,13 +1739,17 @@
 
         let lastEscTime = 0;
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                const now = Date.now();
-                if (now - lastEscTime < 800) {
-                    triggerQuickExit();
-                }
-                lastEscTime = now;
+            if (e.key !== 'Escape') return;
+
+            const now = Date.now();
+            const drawer = document.getElementById('robotDrawer');
+            if (drawer && !drawer.hidden) {
+                setDrawerOpen(false);
             }
+            if (now - lastEscTime < 800) {
+                triggerQuickExit();
+            }
+            lastEscTime = now;
         });
 
         // 3. 4-7-8 Interactive Breathing Pacer
@@ -1857,7 +1867,7 @@
                     q.includes('plan builder')
                 ),
                 category: 'safety-plan',
-                message: '<strong>Guided to Safety &amp; Coping Plan Builder:</strong> Write down warning signs, solo coping steps, safe spaces, and trusted people in one private spot saved on this device.',
+                message: '<strong>Guided to Safety &amp; Coping Plan Builder:</strong> Write down warning signs, solo coping steps, safe spaces, and trusted people. The plan is stored in this browser on this device; it is not encrypted and may be visible to others with access to the device.',
                 actions: [
                     { label: 'Jump to Safety Plan Card', type: 'jump', category: 'safety-plan', primary: true },
                     { label: 'Text HOME to 741741', href: 'sms:741741' },
@@ -1873,7 +1883,7 @@
                     q.includes('depress')
                 ),
                 category: 'mental-health',
-                message: '<strong>Guided to Mental Health &amp; Crisis Support:</strong> You do not have to carry heavy feelings by yourself. Free, confidential 24/7 support is available right now by call or text.',
+                message: '<strong>Guided to Mental Health &amp; Crisis Support:</strong> You do not have to carry heavy feelings by yourself. In the U.S., you can call or text 988 for crisis support. Costs, availability, and privacy practices can vary across providers.',
                 actions: [
                     { label: 'Jump to Mental Health Card', type: 'jump', category: 'mental-health', primary: true },
                     { label: 'Call 988', href: 'tel:988' },
@@ -1890,7 +1900,7 @@
                     q.includes('partner')
                 ),
                 category: 'relationships',
-                message: '<strong>Guided to Relationship &amp; Dating Support:</strong> Here are confidential helplines and guides for relationship stress, boundaries, heartbreak, and feeling alone.',
+                message: '<strong>Guided to Relationship &amp; Dating Support:</strong> Here are support lines and guides for relationship stress, boundaries, heartbreak, and feeling alone. Check each provider for current availability and privacy practices.',
                 actions: [
                     { label: 'Jump to Relationships Card', type: 'jump', category: 'relationships', primary: true },
                     { label: 'Call Love is Respect', href: 'tel:1-866-331-9474' },
@@ -1937,7 +1947,7 @@
                     q.includes('marine')
                 ),
                 category: 'veterans',
-                message: '<strong>Guided to Veterans &amp; Service Members:</strong> Confidential 24/7 support is available for Veterans, service members, and loved ones.',
+                message: '<strong>Guided to Veterans &amp; Service Members:</strong> Support options are available for Veterans, service members, and loved ones. Check each provider for current availability and privacy practices.',
                 actions: [
                     { label: 'Jump to Veterans Card', type: 'jump', category: 'veterans', primary: true },
                     { label: 'Call 988', href: 'tel:988' },
@@ -1985,14 +1995,14 @@
 
             searchGuideText.innerHTML = matchedIntent
                 ? matchedIntent.message
-                : `<strong>Looking for help with "${cleaned}"?</strong> You can filter the cards below or open the <strong>Aurora Chatbot</strong> for guided next steps.`;
+                : `<strong>Looking for help with "${escapeHtml(cleaned)}"?</strong> You can filter the cards below or open the <strong>Aurora Chatbot</strong> for guided next steps.`;
 
             searchGuideActions.innerHTML = actionItems.map((act) => {
                 if (act.type === 'jump') {
                     return `<button type="button" class="bot-action-btn primary-link" data-guide-jump="${act.category}">${act.label}</button>`;
                 }
                 if (act.type === 'chat') {
-                    return `<button type="button" class="bot-action-btn" data-guide-chat="${cleaned.replace(/"/g, '&quot;')}">${act.label}</button>`;
+                    return `<button type="button" class="bot-action-btn" data-guide-chat="${escapeHtml(cleaned)}">${act.label}</button>`;
                 }
                 const isExternal = act.href.startsWith('http');
                 const extraAttrs = isExternal ? ' target="_blank" rel="noopener"' : '';
@@ -2052,8 +2062,12 @@
 
         filterPills.forEach((pill) => {
             pill.addEventListener('click', () => {
-                filterPills.forEach((p) => p.classList.remove('active'));
+                filterPills.forEach((p) => {
+                    p.classList.remove('active');
+                    p.setAttribute('aria-pressed', 'false');
+                });
                 pill.classList.add('active');
+                pill.setAttribute('aria-pressed', 'true');
                 activeCategory = pill.dataset.filter;
                 applyFilters();
             });
@@ -2062,8 +2076,11 @@
         clearSearchBtn.addEventListener('click', () => {
             searchInput.value = '';
             activeCategory = 'all';
-            filterPills.forEach((p) => p.classList.remove('active'));
-            document.querySelector('.filter-pill[data-filter="all"]').classList.add('active');
+            filterPills.forEach((pill) => {
+                const isAll = pill.dataset.filter === 'all';
+                pill.classList.toggle('active', isAll);
+                pill.setAttribute('aria-pressed', String(isAll));
+            });
             applyFilters();
         });
 
@@ -2071,14 +2088,28 @@
         document.querySelectorAll('.copy-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const textToCopy = btn.dataset.copy;
+                const originalText = btn.textContent;
+                btn.setAttribute('aria-live', 'polite');
+                const restoreLabel = () => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                };
+
+                if (!navigator.clipboard?.writeText) {
+                    btn.textContent = 'Copy unavailable';
+                    console.error('Clipboard access is unavailable in this browser.');
+                    setTimeout(restoreLabel, 1800);
+                    return;
+                }
+
                 navigator.clipboard.writeText(textToCopy).then(() => {
-                    const originalText = btn.textContent;
                     btn.textContent = 'Copied!';
                     btn.classList.add('copied');
-                    setTimeout(() => {
-                        btn.textContent = originalText;
-                        btn.classList.remove('copied');
-                    }, 1800);
+                    setTimeout(restoreLabel, 1800);
+                }).catch((error) => {
+                    btn.textContent = 'Copy unavailable';
+                    console.error('Could not copy the contact number:', error);
+                    setTimeout(restoreLabel, 1800);
                 });
             });
         });
@@ -2108,10 +2139,21 @@
         }
 
         function loadSavedPlan() {
+            let raw;
             try {
-                const raw = localStorage.getItem(PLAN_STORAGE_KEY);
-                if (!raw) return;
+                raw = localStorage.getItem(PLAN_STORAGE_KEY);
+            } catch (error) {
+                planStatusMessage.textContent = 'Saved plan could not be read from this browser.';
+                console.error('Could not read the saved safety plan:', error);
+                return;
+            }
+            if (!raw) return;
+
+            try {
                 const saved = JSON.parse(raw);
+                if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+                    throw new Error('Saved plan data has an invalid format.');
+                }
                 planFields.warningSigns.value = saved.warningSigns || '';
                 planFields.internalCoping.value = saved.internalCoping || '';
                 planFields.safePlaces.value = saved.safePlaces || '';
@@ -2120,15 +2162,21 @@
                 if (Object.values(saved).some(Boolean)) {
                     planStatusMessage.textContent = 'Saved plan loaded from this browser.';
                 }
-            } catch (_) {
-                planStatusMessage.textContent = '';
+            } catch (error) {
+                planStatusMessage.textContent = 'Saved plan could not be loaded. Clear it and make a new plan.';
+                console.error('Could not parse the saved safety plan:', error);
             }
         }
 
         function savePlan() {
             const planData = readPlanInputs();
-            localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(planData));
-            planStatusMessage.textContent = 'Saved privately on this device.';
+            try {
+                localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(planData));
+                planStatusMessage.textContent = 'Saved in this browser. It is not encrypted; clear it on shared devices.';
+            } catch (error) {
+                planStatusMessage.textContent = 'Could not save the plan in this browser. Copy it or keep it somewhere safe.';
+                console.error('Could not save the safety plan:', error);
+            }
         }
 
         function formatPlanSummary(planData) {
@@ -2139,7 +2187,7 @@
                 `3. Safe places / distractions: ${planData.safePlaces || '—'}`,
                 `4. Trusted people: ${planData.trustedPeople || '—'}`,
                 `5. Space safety: ${planData.spaceSafety || '—'}`,
-                'Support: Text HOME to 741741 | Call/Text 988 | Urgent/Wound: 911'
+                'Support: Text HOME to 741741 | Call or text 988 (U.S.) | Urgent/Wound: 911 (U.S.)'
             ].join('\n');
         }
 
@@ -2151,15 +2199,23 @@
             const summary = formatPlanSummary(readPlanInputs());
             navigator.clipboard.writeText(summary).then(() => {
                 planStatusMessage.textContent = 'Copied your safety & coping plan to clipboard.';
+            }).catch((error) => {
+                planStatusMessage.textContent = 'Could not copy the plan. Your browser may block clipboard access.';
+                console.error('Could not copy the safety plan:', error);
             });
         });
 
         clearPlanBtn.addEventListener('click', () => {
-            Object.values(planFields).forEach((el) => {
-                el.value = '';
-            });
-            localStorage.removeItem(PLAN_STORAGE_KEY);
-            planStatusMessage.textContent = 'Cleared saved plan from this browser.';
+            try {
+                localStorage.removeItem(PLAN_STORAGE_KEY);
+                Object.values(planFields).forEach((el) => {
+                    el.value = '';
+                });
+                planStatusMessage.textContent = 'Cleared the saved plan from this browser.';
+            } catch (error) {
+                planStatusMessage.textContent = 'Could not clear the saved plan. Clear this site’s browser data instead.';
+                console.error('Could not clear the saved safety plan:', error);
+            }
         });
 
         // 7. Sympathetic, Interactive Local Resource Chatbot
@@ -2171,20 +2227,18 @@
         const assistantInput = document.getElementById('assistantInput');
         const assistantSendBtn = document.getElementById('assistantSendBtn');
         const assistantChips = document.querySelectorAll('.assistant-chip');
-        const assistantAiConsent = document.getElementById('assistantAiConsent');
-        const chatContext = [];
         let crisisTriageActive = false;
         let lastChatIntent = null;
 
-        assistantAiConsent.addEventListener('change', () => {
-            chatContext.length = 0;
-        });
-
         function setDrawerOpen(isOpen) {
+            const wasOpen = !robotDrawer.hidden;
             robotDrawer.hidden = !isOpen;
             robotToggleBtn.setAttribute('aria-expanded', String(isOpen));
+            robotToggleBtn.setAttribute('aria-label', isOpen ? 'Close Chatbot' : 'Open Chatbot');
             if (isOpen) {
                 assistantInput.focus();
+            } else if (wasOpen) {
+                robotToggleBtn.focus();
             }
         }
 
@@ -2197,10 +2251,8 @@
         });
 
         function resetChatLog() {
-            chatContext.length = 0;
             crisisTriageActive = false;
             lastChatIntent = null;
-            assistantAiConsent.checked = false;
             assistantLog.innerHTML = `
                 <div class="chat-msg bot-msg">
                     <strong>Chatbot:</strong> I'm here with you. You don't have to carry heavy feelings alone. What feels hardest right now, or how can I help connect you with support?
@@ -2251,7 +2303,7 @@
         function escapeHtml(value) {
             const span = document.createElement('span');
             span.textContent = String(value);
-            return span.innerHTML;
+            return span.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function buildActionsHtml(actions) {
@@ -2293,25 +2345,38 @@
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-z0-9]+/g, ' ')
+                .replace(/\bdon t\b/g, 'dont')
+                .replace(/\bcan t\b/g, 'cant')
+                .replace(/\bwon t\b/g, 'wont')
+                .replace(/\bi m\b/g, 'im')
                 .replace(/\b(alcoholic|alochol|alchohol|alocholic)\b/g, 'alcohol')
                 .replace(/\b(overdos(e|ed)|over dose)\b/g, 'overdose')
                 .replace(/\s+/g, ' ')
                 .trim();
 
-            if (
-                q.includes('overdose') ||
-                q.includes('overdosed') ||
-                q.includes('poisoned') ||
-                q.includes('took pills') ||
-                q.includes('cant breathe') ||
-                q.includes('cannot breathe')
-            ) {
+            const acuteMedicalPhrases = [
+                'overdose',
+                'overdosing',
+                'poisoned',
+                'poisoning',
+                'took too many',
+                'took too much',
+                'took all my pills',
+                'took a lot of pills',
+                'took unknown pills',
+                'took pills on purpose',
+                'someone took pills',
+                'cant breathe',
+                'cannot breathe',
+                'trouble breathing'
+            ];
+            if (acuteMedicalPhrases.some((phrase) => q.includes(phrase))) {
                 crisisTriageActive = false;
                 return {
-                    text: "This could be a medical emergency. Call <strong>911</strong> now or go to the nearest emergency room. If someone may have overdosed, don't wait for symptoms to get worse. If you can, stay with them and tell the dispatcher what was taken.",
+                    text: "Possible poisoning or overdose needs urgent expert advice. In the U.S., call Poison Control at <strong>1-800-222-1222</strong>. If the person has trouble breathing, is unconscious, having a seizure, or is in immediate danger, call <strong>911</strong> now. If you can, stay with them and tell the responder what was taken.",
                     actions: [
-                        { label: 'Call 911 Now', href: 'tel:911', urgent: true, primary: true },
-                        { label: 'Call/Text 988 for emotional support', href: 'tel:988' }
+                        { label: 'Call Poison Control (U.S.)', href: 'tel:1-800-222-1222', primary: true },
+                        { label: 'Call 911 for emergency symptoms (U.S.)', href: 'tel:911', urgent: true }
                     ]
                 };
             }
@@ -2321,10 +2386,11 @@
                 if (/^(yes|yeah|yep|i am|im|true|danger|hurt)\b/.test(q)) {
                     lastChatIntent = 'immediate-danger';
                     return {
-                        text: "If there is immediate danger, injury, an overdose, or a weapon nearby, please call <strong>911</strong> or go to the nearest emergency room now. If you can, move away from anything you could use to hurt yourself and contact a trusted person.",
+                        text: "If there is immediate danger, injury, an overdose, or a weapon nearby, contact local emergency services now. In the U.S., call <strong>911</strong> or go to the nearest emergency room. If you can, move away from anything you could use to hurt yourself and contact a trusted person.",
                         actions: [
-                            { label: 'Call 911 Now', href: 'tel:911', urgent: true, primary: true },
-                            { label: 'Call/Text 988', href: 'tel:988' },
+                            { label: 'Call 911 Now (U.S.)', href: 'tel:911', urgent: true, primary: true },
+                            { label: 'Call 988 (U.S.)', href: 'tel:988' },
+                            { label: 'Text 988 (U.S.)', href: 'sms:988' },
                             { label: 'Text HOME to 741741', href: 'sms:741741' }
                         ]
                     };
@@ -2336,14 +2402,15 @@
                         onShow: () => jumpToCategory('mental-health'),
                         actions: [
                             { label: 'Go to Crisis Resources', type: 'jump', category: 'mental-health' },
-                            { label: 'Call/Text 988', href: 'tel:988', primary: true },
+                            { label: 'Call 988 (U.S.)', href: 'tel:988', primary: true },
+                            { label: 'Text 988 (U.S.)', href: 'sms:988' },
                             { label: 'Text HOME to 741741', href: 'sms:741741' }
                         ]
                     };
                 }
                 crisisTriageActive = true;
                 return {
-                    text: "Are you in immediate danger, have you been injured, or do you think you might act on these thoughts right now? Please answer <strong>yes</strong> or <strong>no</strong>. If this is an emergency, call 911.",
+                    text: "Are you in immediate danger, have you been injured, or do you think you might act on these thoughts right now? Please answer <strong>yes</strong> or <strong>no</strong>. If this is an emergency, contact local emergency services (911 in the U.S.).",
                     actions: [
                         { label: 'Yes — immediate danger', type: 'prompt', prompt: 'yes' },
                         { label: 'No — I am safe right now', type: 'prompt', prompt: 'no' },
@@ -2352,9 +2419,51 @@
                 };
             }
 
+            const suicidalRiskPhrases = [
+                'kill myself',
+                'end my life',
+                'want to die',
+                'wanna die',
+                'hurt myself',
+                'dont want to live',
+                'dont want to be alive',
+                'dont want to be here',
+                'cant go on',
+                'cant keep going',
+                'end it all',
+                'want to end it',
+                'rather be dead',
+                'wish i was dead',
+                'wish i were dead',
+                'better off dead',
+                'hopeless'
+            ];
+            if (
+                q.includes('suicide') ||
+                q.includes('suicidal') ||
+                q.includes('suicidial') ||
+                q.includes('sucidal') ||
+                q.includes('911') ||
+                q.includes('danger') ||
+                q.includes('emergency') ||
+                suicidalRiskPhrases.some((phrase) => q.includes(phrase))
+            ) {
+                crisisTriageActive = true;
+                return {
+                    text: "I hear how much pain you're carrying right now, and I'm really glad you said something. You matter. Before I point you onward: <strong>are you in immediate danger, injured, or could you act on these thoughts right now?</strong>",
+                    actions: [
+                        { label: 'Yes — immediate danger', type: 'prompt', prompt: 'yes' },
+                        { label: 'No — I am safe right now', type: 'prompt', prompt: 'no' },
+                        { label: 'Call 988 (U.S.)', href: 'tel:988', primary: true },
+                        { label: 'Text 988 (U.S.)', href: 'sms:988' },
+                        { label: 'Call 911 (U.S.)', href: 'tel:911', urgent: true }
+                    ]
+                };
+            }
+
             if (q.includes('safety plan') || q.includes('coping plan') || q.includes('plan builder')) {
                 return {
-                    text: "I've opened the <strong>Safety &amp; Coping Plan Builder</strong> card so you can map out early warning signs, solo coping steps, safe spaces, trusted contacts, and space safety privately on this device.",
+                    text: "I've opened the <strong>Safety &amp; Coping Plan Builder</strong> card so you can map out early warning signs, solo coping steps, safe spaces, trusted contacts, and space safety. If you save the plan, it is stored locally in this browser without encryption and may be visible to others with access to the device.",
                     onShow: () => jumpToCategory('safety-plan'),
                     actions: [
                         { label: 'Go to Safety Plan Card', type: 'jump', category: 'safety-plan' },
@@ -2382,32 +2491,6 @@
                         { label: 'Open Safety Plan', type: 'jump', category: 'safety-plan' },
                         { label: 'Start 4-7-8 Breathing', type: 'prompt', prompt: 'start pacer' },
                         { label: 'Call 911 (Wound/Urgent)', href: 'tel:911', urgent: true }
-                    ]
-                };
-            }
-
-            // Suicidal thoughts, or immediate danger -> supportive triage and crisis resources
-            if (
-                q.includes('kill myself') ||
-                q.includes('end my life') ||
-                q.includes('suicide') ||
-                q.includes('suicidal') ||
-                q.includes('want to die') ||
-                q.includes('wanna die') ||
-                q.includes('hurt myself') ||
-                q.includes('hopeless') ||
-                q.includes('911') ||
-                q.includes('danger') ||
-                q.includes('emergency')
-            ) {
-                crisisTriageActive = true;
-                return {
-                    text: "I hear how much pain you're carrying right now, and I'm really glad you said something. You matter. Before I point you onward: <strong>are you in immediate danger, injured, or could you act on these thoughts right now?</strong>",
-                    actions: [
-                        { label: 'Yes — immediate danger', type: 'prompt', prompt: 'yes' },
-                        { label: 'No — I am safe right now', type: 'prompt', prompt: 'no' },
-                        { label: 'Call/Text 988', href: 'tel:988', primary: true },
-                        { label: 'Call 911', href: 'tel:911', urgent: true }
                     ]
                 };
             }
@@ -2478,7 +2561,7 @@
             // Silent text or chat support
             if (q.includes('text') || q.includes('chat') || q.includes('quiet') || q.includes('silent')) {
                 return {
-                    text: "Talking out loud isn't always possible or comfortable, and silent text or chat is completely valid. Here are confidential text and chat options you can open right now:",
+                    text: "Talking out loud isn't always possible or comfortable, and silent text or chat is completely valid. Here are text and chat options; check each provider's current availability, charges, and privacy practices:",
                     actions: [
                         { label: 'Text HOME to 741741', href: 'sms:741741', primary: true },
                         { label: 'Text 988', href: 'sms:988' },
@@ -2491,7 +2574,7 @@
             // Domestic violence / unsafe home or partner
             if (q.includes('domestic') || q.includes('abuse') || q.includes('unsafe') || q.includes('hit me') || q.includes('controlling')) {
                 return {
-                    text: "Your safety comes first. If you feel unsafe or controlled at home or with a partner, confidential advocates can help you plan safely without pressure:",
+                    text: "Your safety comes first. If you feel unsafe or controlled at home or with a partner, advocates may be able to help you consider options without pressure. Review the provider's privacy information when it is safe to do so:",
                     onShow: () => jumpToCategory('domestic-violence'),
                     actions: [
                         { label: 'Jump to Domestic Violence', type: 'jump', category: 'domestic-violence' },
@@ -2519,7 +2602,7 @@
             // Veterans & service members
             if (q.includes('veteran') || q.includes('military') || q.includes('army') || q.includes('navy') || q.includes('marine') || q.includes('air force')) {
                 return {
-                    text: "Thank you for reaching out. Confidential support is available 24/7 for Veterans, service members, and their families—no VA sign-up required:",
+                    text: "Thank you for reaching out. Support is available for Veterans, service members, and their families—no VA sign-up required. Check each provider for its current availability and privacy practices:",
                     onShow: () => jumpToCategory('veterans'),
                     actions: [
                         { label: 'Jump to Veterans Card', type: 'jump', category: 'veterans' },
@@ -2586,7 +2669,6 @@
             const encodedSearch = encodeURIComponent(`${rawText.trim()} helpline support resources`);
             return {
                 text: `I hear that you're looking for support right now, and you don't have to figure it all out alone. Here are immediate ways to get help on HelpHub Aurora or search for <em>"${safeRaw}"</em>:`,
-                useAI: true,
                 actions: [
                     { label: 'Call 988 Now', href: 'tel:988', primary: true },
                     { label: 'Silent Text (741741)', href: 'sms:741741' },
@@ -2604,9 +2686,6 @@
             if (typeof customText !== 'string') {
                 assistantInput.value = '';
             }
-            chatContext.push({ role: 'user', text });
-            if (chatContext.length > 10) chatContext.shift();
-
             const typing = document.createElement('div');
             typing.className = 'chat-msg bot-msg typing-msg';
             typing.setAttribute('role', 'status');
@@ -2618,46 +2697,12 @@
             const showReply = () => {
                 typing.remove();
                 appendChatMessage(`<strong>Chatbot:</strong> ${reply.text}`, 'bot-msg', reply.actions);
-                chatContext.push({ role: 'assistant', text: reply.text.replace(/<[^>]*>/g, '') });
-                if (chatContext.length > 10) chatContext.shift();
                 if (typeof reply.onShow === 'function') {
                     reply.onShow();
                 }
             };
 
-            if (!reply.useAI) {
-                setTimeout(showReply, 350);
-                return;
-            }
-
-            if (!assistantAiConsent.checked) {
-                reply.text += '<br><br><em>AI was not contacted. Check the optional AI box above if you want to send this chat to OpenAI. You can still use the support links below.</em>';
-                setTimeout(showReply, 350);
-                return;
-            }
-
-            fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    messages: chatContext.slice(-10).map(({ role, text: content }) => ({ role, content }))
-                })
-            })
-                .then(async (response) => {
-                    const data = await response.json();
-                    if (!response.ok) {
-                        throw new Error(data.error || `AI request failed (${response.status}).`);
-                    }
-                    if (typeof data.reply !== 'string' || !data.reply.trim()) {
-                        throw new Error('The AI service returned an empty response.');
-                    }
-                    reply.text = escapeHtml(data.reply.trim()).replace(/\r?\n/g, '<br>');
-                })
-                .catch((error) => {
-                    console.error('AI chatbot request failed:', error);
-                    reply.text += '<br><br><em>AI is unavailable right now. You can still use the support links below, or contact 988 in the U.S.</em>';
-                })
-                .finally(showReply);
+            setTimeout(showReply, 350);
         }
 
         assistantLog.addEventListener('click', (e) => {
