@@ -857,6 +857,21 @@
             color: var(--text-muted);
         }
 
+        .assistant-ai-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 0 0 10px;
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .assistant-ai-consent input {
+            margin-top: 3px;
+            accent-color: var(--accent);
+        }
+
         .assistant-quick-row {
             display: flex;
             flex-wrap: wrap;
@@ -1622,7 +1637,7 @@
                         </span>
                         <div>
                             <strong>Aurora Chatbot</strong>
-                            <span class="robot-status">Sympathetic &bull; Private &bull; Local</span>
+                            <span class="robot-status">Supportive &bull; Optional AI</span>
                         </div>
                     </div>
                     <div class="robot-header-actions">
@@ -1632,6 +1647,10 @@
                 </div>
 
                 <p class="assistant-intro">I'm here with you. Tell me what you're going through or tap an option below, and I'll point you to help.</p>
+                <label class="assistant-ai-consent">
+                    <input type="checkbox" id="assistantAiConsent">
+                    <span>Optional AI: check to send your message and recent chat to OpenAI for unmatched questions. Avoid identifying details. This is not emergency or professional care.</span>
+                </label>
 
                 <div class="assistant-quick-row">
                     <button type="button" class="filter-pill assistant-chip" data-prompt="i cut myself and i need help">Self-Harm / Cut Help</button>
@@ -1654,7 +1673,7 @@
                 </div>
 
                 <div class="assistant-form">
-                    <input type="text" id="assistantInput" class="search-input" placeholder="Tell me what's going on (e.g., i cut myself and i need help)..." aria-label="Ask Aurora Chatbot">
+                    <input type="text" id="assistantInput" class="search-input" maxlength="2000" placeholder="Tell me what's going on (e.g., i cut myself and i need help)..." aria-label="Ask Aurora Chatbot">
                     <button type="button" id="assistantSendBtn" class="btn-primary">Send</button>
                 </div>
             </section>
@@ -2152,9 +2171,14 @@
         const assistantInput = document.getElementById('assistantInput');
         const assistantSendBtn = document.getElementById('assistantSendBtn');
         const assistantChips = document.querySelectorAll('.assistant-chip');
+        const assistantAiConsent = document.getElementById('assistantAiConsent');
         const chatContext = [];
         let crisisTriageActive = false;
         let lastChatIntent = null;
+
+        assistantAiConsent.addEventListener('change', () => {
+            chatContext.length = 0;
+        });
 
         function setDrawerOpen(isOpen) {
             robotDrawer.hidden = !isOpen;
@@ -2176,6 +2200,7 @@
             chatContext.length = 0;
             crisisTriageActive = false;
             lastChatIntent = null;
+            assistantAiConsent.checked = false;
             assistantLog.innerHTML = `
                 <div class="chat-msg bot-msg">
                     <strong>Chatbot:</strong> I'm here with you. You don't have to carry heavy feelings alone. What feels hardest right now, or how can I help connect you with support?
@@ -2273,6 +2298,24 @@
                 .replace(/\s+/g, ' ')
                 .trim();
 
+            if (
+                q.includes('overdose') ||
+                q.includes('overdosed') ||
+                q.includes('poisoned') ||
+                q.includes('took pills') ||
+                q.includes('cant breathe') ||
+                q.includes('cannot breathe')
+            ) {
+                crisisTriageActive = false;
+                return {
+                    text: "This could be a medical emergency. Call <strong>911</strong> now or go to the nearest emergency room. If someone may have overdosed, don't wait for symptoms to get worse. If you can, stay with them and tell the dispatcher what was taken.",
+                    actions: [
+                        { label: 'Call 911 Now', href: 'tel:911', urgent: true, primary: true },
+                        { label: 'Call/Text 988 for emotional support', href: 'tel:988' }
+                    ]
+                };
+            }
+
             if (crisisTriageActive) {
                 crisisTriageActive = false;
                 if (/^(yes|yeah|yep|i am|im|true|danger|hurt)\b/.test(q)) {
@@ -2343,7 +2386,7 @@
                 };
             }
 
-            // Suicidal thoughts, or immediate danger -> sympathetic support + direct jump to Mental Health card & 988/911
+            // Suicidal thoughts, or immediate danger -> supportive triage and crisis resources
             if (
                 q.includes('kill myself') ||
                 q.includes('end my life') ||
@@ -2543,6 +2586,7 @@
             const encodedSearch = encodeURIComponent(`${rawText.trim()} helpline support resources`);
             return {
                 text: `I hear that you're looking for support right now, and you don't have to figure it all out alone. Here are immediate ways to get help on HelpHub Aurora or search for <em>"${safeRaw}"</em>:`,
+                useAI: true,
                 actions: [
                     { label: 'Call 988 Now', href: 'tel:988', primary: true },
                     { label: 'Silent Text (741741)', href: 'sms:741741' },
@@ -2571,7 +2615,7 @@
             assistantLog.scrollTop = assistantLog.scrollHeight;
 
             const reply = getInteractiveReply(text);
-            setTimeout(() => {
+            const showReply = () => {
                 typing.remove();
                 appendChatMessage(`<strong>Chatbot:</strong> ${reply.text}`, 'bot-msg', reply.actions);
                 chatContext.push({ role: 'assistant', text: reply.text.replace(/<[^>]*>/g, '') });
@@ -2579,7 +2623,41 @@
                 if (typeof reply.onShow === 'function') {
                     reply.onShow();
                 }
-            }, 350);
+            };
+
+            if (!reply.useAI) {
+                setTimeout(showReply, 350);
+                return;
+            }
+
+            if (!assistantAiConsent.checked) {
+                reply.text += '<br><br><em>AI was not contacted. Check the optional AI box above if you want to send this chat to OpenAI. You can still use the support links below.</em>';
+                setTimeout(showReply, 350);
+                return;
+            }
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    messages: chatContext.slice(-10).map(({ role, text: content }) => ({ role, content }))
+                })
+            })
+                .then(async (response) => {
+                    const data = await response.json();
+                    if (!response.ok) {
+                        throw new Error(data.error || `AI request failed (${response.status}).`);
+                    }
+                    if (typeof data.reply !== 'string' || !data.reply.trim()) {
+                        throw new Error('The AI service returned an empty response.');
+                    }
+                    reply.text = escapeHtml(data.reply.trim()).replace(/\r?\n/g, '<br>');
+                })
+                .catch((error) => {
+                    console.error('AI chatbot request failed:', error);
+                    reply.text += '<br><br><em>AI is unavailable right now. You can still use the support links below, or contact 988 in the U.S.</em>';
+                })
+                .finally(showReply);
         }
 
         assistantLog.addEventListener('click', (e) => {
