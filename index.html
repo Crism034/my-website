@@ -238,6 +238,13 @@
             color: #99f6e4;
         }
 
+        .hero .resource-review-note {
+            max-width: 860px;
+            margin: 10px auto 0;
+            font-size: 12px;
+            color: #d1fae5;
+        }
+
         /* Main Layout Container */
         .container {
             max-width: 1120px;
@@ -1065,6 +1072,7 @@
             <strong>This is an automated resource directory, not a staffed or monitored crisis service.</strong>
             Most listed contacts are for the United States; availability, cost, privacy, and eligibility vary. Check the provider's official site for current details. If you are in immediate danger, contact local emergency services. In the U.S., call 911 for immediate physical danger or call/text 988 for crisis support.
         </aside>
+        <p class="resource-review-note">Contact routes for 988, Crisis Text Line, Poison Control, Love is Respect, the National Domestic Violence Hotline, and The Trevor Project were checked against their official sites on December 9, 2026. Other listings were not comprehensively reviewed; confirm current details with each provider.</p>
     </header>
 
     <main class="container">
@@ -2354,6 +2362,28 @@
                 .replace(/\s+/g, ' ')
                 .trim();
 
+            const emergencySymptomPhrases = [
+                'cant breathe',
+                'cannot breathe',
+                'trouble breathing',
+                'unconscious',
+                'having a seizure',
+                'seizure',
+                'cant wake',
+                'cannot wake',
+                'not waking'
+            ];
+            if (emergencySymptomPhrases.some((phrase) => q.includes(phrase))) {
+                crisisTriageActive = false;
+                return {
+                    text: "Trouble breathing, unconsciousness, a seizure, or being unable to wake someone can be a medical emergency. Contact local emergency services now; in the U.S., call <strong>911</strong>. If poisoning or an overdose may also be involved, call Poison Control at <strong>1-800-222-1222</strong> for expert guidance.",
+                    actions: [
+                        { label: 'Call 911 now (U.S.)', href: 'tel:911', urgent: true, primary: true },
+                        { label: 'Call Poison Control (U.S.)', href: 'tel:1-800-222-1222' }
+                    ]
+                };
+            }
+
             const acuteMedicalPhrases = [
                 'overdose',
                 'overdosing',
@@ -2365,10 +2395,7 @@
                 'took a lot of pills',
                 'took unknown pills',
                 'took pills on purpose',
-                'someone took pills',
-                'cant breathe',
-                'cannot breathe',
-                'trouble breathing'
+                'someone took pills'
             ];
             if (acuteMedicalPhrases.some((phrase) => q.includes(phrase))) {
                 crisisTriageActive = false;
