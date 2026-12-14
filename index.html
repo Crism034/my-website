@@ -1757,7 +1757,7 @@
             </details>
             <details>
                 <summary>What does this page store or send?</summary>
-                <p>Search filtering and chatbot intent matching run in your browser. Automatic language detection and translation send the message text to Google Translate; this page does not save the chat, but Google receives the text and has its own privacy practices. If you click an external link or search action, that site receives your request. A saved Safety &amp; Coping Plan is kept in this browser's local storage and is not encrypted, so others using this browser profile or device may be able to see it. Use Clear Plan and clear browser data when needed. External image providers receive a request when the page loads; linked services receive one when you open their links.</p>
+                <p>Search filtering and chatbot intent matching run in your browser. The page may load language-identification code from jsDelivr, but message text stays in your browser for that local check. Automatic translation sends the message text to Google Translate; this page does not save the chat, but Google receives the text and has its own privacy practices. If you click an external link or search action, that site receives your request. A saved Safety &amp; Coping Plan is kept in this browser's local storage and is not encrypted, so others using this browser profile or device may be able to see it. Use Clear Plan and clear browser data when needed. External image providers receive a request when the page loads; linked services receive one when you open their links.</p>
             </details>
         </section>
 
@@ -4079,7 +4079,8 @@
 
             return {
                 text: data[0].map((segment) => segment[0]).join(''),
-                detectedLanguage: data[2] || sourceLanguage
+                detectedLanguage: data[2] || sourceLanguage,
+                detectionConfidence: Number(data[6]) || 0
             };
         }
 
@@ -4126,16 +4127,93 @@
             vi: ['xin chao', 'cam on', 'tam biet', 'ban khoe khong', 'ban la ai'],
             ko: ['안녕하세요', '감사합니다', '안녕히 계세요', '잘 지내세요', '누구세요'],
             ar: ['مرحبا', 'اهلا', 'شكرا', 'مع السلامة', 'كيف حالك', 'من انت'],
-            zh: ['你好', '谢谢', '再见', '你好吗', '你是谁']
+            zh: ['你好', '谢谢', '再见', '你好吗', '你是谁'],
+            de: ['hallo', 'danke', 'auf wiedersehen', 'wie geht es dir', 'wer bist du'],
+            ja: ['こんにちは', 'ありがとう', 'さようなら', '元気ですか', '誰ですか'],
+            sw: ['hujambo', 'asante', 'kwaheri', 'habari gani', 'wewe ni nani'],
+            nl: ['hallo', 'bedankt', 'tot ziens', 'hoe gaat het', 'wie ben je'],
+            id: ['halo', 'terima kasih', 'selamat tinggal', 'apa kabar', 'siapa kamu'],
+            tr: ['merhaba', 'tesekkurler', 'hosca kal', 'nasil sin', 'kimsin'],
+            ru: ['привет', 'спасибо', 'до свидания', 'как дела', 'кто ты'],
+            hi: ['नमस्ते', 'धन्यवाद', 'अलविदा', 'कैसे हो', 'तुम कौन हो'],
+            th: ['สวัสดี', 'ขอบคุณ', 'ลาก่อน', 'เป็นอย่างไรบ้าง', 'คุณคือใคร'],
+            it: ['ciao', 'grazie', 'arrivederci', 'come stai', 'chi sei'],
+            pl: ['cześć', 'dziękuję', 'do widzenia', 'jak się masz', 'kim jesteś'],
+            ro: ['salut', 'mulțumesc', 'la revedere', 'ce mai faci', 'cine ești'],
+            hu: ['szia', 'köszönöm', 'viszlát', 'hogy vagy', 'ki vagy'],
+            da: ['hej', 'tak', 'farvel', 'hvordan har du det', 'hvem er du'],
+            no: ['hei', 'takk', 'ha det', 'hvordan har du det', 'hvem er du'],
+            sv: ['hej', 'tack', 'hejdå', 'hur mår du', 'vem är du'],
+            fi: ['hei', 'kiitos', 'näkemisiin', 'mitä kuuluu', 'kuka sinä olet'],
+            cs: ['ahoj', 'děkuji', 'sbohem', 'jak se máš', 'kdo jsi'],
+            uk: ['привіт', 'дякую', 'до побачення', 'як справи', 'хто ти'],
+            bn: ['হ্যালো', 'ধন্যবাদ', 'বিদায়', 'কেমন আছো', 'তুমি কে']
         };
+
+        let chatLanguageIdentifierPromise;
+
+        async function loadChatLanguageIdentifier() {
+            if (!chatLanguageIdentifierPromise) {
+                chatLanguageIdentifierPromise = Promise.all([
+                    import('https://cdn.jsdelivr.net/npm/franc@6/+esm'),
+                    import('https://cdn.jsdelivr.net/npm/iso-639-3@3/+esm')
+                ]);
+            }
+            return chatLanguageIdentifierPromise;
+        }
 
         function detectSimplePhraseLanguage(rawText, detectedLanguage) {
             const normalizedText = normalizeSupportText(rawText);
-            const exactLanguage = Object.entries(chatSimplePhraseLanguages)
-                .find(([, phrases]) => phrases.some((phrase) =>
+            const exactLanguages = Object.entries(chatSimplePhraseLanguages)
+                .filter(([, phrases]) => phrases.some((phrase) =>
                     normalizeSupportText(phrase) === normalizedText
-                ));
-            return exactLanguage ? exactLanguage[0] : detectedLanguage;
+                ))
+                .map(([language]) => language);
+            return exactLanguages.length === 1 ? exactLanguages[0] : detectedLanguage;
+        }
+
+        async function identifyChatLanguage(rawText, googleDetectedLanguage, confidence) {
+            const exactPhraseLanguage = detectSimplePhraseLanguage(
+                rawText,
+                googleDetectedLanguage
+            );
+            if (exactPhraseLanguage !== googleDetectedLanguage) {
+                return exactPhraseLanguage;
+            }
+
+            const scriptLanguage = (() => {
+                if (/[\uAC00-\uD7AF]/u.test(rawText)) return 'ko';
+                if (/[\u3040-\u30FF]/u.test(rawText)) return 'ja';
+                if (/[\u0900-\u097F]/u.test(rawText)) return 'hi';
+                if (/[\u0E00-\u0E7F]/u.test(rawText)) return 'th';
+                if (/[\u0590-\u05FF]/u.test(rawText)) return 'he';
+                if (/[\u0370-\u03FF]/u.test(rawText)) return 'el';
+                return null;
+            })();
+
+            if (scriptLanguage && confidence < 0.85) {
+                return scriptLanguage;
+            }
+
+            try {
+                const [{ franc }, { iso6393To1 }] = await loadChatLanguageIdentifier();
+                const francCode = franc(rawText, { minLength: 3 });
+                if (francCode === 'und') return googleDetectedLanguage;
+
+                const francAliases = {
+                    cmn: 'zh-CN',
+                    yue: 'zh-TW',
+                    tgl: 'tl',
+                    fil: 'tl'
+                };
+                const identifiedLanguage = francAliases[francCode]
+                    || iso6393To1[francCode]
+                    || googleDetectedLanguage;
+                return normalizeChatLanguageCode(identifiedLanguage);
+            } catch (error) {
+                console.warn('Local language identification unavailable; using Google detection.', error);
+                return googleDetectedLanguage;
+            }
         }
 
         function chatEditDistance(first, second) {
@@ -4198,9 +4276,10 @@
 
         async function getAutomaticallyLocalizedReply(rawText) {
             const inputTranslation = await translateText(rawText, 'en');
-            const detectedLanguage = detectSimplePhraseLanguage(
+            const detectedLanguage = await identifyChatLanguage(
                 rawText,
-                normalizeChatLanguageCode(inputTranslation.detectedLanguage)
+                normalizeChatLanguageCode(inputTranslation.detectedLanguage),
+                inputTranslation.detectionConfidence
             );
             const correctedText = correctChatSourceTypos(rawText, detectedLanguage);
             const sourceTranslation = correctedText === rawText
@@ -4609,7 +4688,7 @@
                 'Muchos servicios son gratuitos, pero los costos, cargos por mensajes, requisitos, horarios y prácticas de privacidad varían. Revisa el sitio oficial de cada proveedor. Esta página no ofrece ni monitorea consejería de crisis.',
                 'Salida rápida reemplaza esta página en la pestaña actual con Google. No borra el historial del navegador, de la red ni del dispositivo, y no evita la supervisión de otros programas. Úsala solo si es seguro hacerlo.',
                 'Sí. Algunas líneas ofrecen apoyo por texto o chat. Por ejemplo, Crisis Text Line ofrece apoyo en español: envía AYUDA al 741741. Confirma los métodos actuales con cada proveedor.',
-                'El filtrado de búsquedas y la detección de intención del chatbot se procesan en tu navegador. La detección automática de idioma y la traducción envían el texto del mensaje a Google Translate; esta página no guarda el chat, pero Google recibe el texto y tiene sus propias prácticas de privacidad. Los sitios externos reciben información cuando abres sus enlaces. El plan de seguridad se guarda en el almacenamiento local del navegador sin cifrado. Los proveedores de imágenes externos reciben una solicitud cuando se carga la página.'
+                'El filtrado de búsquedas y la detección de intención del chatbot se procesan en tu navegador. La página puede cargar código de identificación de idiomas desde jsDelivr, pero el texto del mensaje permanece en tu navegador para esa comprobación local. La traducción automática envía el texto del mensaje a Google Translate; esta página no guarda el chat, pero Google recibe el texto y tiene sus propias prácticas de privacidad. Los sitios externos reciben información cuando abres sus enlaces. El plan de seguridad se guarda en el almacenamiento local del navegador sin cifrado. Los proveedores de imágenes externos reciben una solicitud cuando se carga la página.'
             ]],
             ['.robot-title-wrap strong', 'Chatbot Aurora'],
             ['.robot-status', 'Automatizado &bull; Local &bull; No monitoreado'],
