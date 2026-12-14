@@ -3562,6 +3562,104 @@
                 .normalize('NFD')
                 .replace(/\p{M}/gu, '');
 
+            const isSimpleMessage = (patterns) => patterns.some((pattern) =>
+                pattern.test(rawAnswer)
+            );
+            const greetingPatterns = [
+                /^(hi|hello|hey|hiya|heya|good morning|good afternoon|good evening|morning|evening)$/i,
+                /^(hi|hello|hey|hiya|heya) (there|friend|aurora)$/i
+            ];
+            if (isSimpleMessage(greetingPatterns)) {
+                return {
+                    text: "Hi! I'm Aurora, an automated support guide. What's on your mind today?",
+                    actions: [
+                        { label: 'I need support', type: 'prompt', prompt: 'I need support' },
+                        { label: 'Help me calm down', type: 'prompt', prompt: 'breathing' },
+                        { label: 'Find crisis resources', type: 'prompt', prompt: 'crisis resources' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(how are you|how r u|how do you do|how are things|what is up|whats up)$/i
+            ])) {
+                return {
+                    text: "I'm here and ready to help. I can't feel emotions, but I can listen to what you're going through and help you find support.",
+                    actions: [
+                        { label: 'Tell me what is happening', type: 'prompt', prompt: 'I need support' },
+                        { label: 'Help me calm down', type: 'prompt', prompt: 'breathing' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(thanks|thank you|thank u|ty|appreciate it|many thanks)$/i,
+                /^(thanks|thank you) (so much|a lot|aurora)$/i
+            ])) {
+                return {
+                    text: "You're welcome. I'm glad I could help. Tell me if you'd like to explore another option.",
+                    actions: [
+                        { label: 'Find more support', type: 'prompt', prompt: 'I need support' },
+                        { label: 'Calm down / breathing', type: 'prompt', prompt: 'breathing' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(bye|goodbye|see you|see ya|take care|good night)$/i,
+                /^(bye|goodbye) (aurora|for now)$/i
+            ])) {
+                return {
+                    text: "Take care. You can come back anytime if you want support or need help finding a resource.",
+                    actions: [
+                        { label: 'Call 988 (U.S.)', href: 'tel:988', primary: true },
+                        { label: 'Text HOME to 741741', href: 'sms:741741' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(who are you|what are you|what is your name|whats your name)$/i,
+                /^are you (a bot|a chatbot|human|real)$/i
+            ])) {
+                return {
+                    text: "I'm Aurora, an automated support guide. I can help you find crisis, emotional, health, and practical support resources, but I'm not a live counselor.",
+                    actions: [
+                        { label: 'I need support', type: 'prompt', prompt: 'I need support' },
+                        { label: 'See crisis resources', type: 'prompt', prompt: 'crisis resources' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(help|i need help|need help|can you help me|could you help me|please help)$/i,
+                /^i need (some )?(help|support)$/i
+            ])) {
+                return {
+                    text: "Absolutely. Tell me what you're dealing with, or choose one of these common needs.",
+                    actions: [
+                        { label: 'I feel anxious', type: 'prompt', prompt: 'I feel anxious' },
+                        { label: 'I feel unsafe', type: 'prompt', prompt: 'I feel unsafe' },
+                        { label: 'I need a therapist', type: 'prompt', prompt: 'therapy' },
+                        { label: 'I need housing or food', type: 'prompt', prompt: 'housing and food' }
+                    ]
+                };
+            }
+
+            if (isSimpleMessage([
+                /^(yes|yep|yeah|sure|ok|okay)$/i,
+                /^(yes|yeah),? (please|i do)$/i
+            ])) {
+                return {
+                    text: "What would you like help with? You can describe it in your own words.",
+                    actions: [
+                        { label: 'I feel anxious', type: 'prompt', prompt: 'I feel anxious' },
+                        { label: 'I need crisis support', type: 'prompt', prompt: 'crisis resources' },
+                        { label: 'Help me calm down', type: 'prompt', prompt: 'breathing' }
+                    ]
+                };
+            }
+
             const emergencySymptomPhrases = [
                 'cant breathe',
                 'cannot breathe',
@@ -4019,6 +4117,27 @@
             zh: ['焦虑', '帮助', '自杀', '呼吸', '治疗', '酒精', '过量', '自残', '安全', '住房', '人口贩运', '欺凌', '退伍军人', '关系', '赌博', '悲伤', '残疾', '暴力', '虐待', '文字', '聊天']
         };
 
+        const chatSimplePhraseLanguages = {
+            en: ['hi', 'hello', 'hey', 'thanks', 'thank you', 'goodbye', 'how are you', 'who are you'],
+            es: ['hola', 'gracias', 'adios', 'como estas', 'quien eres'],
+            fr: ['bonjour', 'salut', 'merci', 'au revoir', 'comment allez vous', 'qui etes vous'],
+            pt: ['ola', 'oi', 'obrigado', 'obrigada', 'tchau', 'como voce esta', 'quem e voce'],
+            tl: ['kumusta', 'kamusta', 'salamat', 'paalam', 'sino ka'],
+            vi: ['xin chao', 'cam on', 'tam biet', 'ban khoe khong', 'ban la ai'],
+            ko: ['안녕하세요', '감사합니다', '안녕히 계세요', '잘 지내세요', '누구세요'],
+            ar: ['مرحبا', 'اهلا', 'شكرا', 'مع السلامة', 'كيف حالك', 'من انت'],
+            zh: ['你好', '谢谢', '再见', '你好吗', '你是谁']
+        };
+
+        function detectSimplePhraseLanguage(rawText, detectedLanguage) {
+            const normalizedText = normalizeSupportText(rawText);
+            const exactLanguage = Object.entries(chatSimplePhraseLanguages)
+                .find(([, phrases]) => phrases.some((phrase) =>
+                    normalizeSupportText(phrase) === normalizedText
+                ));
+            return exactLanguage ? exactLanguage[0] : detectedLanguage;
+        }
+
         function chatEditDistance(first, second) {
             const matrix = Array.from({ length: second.length + 1 }, (_, row) =>
                 Array.from({ length: first.length + 1 }, (_, column) =>
@@ -4069,9 +4188,13 @@
 
         async function getAutomaticallyLocalizedReply(rawText) {
             const inputTranslation = await translateText(rawText, 'en');
-            const detectedLanguage = normalizeChatLanguageCode(inputTranslation.detectedLanguage);
+            const detectedLanguage = detectSimplePhraseLanguage(
+                rawText,
+                normalizeChatLanguageCode(inputTranslation.detectedLanguage)
+            );
             const correctedText = correctChatSourceTypos(rawText, detectedLanguage);
             const sourceTranslation = correctedText === rawText
+                && detectedLanguage === normalizeChatLanguageCode(inputTranslation.detectedLanguage)
                 ? inputTranslation
                 : await translateText(correctedText, 'en', detectedLanguage);
             const reply = getInteractiveReply(
