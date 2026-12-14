@@ -3985,11 +3985,97 @@
             };
         }
 
+        function normalizeChatLanguageCode(languageCode) {
+            const normalized = String(languageCode || 'en')
+                .trim()
+                .toLowerCase()
+                .replace(/_/g, '-');
+
+            if (normalized.startsWith('zh')) {
+                if (normalized.includes('tw') || normalized.includes('hant')) return 'zh-TW';
+                return 'zh-CN';
+            }
+
+            const aliases = {
+                fil: 'tl',
+                iw: 'he',
+                in: 'id',
+                jw: 'jv',
+                no: 'nb'
+            };
+            const baseLanguage = normalized.split('-')[0];
+            return aliases[baseLanguage] || baseLanguage || 'en';
+        }
+
+        const chatIntentLexicon = {
+            en: ['anxiety', 'help', 'suicide', 'breathing', 'therapy', 'alcohol', 'overdose', 'cutting', 'safety', 'housing', 'trafficking', 'bullying', 'veteran', 'relationship', 'gambling', 'grief', 'disability', 'domestic', 'abuse', 'text', 'chat'],
+            es: ['ansiedad', 'ayuda', 'suicidio', 'respirar', 'terapia', 'alcohol', 'sobredosis', 'cortarme', 'seguridad', 'vivienda', 'trata', 'acoso', 'veterano', 'relacion', 'apuestas', 'duelo', 'discapacidad', 'violencia', 'abuso', 'texto', 'chat'],
+            fr: ['anxiete', 'aide', 'suicide', 'respiration', 'therapie', 'alcool', 'overdose', 'couper', 'securite', 'logement', 'trafic', 'harcelement', 'veteran', 'relation', 'jeu', 'deuil', 'handicap', 'violence', 'abus', 'texte', 'chat'],
+            pt: ['ansiedade', 'ajuda', 'suicidio', 'respiracao', 'terapia', 'alcool', 'overdose', 'cortar', 'seguranca', 'moradia', 'trafico', 'bullying', 'veterano', 'relacionamento', 'apostar', 'luto', 'deficiencia', 'violencia', 'abuso', 'texto', 'chat'],
+            tl: ['pagkabalisa', 'tulong', 'pagpapakamatay', 'paghinga', 'therapy', 'alak', 'overdose', 'paghiwa', 'kaligtasan', 'tirahan', 'trafficking', 'bullying', 'beterano', 'relasyon', 'sugal', 'pagdadalamhati', 'kapansanan', 'karahasan', 'pag-abuso', 'text', 'chat'],
+            vi: ['lo au', 'giup do', 'tu tu', 'tho', 'tri lieu', 'ruou', 'qua lieu', 'cat minh', 'an toan', 'nha o', 'buon nguoi', 'bat nat', 'cuu chien binh', 'quan he', 'co bac', 'thuong tiec', 'khuyet tat', 'bao luc', 'lua dao', 'tin nhan', 'tro chuyen'],
+            ko: ['불안', '도움', '자살', '호흡', '치료', '술', '과다복용', '자해', '안전', '주거', '인신매매', '괴롭힘', '퇴역군인', '관계', '도박', '상실', '장애', '폭력', '학대', '문자', '채팅'],
+            ar: ['قلق', 'مساعدة', 'انتحار', 'تنفس', 'علاج', 'كحول', 'جرعة زائدة', 'ايذاء النفس', 'سلامة', 'سكن', 'اتجار', 'تنمر', 'محارب', 'علاقة', 'قمار', 'حزن', 'إعاقة', 'عنف', 'اساءة', 'رسالة', 'دردشة'],
+            zh: ['焦虑', '帮助', '自杀', '呼吸', '治疗', '酒精', '过量', '自残', '安全', '住房', '人口贩运', '欺凌', '退伍军人', '关系', '赌博', '悲伤', '残疾', '暴力', '虐待', '文字', '聊天']
+        };
+
+        function chatEditDistance(first, second) {
+            const matrix = Array.from({ length: second.length + 1 }, (_, row) =>
+                Array.from({ length: first.length + 1 }, (_, column) =>
+                    row === 0 ? column : column === 0 ? row : 0
+                )
+            );
+
+            for (let row = 1; row <= second.length; row += 1) {
+                for (let column = 1; column <= first.length; column += 1) {
+                    matrix[row][column] = second[row - 1] === first[column - 1]
+                        ? matrix[row - 1][column - 1]
+                        : 1 + Math.min(
+                            matrix[row - 1][column],
+                            matrix[row][column - 1],
+                            matrix[row - 1][column - 1]
+                        );
+                }
+            }
+            return matrix[second.length][first.length];
+        }
+
+        function correctChatSourceTypos(rawText, languageCode) {
+            const terms = chatIntentLexicon[languageCode]
+                || chatIntentLexicon[languageCode.split('-')[0]];
+            if (!terms) return rawText;
+
+            const normalizedTerms = terms.map((term) => normalizeSupportText(term));
+            const words = normalizeSupportText(rawText).split(' ').filter(Boolean);
+            const correctedWords = words.map((word) => {
+                if (word.length < 4 || normalizedTerms.includes(word)) return word;
+
+                let closestTerm = word;
+                let closestDistance = Infinity;
+                normalizedTerms.forEach((term) => {
+                    if (term.includes(' ')) return;
+                    const distance = chatEditDistance(word, term);
+                    const allowedDistance = Math.max(1, Math.ceil(term.length * 0.35));
+                    if (distance <= allowedDistance && distance < closestDistance) {
+                        closestTerm = term;
+                        closestDistance = distance;
+                    }
+                });
+                return closestTerm;
+            });
+
+            return correctedWords.join(' ');
+        }
+
         async function getAutomaticallyLocalizedReply(rawText) {
             const inputTranslation = await translateText(rawText, 'en');
-            const detectedLanguage = inputTranslation.detectedLanguage;
+            const detectedLanguage = normalizeChatLanguageCode(inputTranslation.detectedLanguage);
+            const correctedText = correctChatSourceTypos(rawText, detectedLanguage);
+            const sourceTranslation = correctedText === rawText
+                ? inputTranslation
+                : await translateText(correctedText, 'en', detectedLanguage);
             const reply = getInteractiveReply(
-                detectedLanguage === 'en' ? rawText : inputTranslation.text
+                detectedLanguage === 'en' ? correctedText : sourceTranslation.text
             );
 
             if (detectedLanguage === 'en') return reply;
