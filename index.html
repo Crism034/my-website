@@ -4160,6 +4160,16 @@
         }
 
         function correctChatSourceTypos(rawText, languageCode) {
+            const normalizedText = normalizeSupportText(rawText);
+            const simplePhrases = chatSimplePhraseLanguages[languageCode]
+                || chatSimplePhraseLanguages[languageCode.split('-')[0]]
+                || [];
+            if (simplePhrases.some((phrase) =>
+                normalizeSupportText(phrase) === normalizedText
+            )) {
+                return rawText;
+            }
+
             const terms = chatIntentLexicon[languageCode]
                 || chatIntentLexicon[languageCode.split('-')[0]];
             if (!terms) return rawText;
