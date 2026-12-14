@@ -1841,6 +1841,7 @@
     <script>
         // 1. Dark / Light Theme Toggle
         let currentLanguage = 'en';
+        let lastDetectedChatLanguage = 'en';
         const languageSelector = document.getElementById('languageSelect');
         const themeToggle = document.getElementById('themeToggle');
         const additionalLocales = {
@@ -3353,7 +3354,7 @@
             const chatBtn = e.target.closest('[data-guide-chat]');
             if (chatBtn) {
                 setDrawerOpen(true);
-                handleAssistantSubmit(chatBtn.dataset.guideChat);
+                handleAssistantSubmit(chatBtn.dataset.guideChat, lastDetectedChatLanguage);
             }
         });
 
@@ -4274,13 +4275,35 @@
             return correctedWords.join(' ');
         }
 
-        async function getAutomaticallyLocalizedReply(rawText) {
+        async function getAutomaticallyLocalizedReply(rawText, replyLanguageHint) {
+            if (replyLanguageHint) {
+                const detectedLanguage = normalizeChatLanguageCode(replyLanguageHint);
+                const reply = getInteractiveReply(rawText);
+                lastDetectedChatLanguage = detectedLanguage;
+
+                if (detectedLanguage === 'en') return reply;
+
+                const translatedText = await translateText(reply.text, detectedLanguage, 'en');
+                const translatedActions = await Promise.all(
+                    (reply.actions || []).map(async (action) => ({
+                        ...action,
+                        label: (await translateText(action.label, detectedLanguage, 'en')).text
+                    }))
+                );
+                return {
+                    ...reply,
+                    text: translatedText.text,
+                    actions: translatedActions
+                };
+            }
+
             const inputTranslation = await translateText(rawText, 'en');
             const detectedLanguage = await identifyChatLanguage(
                 rawText,
                 normalizeChatLanguageCode(inputTranslation.detectedLanguage),
                 inputTranslation.detectionConfidence
             );
+            lastDetectedChatLanguage = detectedLanguage;
             const correctedText = correctChatSourceTypos(rawText, detectedLanguage);
             const sourceTranslation = correctedText === rawText
                 && detectedLanguage === normalizeChatLanguageCode(inputTranslation.detectedLanguage)
@@ -4307,7 +4330,7 @@
             };
         }
 
-        async function handleAssistantSubmit(customText) {
+        async function handleAssistantSubmit(customText, replyLanguageHint) {
             const text = (typeof customText === 'string' ? customText : assistantInput.value).trim();
             if (!text) return;
 
@@ -4330,7 +4353,7 @@
             const showReply = async () => {
                 typing.remove();
                 try {
-                    const reply = await getAutomaticallyLocalizedReply(text);
+                    const reply = await getAutomaticallyLocalizedReply(text, replyLanguageHint);
                     appendChatMessage(`<strong>${locale?.ui.chatTitle || 'Chatbot'}:</strong> ${reply.text}`, 'bot-msg', reply.actions);
                     if (typeof reply.onShow === 'function') {
                         reply.onShow();
@@ -4357,7 +4380,7 @@
             }
             const quickBtn = e.target.closest('[data-quick-reply]');
             if (quickBtn) {
-                handleAssistantSubmit(quickBtn.dataset.quickReply);
+                handleAssistantSubmit(quickBtn.dataset.quickReply, lastDetectedChatLanguage);
                 return;
             }
             const feedbackBtn = e.target.closest('[data-feedback]');
@@ -4382,7 +4405,7 @@
 
         assistantChips.forEach((chip) => {
             chip.addEventListener('click', () => {
-                handleAssistantSubmit(chip.dataset.prompt);
+                handleAssistantSubmit(chip.dataset.prompt, lastDetectedChatLanguage);
             });
         });
 
