@@ -4173,7 +4173,7 @@
             return exactLanguages.length === 1 ? exactLanguages[0] : detectedLanguage;
         }
 
-        async function identifyChatLanguage(rawText, googleDetectedLanguage, confidence) {
+        async function identifyChatLanguage(rawText, googleDetectedLanguage) {
             const exactPhraseLanguage = detectSimplePhraseLanguage(
                 rawText,
                 googleDetectedLanguage
@@ -4182,24 +4182,12 @@
                 return exactPhraseLanguage;
             }
 
-            const scriptLanguage = (() => {
-                if (/[\uAC00-\uD7AF]/u.test(rawText)) return 'ko';
-                if (/[\u3040-\u30FF]/u.test(rawText)) return 'ja';
-                if (/[\u0900-\u097F]/u.test(rawText)) return 'hi';
-                if (/[\u0E00-\u0E7F]/u.test(rawText)) return 'th';
-                if (/[\u0590-\u05FF]/u.test(rawText)) return 'he';
-                if (/[\u0370-\u03FF]/u.test(rawText)) return 'el';
-                return null;
-            })();
-
-            if (scriptLanguage && confidence < 0.85) {
-                return scriptLanguage;
-            }
-
             try {
-                const [{ franc }, { iso6393To1 }] = await loadChatLanguageIdentifier();
-                const francCode = franc(rawText, { minLength: 3 });
-                if (francCode === 'und') return googleDetectedLanguage;
+                const [{ francAll }, { iso6393, iso6393To1 }] = await loadChatLanguageIdentifier();
+                const francCandidates = francAll(rawText, { minLength: 3 });
+                if (!francCandidates.length || francCandidates[0][0] === 'und') {
+                    return googleDetectedLanguage;
+                }
 
                 const francAliases = {
                     cmn: 'zh-CN',
@@ -4207,9 +4195,25 @@
                     tgl: 'tl',
                     fil: 'tl'
                 };
+                const googleBase = googleDetectedLanguage.split('-')[0];
+                const googleIso6393 = iso6393.find((language) =>
+                    language.iso6391 === googleBase
+                )?.iso6393;
+                const googleCandidate = normalizeChatLanguageCode(googleDetectedLanguage);
+                const [francCode] = francCandidates[0];
+                const topLocalLanguage = francAliases[francCode]
+                    || iso6393To1[francCode]
+                    || francCode;
+                if (
+                    normalizeChatLanguageCode(topLocalLanguage) === googleCandidate
+                    || francCode === googleIso6393
+                ) {
+                    return googleCandidate;
+                }
+
                 const identifiedLanguage = francAliases[francCode]
                     || iso6393To1[francCode]
-                    || googleDetectedLanguage;
+                    || francCode;
                 return normalizeChatLanguageCode(identifiedLanguage);
             } catch (error) {
                 console.warn('Local language identification unavailable; using Google detection.', error);
@@ -4300,8 +4304,7 @@
             const inputTranslation = await translateText(rawText, 'en');
             const detectedLanguage = await identifyChatLanguage(
                 rawText,
-                normalizeChatLanguageCode(inputTranslation.detectedLanguage),
-                inputTranslation.detectionConfidence
+                normalizeChatLanguageCode(inputTranslation.detectedLanguage)
             );
             lastDetectedChatLanguage = detectedLanguage;
             const correctedText = correctChatSourceTypos(rawText, detectedLanguage);
